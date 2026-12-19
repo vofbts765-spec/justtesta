@@ -1,0 +1,1259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>CyberAlfa CMS v2.2 — Multi-site Admin</title>
+  <style>
+    :root{color-scheme:dark;--bg:#070a0b;--panel:#101718;--panel2:#0b1112;--line:#223031;--text:#edf4f2;--muted:#91a09f;--green:#b7ff43;--green2:#78d927;--danger:#ff7272;--radius:14px}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 12% 0%,rgba(183,255,67,.07),transparent 28%),var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}
+    .shell{max-width:1440px;margin:0 auto;padding:24px}.topbar{display:flex;align-items:center;gap:16px;justify-content:space-between;border:1px solid var(--line);background:rgba(16,23,24,.92);padding:16px 18px;border-radius:var(--radius);position:sticky;top:12px;z-index:10;backdrop-filter:blur(14px)}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}.mark{width:40px;height:40px;border:1px solid rgba(183,255,67,.45);border-radius:11px;display:grid;place-items:center;color:var(--green);font-weight:800;font-family:monospace}.brand h1{font-size:16px;margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+    .actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#172122;color:var(--text);border-radius:9px;padding:10px 13px;font-size:12px;font-weight:700}.btn:hover{border-color:var(--green);color:var(--green)}.btn.primary{background:var(--green);color:#101408;border-color:var(--green)}.btn.primary:hover{background:#c7ff70;color:#101408}.btn.danger{color:#ff9a9a;border-color:#613535;background:#241515}.btn:disabled{opacity:.45;cursor:not-allowed}
+    .layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;margin-top:18px}.sidebar,.mainpanel,.login-card{background:rgba(16,23,24,.94);border:1px solid var(--line);border-radius:var(--radius)}.sidebar{padding:12px;height:max-content;position:sticky;top:102px}.navbtn{width:100%;text-align:left;padding:12px;border:0;border-radius:9px;background:transparent;color:var(--muted);margin:2px 0;font-size:13px}.navbtn.active,.navbtn:hover{background:rgba(183,255,67,.09);color:var(--green)}.navbtn small{display:block;color:#667675;font-size:10px;margin-top:3px}.mainpanel{padding:24px;min-height:580px}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}.panel-head h2{font-size:24px;margin:0 0 6px}.panel-head p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:15px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#c8d4d1;font-weight:700}.field input,.field textarea,.field select,.item-field input,.item-field textarea,.item-field select{width:100%;background:#080e0f;border:1px solid #2a3939;color:var(--text);border-radius:9px;padding:11px 12px;outline:none}.field input[type="checkbox"]{width:20px;height:20px;align-self:flex-start}.field input:focus,.field textarea:focus,.field select:focus,.item-field input:focus,.item-field textarea:focus,.item-field select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(183,255,67,.08)}textarea{min-height:95px;resize:vertical}.hint{color:#71817f;font-size:11px;line-height:1.5}
+    .card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}.card h3{font-size:15px;margin:0 0 14px}.item-card{border:1px solid #293738;background:#0b1213;border-radius:12px;padding:15px;margin:12px 0}.item-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.item-top strong{font-size:13px}.item-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.item-field{display:flex;flex-direction:column;gap:6px}.item-field.full{grid-column:1/-1}.item-field label{font-size:11px;color:var(--muted)}.item-field textarea{min-height:76px}.add-row{display:flex;justify-content:flex-start;margin:16px 0}.notice{padding:12px 14px;border:1px solid #34403d;background:#0b1411;color:#a9c5b1;border-radius:10px;font-size:12px;line-height:1.5;margin:14px 0}.notice.warn{border-color:#66532d;background:#1c170b;color:#e5cd91}.status{font-size:11px;color:var(--muted);margin-left:auto}.status.good{color:var(--green)}.status.bad{color:#ff8b8b}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stat{background:#0b1213;border:1px solid var(--line);border-radius:11px;padding:15px}.stat strong{display:block;font-size:23px;color:var(--green)}.stat span{color:var(--muted);font-size:11px}.empty{color:var(--muted);font-size:13px;padding:18px;border:1px dashed var(--line);border-radius:10px;text-align:center}
+    .color-profile{border:1px solid var(--line);border-radius:12px;background:#0b1213;margin:14px 0;padding:14px}
+    .color-profile>summary{cursor:pointer;font-size:15px;font-weight:800;color:var(--green);padding:4px 2px}
+    .color-profile>summary::marker,.color-group>summary::marker{color:var(--green)}
+    .color-profile>p{color:var(--muted);font-size:12px;line-height:1.5;margin:10px 2px}
+    .color-group{border-top:1px solid var(--line);padding:12px 2px 2px;margin-top:12px}
+    .color-group>summary{cursor:pointer;color:var(--text);font-size:13px;font-weight:750;padding:3px 0 10px}
+    .color-field{min-width:0}
+    .color-field input[type=color]{width:100%;height:42px;padding:4px;background:#080e0f;border:1px solid #2a3939;border-radius:9px;cursor:pointer}
+    .color-hint{display:block;color:#71817f;font-size:10px;line-height:1.35}
+
+    .login-wrap{max-width:460px;margin:9vh auto;padding:20px}.login-card{padding:28px}.login-card h1{margin:0 0 8px;font-size:25px}.login-card p{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 22px}.login-card .field{margin-bottom:14px}.hidden{display:none!important}.preview-wrap{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.88);padding:16px;display:none}.preview-wrap.open{display:flex;flex-direction:column}.preview-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.preview-frame{border:1px solid var(--line);border-radius:12px;background:#fff;flex:1;width:100%}.history-row{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:13px;border-bottom:1px solid var(--line)}.history-row p{margin:0;color:var(--muted);font-size:11px}
+    @media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:grid;grid-template-columns:repeat(3,1fr)}.navbtn{font-size:11px}.topbar{position:static}.stats{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.shell{padding:10px}.topbar{align-items:flex-start;flex-direction:column}.actions{width:100%}.actions .btn{flex:1}.sidebar{grid-template-columns:repeat(2,1fr)}.mainpanel{padding:16px}.grid,.item-fields{grid-template-columns:1fr}.field.full,.item-field.full{grid-column:auto}.panel-head{flex-direction:column}.stats{grid-template-columns:1fr 1fr}}
+
+    /* Accessible CMS light theme */
+    body[data-theme="light"]{color-scheme:light;--bg:#eef3f0;--panel:#ffffff;--panel2:#f7faf8;--line:#d6e1da;--text:#17251e;--muted:#5e7066;--green:#347b18;--green2:#286711;--danger:#b42332;background:radial-gradient(circle at 12% 0%,rgba(52,123,24,.08),transparent 30%),var(--bg)}
+    body[data-theme="light"] .topbar{background:rgba(255,255,255,.92);box-shadow:0 12px 35px rgba(28,54,39,.07)}
+    body[data-theme="light"] .sidebar,body[data-theme="light"] .mainpanel,body[data-theme="light"] .login-card{background:rgba(255,255,255,.94)}
+    body[data-theme="light"] .btn{background:#f1f6f2;color:#26382d;border-color:#d3dfd6}
+    body[data-theme="light"] .btn.primary{background:#347b18;color:#fff;border-color:#347b18}
+    body[data-theme="light"] .btn.danger{background:#fff1f1;color:#a51e2d;border-color:#efc4c8}
+    body[data-theme="light"] .navbtn.active,body[data-theme="light"] .navbtn:hover{background:#eaf4e6;color:#286711}
+    body[data-theme="light"] .navbtn small{color:#73847a}
+    body[data-theme="light"] .field label{color:#34483b}
+    body[data-theme="light"] .field input,body[data-theme="light"] .field textarea,body[data-theme="light"] .field select,body[data-theme="light"] .item-field input,body[data-theme="light"] .item-field textarea,body[data-theme="light"] .item-field select{background:#fff;color:#17251e;border-color:#cbd8ce}
+    body[data-theme="light"] .item-card,body[data-theme="light"] .card,body[data-theme="light"] .stat,body[data-theme="light"] .color-profile{background:#f8fbf9;border-color:#d6e1da}
+    body[data-theme="light"] .notice{background:#edf7ef;color:#315c3c;border-color:#c9e2ce}
+    body[data-theme="light"] .notice.warn{background:#fff8e8;color:#77561b;border-color:#ead7a7}
+    body[data-theme="light"] .color-field input[type=color]{background:#fff;border-color:#cbd8ce}
+    body[data-theme="light"] .color-profile>summary{color:#347b18}
+    body[data-theme="light"] .color-group>summary{color:#26382d}
+    body[data-theme="light"] .hint,body[data-theme="light"] .color-hint{color:#64766b}
+    body[data-theme="light"] .empty{border-color:#cbd8ce}
+    body[data-theme="light"] .mark{border-color:rgba(52,123,24,.35);color:#347b18}
+    body[data-theme="light"] .status.good{color:#287b36}
+    .theme-toggle{white-space:nowrap}
+    .item-top-left{display:flex;align-items:center;gap:10px;min-width:0}
+    .item-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .drag-handle{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px;padding:6px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--muted);cursor:grab;touch-action:none}
+    .drag-handle:active{cursor:grabbing}
+    .move-btn{min-width:36px;min-height:36px;padding:7px}
+    .item-card.is-dragging{opacity:.45;border-style:dashed}
+    .item-card.drop-target{outline:2px dashed var(--green);outline-offset:3px}
+    @media(max-width:900px){.shell{padding:16px}.sidebar{gap:4px}.navbtn{min-height:44px}.topbar{gap:12px}.actions{justify-content:flex-start}}
+    @media(max-width:600px){.shell{padding:9px}.brand h1{font-size:15px}.brand p{font-size:9px;letter-spacing:.06em}.topbar{padding:13px;border-radius:12px}.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.actions .btn{width:100%;min-height:42px;padding:9px 8px}.sidebar{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px}.navbtn{padding:10px 8px;font-size:11px;min-height:48px}.mainpanel{padding:13px;min-height:0}.panel-head h2{font-size:21px}.panel-head p{font-size:12px}.item-card{padding:12px}.item-top{align-items:flex-start;flex-wrap:wrap}.item-top-left{flex:1}.item-actions{width:100%;justify-content:flex-end}.item-actions .btn{flex:1}.drag-handle{min-width:40px;min-height:40px}.move-btn{min-height:40px}.history-row{align-items:flex-start;flex-direction:column}.login-wrap{padding:12px}.login-card{padding:22px}.preview-wrap{padding:8px}}
+
+
+    /* Web Paths manager — reuses CMS card controls and responsive field grid. */
+    #webPathsPanel .field>span,#webPathsPanel .item-field>span{font-size:12px;color:var(--muted);font-weight:700;line-height:1.35}
+    #webPathsPanel .webpaths-card-title{font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+    #webPathsPanel .webpaths-enabled{display:flex;align-items:center;gap:9px;min-height:42px;color:var(--muted);font-size:11px}
+    #webPathsPanel .webpaths-enabled input{width:18px;height:18px;accent-color:var(--green)}
+    #webPathsPanel .webpaths-card-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    #webPathsPanel .webpaths-card-actions .btn{min-width:38px;min-height:36px;padding:7px 10px}
+    #webPathsPanel .webpaths-card-actions .btn:disabled{opacity:.35}
+    #webPathsPanel .item-card{min-width:0}
+    #webPathsPanel .item-field input,#webPathsPanel .item-field textarea,#webPathsPanel .item-field select{min-width:0}
+    @media(max-width:600px){#webPathsPanel .panel-head{align-items:flex-start;flex-direction:column}#webPathsPanel .webpaths-card-actions{width:100%;justify-content:flex-end}}
+
+    /* Integrated Media Hub manager — uses the existing CMS shell and theme tokens. */
+    .mh-settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .mh-dropzone{border:1px dashed #52645d;background:linear-gradient(145deg,rgba(183,255,67,.07),rgba(11,18,19,.7));border-radius:14px;padding:24px;text-align:center;transition:border-color .18s,background .18s}
+    .mh-dropzone.is-over{border-color:var(--green);background:rgba(183,255,67,.12)}
+    .mh-dropzone strong{display:block;font-size:16px;margin-bottom:6px}
+    .mh-dropzone p{max-width:560px;margin:0 auto 14px;color:var(--muted);font-size:12px;line-height:1.6}
+    .mh-upload-queue{display:grid;gap:8px;margin:12px 0}
+    .mh-upload-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--panel2);padding:10px 12px}
+    .mh-upload-name{font-size:12px;overflow-wrap:anywhere}
+    .mh-upload-meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:10px;margin-top:4px}
+    .mh-progress{height:5px;background:rgba(130,150,140,.2);border-radius:99px;overflow:hidden;margin-top:7px}
+    .mh-progress span{display:block;height:100%;width:0;background:var(--green);transition:width .15s}
+    .mh-toolbar{display:grid;grid-template-columns:minmax(0,1fr) 190px auto;gap:10px;align-items:center;margin:14px 0}
+    .mh-toolbar input,.mh-toolbar select{width:100%;background:#080e0f;border:1px solid #2a3939;color:var(--text);border-radius:9px;padding:11px 12px;min-width:0}
+    .mh-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .mh-item-card{min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--panel2);overflow:hidden}
+    .mh-item-head{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+    .mh-thumb{width:108px;height:74px;flex:0 0 108px;border-radius:9px;overflow:hidden;background:linear-gradient(135deg,#182821,#101719);display:grid;place-items:center;position:relative}
+    .mh-thumb img{width:100%;height:100%;object-fit:cover}
+    .mh-thumb .mh-video-mark{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--green)}
+    .mh-head-copy{min-width:0;flex:1}.mh-head-copy strong{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mh-head-copy small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+    .mh-item-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+    .mh-item-actions .btn{padding:7px 9px;min-width:34px}
+    .mh-item-fields{padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    .mh-field{display:flex;flex-direction:column;gap:5px;min-width:0}.mh-field.full{grid-column:1/-1}.mh-field label{font-size:10px;color:var(--muted);font-weight:700}
+    .mh-field input,.mh-field textarea,.mh-field select{width:100%;min-width:0;background:#080e0f;border:1px solid #2a3939;color:var(--text);border-radius:8px;padding:9px 10px;font-size:12px}
+    .mh-field textarea{min-height:65px}.mh-field.checkbox{flex-direction:row;align-items:center}.mh-field.checkbox input{width:17px;height:17px;accent-color:var(--green)}
+    .mh-empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:12px;color:var(--muted);padding:30px 18px;text-align:center;font-size:13px;line-height:1.6}
+    .mh-panel-note{font-size:11px;line-height:1.6;color:var(--muted)}
+    .mh-preview-dialog{width:min(980px,calc(100% - 24px));max-width:980px;border:1px solid var(--line);border-radius:16px;background:#080d0e;color:#edf4f2;padding:0;box-shadow:0 30px 100px #000b}
+    .mh-preview-dialog::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(5px)}
+    .mh-preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border-bottom:1px solid #263535}.mh-preview-head strong{font-size:13px}.mh-preview-content{padding:12px;display:grid;place-items:center;min-height:180px}.mh-preview-content video,.mh-preview-content img{display:block;max-width:100%;max-height:72vh;border-radius:9px;object-fit:contain}.mh-preview-caption{padding:0 16px 16px;color:#a2b2a7;font-size:12px;white-space:pre-wrap}
+    body[data-theme="light"] .mh-dropzone{background:linear-gradient(145deg,#f3faef,#fff);border-color:#b8c9bc}
+    body[data-theme="light"] .mh-toolbar input,body[data-theme="light"] .mh-toolbar select,body[data-theme="light"] .mh-field input,body[data-theme="light"] .mh-field textarea,body[data-theme="light"] .mh-field select{background:#fff;color:#17251e;border-color:#cbd8ce}
+    body[data-theme="light"] .mh-preview-dialog{background:#fff;color:#17251e;border-color:#d6e1da}
+    body[data-theme="light"] .mh-preview-head{border-color:#d6e1da}body[data-theme="light"] .mh-preview-caption{color:#5e7066}
+    @media(max-width:900px){.mh-list{grid-template-columns:1fr}}
+    @media(max-width:600px){.mh-settings-grid,.mh-toolbar{grid-template-columns:1fr}.mh-dropzone{padding:20px 12px}.mh-item-head{align-items:flex-start;flex-wrap:wrap}.mh-item-actions{width:100%;justify-content:flex-end}.mh-thumb{width:96px;height:66px;flex-basis:96px}.mh-item-fields{grid-template-columns:1fr}.mh-field.full{grid-column:auto}.mh-upload-row{grid-template-columns:1fr}}
+
+  
+/* Media Hub cross-project management panel */
+.mh-connect-gate{max-width:760px;margin:22px auto;padding:24px}.mh-connect-gate h3{margin:8px 0}.mh-connect-gate p{color:var(--muted);font-size:12px;line-height:1.65}.mh-auth-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mh-auth-form .actions{grid-column:1/-1}.mh-gate-message{min-height:20px;color:var(--muted)}.mh-gate-message.error{color:#ff8e98}.mh-gate-message.good{color:#5cad72}.mh-stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}.mh-stats-grid .stat{border:1px solid var(--line);border-radius:12px;background:var(--panel2);padding:15px}.mh-stats-grid .stat strong{display:block;font-size:24px}.mh-stats-grid .stat span{font-size:11px;color:var(--muted)}.mh-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.mh-form-grid .full{grid-column:1/-1}.mh-form-grid input[type=color]{min-height:42px;padding:3px}.mh-form-grid .checkbox{display:flex;align-items:center;justify-content:space-between;gap:12px}.mh-form-grid .checkbox input{width:18px;height:18px}.mh-toolbar{display:grid;grid-template-columns:1fr 180px 180px;gap:10px;margin:14px 0}.mh-toolbar input,.mh-toolbar select{min-width:0}.mh-inline-form{display:grid;grid-template-columns:minmax(180px,1fr) 120px auto 1fr;gap:10px;align-items:end;margin-bottom:14px}.mh-table{width:100%;border-collapse:collapse;min-width:740px;font-size:12px}.mh-table th,.mh-table td{padding:11px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}.mh-table th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em}.mh-table td small{color:var(--muted)}.mh-row-actions{display:flex;gap:6px;flex-wrap:wrap}.mh-row-actions button{padding:6px 8px;font-size:10px}.mh-sections{display:grid;gap:8px;margin-bottom:14px}.mh-section-row{display:flex;align-items:center;gap:12px;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}.mh-section-row strong{flex:1}.mh-section-row button{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:7px;padding:5px 9px}.mh-section-row small{display:block;color:var(--muted);font-size:10px}.mh-status-pill{display:inline-block;padding:4px 7px;border-radius:20px;background:rgba(80,180,120,.12);font-size:10px}.mh-status-pill.warn{background:rgba(220,160,50,.13)}.mh-status-pill.bad{background:rgba(210,65,80,.13)}
+body[data-theme="light"] .mh-connect-gate,body[data-theme="light"] #mediaHubPanel .card{background:#fff;border-color:#d6e1da}body[data-theme="light"] .mh-stats-grid .stat,body[data-theme="light"] .mh-section-row{background:#f6faf7;border-color:#d6e1da}body[data-theme="light"] .mh-table th,body[data-theme="light"] .mh-table td{border-color:#e0e9e3}body[data-theme="light"] .mh-section-row button{background:#fff;color:#17261e;border-color:#d1ded5}
+@media(max-width:850px){.mh-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mh-inline-form{grid-template-columns:1fr 110px}.mh-inline-form button,.mh-inline-form .status{grid-column:auto}.mh-toolbar{grid-template-columns:1fr 1fr}.mh-toolbar input{grid-column:1/-1}}
+@media(max-width:560px){.mh-auth-form,.mh-form-grid,.mh-inline-form{grid-template-columns:1fr}.mh-form-grid .full{grid-column:auto}.mh-stats-grid{grid-template-columns:1fr 1fr}.mh-toolbar{grid-template-columns:1fr}}
+
+
+/* =========================================================
+   CyberAlfa CMS — visual refinement only
+   Scoped styling; no markup, IDs, data bindings or scripts changed.
+   ========================================================= */
+:root{
+  --ca-glow:rgba(183,255,67,.13);
+  --ca-shadow:0 18px 48px rgba(0,0,0,.20);
+  --ca-shadow-soft:0 10px 28px rgba(0,0,0,.14);
+}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{overflow-x:hidden}
+.shell{width:100%;max-width:1500px}
+.layout,.layout>*{min-width:0}
+.topbar{box-shadow:0 12px 38px rgba(0,0,0,.16)}
+.sidebar{box-shadow:var(--ca-shadow-soft)}
+.navbtn{transition:background .18s ease,color .18s ease,transform .18s ease}
+.navbtn:hover{transform:translateX(2px)}
+.navbtn.active{box-shadow:inset 2px 0 0 var(--green)}
+.mainpanel{box-shadow:var(--ca-shadow-soft)}
+.btn{transition:transform .16s ease,border-color .16s ease,background .16s ease,box-shadow .16s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.navbtn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+
+/* Media Hub workspace */
+#mediaHubPanel{min-width:0;width:100%;max-width:100%}
+#mediaHubPanel>.panel-head{position:relative;overflow:hidden;align-items:center;padding:22px 22px 20px;margin:-2px -2px 20px;border:1px solid rgba(183,255,67,.16);border-radius:16px;background:radial-gradient(ellipse at 4% 0%,rgba(183,255,67,.13),transparent 48%),linear-gradient(135deg,rgba(20,34,29,.96),rgba(12,19,20,.96));box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 16px 36px rgba(0,0,0,.13)}
+#mediaHubPanel>.panel-head h2{font-size:clamp(21px,2vw,28px);letter-spacing:-.035em;line-height:1.15}
+#mediaHubPanel>.panel-head p{max-width:680px;line-height:1.65}
+#mediaHubPanel>.panel-head .actions{justify-content:flex-end}
+#mediaHubPanel .card{min-width:0;margin:16px 0;padding:20px;border-radius:15px;border-color:rgba(139,164,151,.17);background:linear-gradient(145deg,rgba(17,27,27,.98),rgba(10,16,17,.98));box-shadow:0 12px 30px rgba(0,0,0,.12)}
+#mediaHubPanel .card>.panel-head{align-items:center;margin:0 0 17px;padding-bottom:14px;border-bottom:1px solid rgba(139,164,151,.15)}
+#mediaHubPanel .card>.panel-head h3{font-size:16px;letter-spacing:-.015em;margin:0 0 5px}
+#mediaHubPanel .card>.panel-head p{max-width:740px;font-size:11px;line-height:1.65}
+#mediaHubPanel .field{min-width:0;margin:0;gap:8px}
+#mediaHubPanel .field>span{display:block;color:#c8d4d1;font-size:11px;font-weight:700;line-height:1.45;letter-spacing:.01em}
+#mediaHubPanel .field input:not([type="checkbox"]):not([type="color"]),
+#mediaHubPanel .field textarea,
+#mediaHubPanel .field select{width:100%;min-width:0;max-width:100%;border:1px solid #2c3c3b;border-radius:10px;background:#080f10;color:var(--text);padding:11px 12px;line-height:1.45;transition:border-color .16s ease,box-shadow .16s ease,background .16s ease}
+#mediaHubPanel .field input::placeholder,
+#mediaHubPanel .field textarea::placeholder,
+#mediaHubPanel .mh-toolbar input::placeholder{color:#6f817d;opacity:1}
+#mediaHubPanel .field input:focus,
+#mediaHubPanel .field textarea:focus,
+#mediaHubPanel .field select:focus,
+#mediaHubPanel .mh-toolbar input:focus,
+#mediaHubPanel .mh-toolbar select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(183,255,67,.09);outline:none}
+#mediaHubPanel .field textarea{min-height:104px;resize:vertical}
+#mediaHubPanel .field input[type="color"]{width:100%;height:44px;min-height:44px;padding:4px;border:1px solid #2c3c3b;border-radius:10px;background:#080f10}
+#mediaHubPanel .field.checkbox{min-height:68px;justify-content:center;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.018)}
+#mediaHubPanel .field.checkbox>span{color:var(--text)}
+#mediaHubPanel .field.checkbox input{width:19px;height:19px;margin:0;accent-color:var(--green)}
+#mediaHubPanel .actions{gap:9px;align-items:center}
+#mediaHubPanel .actions .status{min-width:0;margin-left:2px;overflow-wrap:anywhere}
+#mediaHubPanel .btn{min-height:39px;border-radius:10px;padding:9px 13px}
+#mediaHubPanel .btn.primary{box-shadow:0 6px 18px rgba(183,255,67,.12)}
+#mediaHubPanel .mh-connect-gate{max-width:820px;margin:24px auto;padding:clamp(18px,3vw,30px);border-color:rgba(183,255,67,.22);background:radial-gradient(ellipse at 0 0,rgba(183,255,67,.12),transparent 55%),linear-gradient(145deg,#111c1b,#0b1213);box-shadow:0 22px 54px rgba(0,0,0,.22)}
+#mediaHubPanel .mh-connect-gate .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-size:10px;font-weight:800;letter-spacing:.16em}
+#mediaHubPanel .mh-connect-gate .eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+#mediaHubPanel .mh-connect-gate h3{font-size:clamp(18px,2vw,22px);letter-spacing:-.025em;margin:12px 0 7px}
+#mediaHubPanel .mh-connect-gate>p{max-width:650px}
+#mediaHubPanel .mh-auth-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+#mediaHubPanel .mh-auth-form .field{margin:0}
+#mediaHubPanel .mh-gate-message{overflow-wrap:anywhere}
+#mediaHubPanel .mh-stats-grid{gap:12px;margin:16px 0 20px}
+#mediaHubPanel .mh-stats-grid .stat{position:relative;overflow:hidden;min-width:0;padding:17px 18px;border-radius:14px;border-color:rgba(139,164,151,.18);background:linear-gradient(145deg,#111b1b,#0b1213);box-shadow:inset 0 1px 0 rgba(255,255,255,.025),0 10px 26px rgba(0,0,0,.11)}
+#mediaHubPanel .mh-stats-grid .stat:after{content:"";position:absolute;right:-22px;top:-25px;width:84px;height:84px;border-radius:50%;background:var(--ca-glow);filter:blur(5px);pointer-events:none}
+#mediaHubPanel .mh-stats-grid .stat strong{position:relative;z-index:1;font-size:clamp(23px,2.5vw,29px);line-height:1.15;letter-spacing:-.04em;color:var(--green)}
+#mediaHubPanel .mh-stats-grid .stat span{display:block;margin-top:7px;font-size:10px;letter-spacing:.045em;text-transform:uppercase}
+#mediaHubPanel .mh-form-grid{gap:16px 14px;align-items:start}
+#mediaHubPanel .mh-form-grid .field.full{grid-column:1/-1}
+#mediaHubPanel .mh-form-grid .field.full.actions{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;padding-top:3px}
+#mediaHubPanel .mh-toolbar{grid-template-columns:minmax(0,1fr) minmax(145px,180px) minmax(145px,180px);gap:10px;margin:16px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.018)}
+#mediaHubPanel .mh-toolbar input,#mediaHubPanel .mh-toolbar select{width:100%;min-width:0;max-width:100%;min-height:42px;border:1px solid #2c3c3b;border-radius:9px;background:#080f10;color:var(--text);padding:10px 12px}
+#mediaHubPanel .table-wrap{width:100%;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.08);overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:rgba(183,255,67,.35) transparent;-webkit-overflow-scrolling:touch}
+#mediaHubPanel .mh-table{width:100%;min-width:760px;margin:0;border-collapse:separate;border-spacing:0;font-size:12px}
+#mediaHubPanel .mh-table th{position:sticky;top:0;background:#121c1c;color:#9eafaa;font-size:9px;letter-spacing:.12em;padding:13px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+#mediaHubPanel .mh-table td{padding:13px 12px;border-bottom:1px solid rgba(139,164,151,.13);line-height:1.5;vertical-align:middle;overflow-wrap:anywhere}
+#mediaHubPanel .mh-table tbody tr:last-child td{border-bottom:0}
+#mediaHubPanel .mh-table tbody tr:hover{background:rgba(183,255,67,.035)}
+#mediaHubPanel .mh-table td strong{color:var(--text)}
+#mediaHubPanel .mh-table td small{display:inline-block;max-width:260px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+#mediaHubPanel .mh-row-actions{min-width:170px;gap:6px}
+#mediaHubPanel .mh-row-actions .btn{min-height:32px;padding:6px 9px;font-size:10px}
+#mediaHubPanel .mh-status-pill{padding:5px 9px;border:1px solid rgba(90,190,130,.18);font-weight:700;letter-spacing:.02em;white-space:nowrap}
+#mediaHubPanel .mh-section-row{min-width:0;gap:10px;padding:12px 13px;border-radius:12px;transition:border-color .16s ease,background .16s ease}
+#mediaHubPanel .mh-section-row:hover{border-color:rgba(183,255,67,.34);background:rgba(183,255,67,.035)}
+#mediaHubPanel .mh-section-row strong{min-width:0;overflow-wrap:anywhere}
+#mediaHubPanel .mh-section-row button{min-width:34px;min-height:34px;flex:0 0 auto}
+#mediaHubPanel .mh-section-row input{width:17px;height:17px;flex:0 0 auto;accent-color:var(--green)}
+
+/* Light appearance for the Media Hub, keeping readable contrast */
+body[data-theme="light"] #mediaHubPanel>.panel-head{background:radial-gradient(ellipse at 4% 0%,rgba(52,123,24,.10),transparent 48%),linear-gradient(135deg,#f6fbf5,#edf4ef);border-color:#d6e4d7;box-shadow:0 14px 32px rgba(28,54,39,.07)}
+body[data-theme="light"] #mediaHubPanel .card{background:linear-gradient(145deg,#fff,#f8fbf9);border-color:#d7e2da;box-shadow:0 10px 26px rgba(28,54,39,.055)}
+body[data-theme="light"] #mediaHubPanel .card>.panel-head{border-color:#e3ebe5}
+body[data-theme="light"] #mediaHubPanel .field>span{color:#34483b}
+body[data-theme="light"] #mediaHubPanel .field input:not([type="checkbox"]),body[data-theme="light"] #mediaHubPanel .field textarea,body[data-theme="light"] #mediaHubPanel .field select,body[data-theme="light"] #mediaHubPanel .mh-toolbar input,body[data-theme="light"] #mediaHubPanel .mh-toolbar select{background:#fff;color:#17251e;border-color:#cbd8ce}
+body[data-theme="light"] #mediaHubPanel .field input::placeholder,body[data-theme="light"] #mediaHubPanel .field textarea::placeholder,body[data-theme="light"] #mediaHubPanel .mh-toolbar input::placeholder{color:#77877d}
+body[data-theme="light"] #mediaHubPanel .field.checkbox{background:#f6faf7;border-color:#d6e1da}
+body[data-theme="light"] #mediaHubPanel .mh-connect-gate{background:radial-gradient(ellipse at 0 0,rgba(52,123,24,.09),transparent 55%),linear-gradient(145deg,#fff,#f4f8f5);border-color:#d1dfd3;box-shadow:0 18px 40px rgba(28,54,39,.08)}
+body[data-theme="light"] #mediaHubPanel .mh-stats-grid .stat{background:linear-gradient(145deg,#fff,#f4f8f5);border-color:#d6e1da;box-shadow:0 8px 20px rgba(28,54,39,.05)}
+body[data-theme="light"] #mediaHubPanel .mh-stats-grid .stat:after{background:rgba(52,123,24,.08)}
+body[data-theme="light"] #mediaHubPanel .mh-toolbar{background:#f5f9f6;border-color:#dbe5dd}
+body[data-theme="light"] #mediaHubPanel .table-wrap{background:#fff;border-color:#d8e3db}
+body[data-theme="light"] #mediaHubPanel .mh-table th{background:#f1f6f2;color:#627368;border-color:#e0e9e3}
+body[data-theme="light"] #mediaHubPanel .mh-table td{border-color:#e7eee8}
+body[data-theme="light"] #mediaHubPanel .mh-table tbody tr:hover{background:#f6faf5}
+body[data-theme="light"] #mediaHubPanel .mh-table td strong{color:#17251e}
+body[data-theme="light"] #mediaHubPanel .mh-section-row{background:#f8fbf9;border-color:#d6e1da}
+body[data-theme="light"] #mediaHubPanel .mh-section-row button{background:#fff;color:#17251e;border-color:#d1ded5}
+
+/* Tablet and phone layout fixes */
+@media(max-width:900px){
+  .shell{padding:16px}
+  .layout{grid-template-columns:minmax(0,1fr);gap:13px}
+  .sidebar{position:static;top:auto;display:flex;gap:7px;overflow-x:auto;overscroll-behavior-inline:contain;padding:9px;scrollbar-width:thin;scrollbar-color:rgba(183,255,67,.35) transparent;-webkit-overflow-scrolling:touch}
+  .navbtn{flex:0 0 150px;min-width:150px;min-height:48px;padding:9px 11px}
+  .navbtn:hover{transform:none}
+  .navbtn.active{box-shadow:inset 0 -2px 0 var(--green)}
+  .mainpanel{min-height:0}
+}
+@media(max-width:700px){
+  .shell{padding:11px}
+  .topbar{position:relative;top:auto;align-items:flex-start;gap:12px;padding:13px}
+  .brand{width:100%}
+  .actions{min-width:0}
+  .topbar>.actions{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .topbar>.actions .btn{width:100%;min-width:0}
+  .sidebar{margin:0;border-radius:12px}
+  .mainpanel{padding:14px;border-radius:13px}
+  #mediaHubPanel>.panel-head{align-items:stretch;margin:0 0 15px;padding:17px 15px}
+  #mediaHubPanel>.panel-head>.actions{display:flex;flex-wrap:wrap;justify-content:flex-start}
+  #mediaHubPanel>.panel-head>.actions .btn{flex:1 1 auto}
+  #mediaHubPanel .card{padding:15px;margin:12px 0;border-radius:13px}
+  #mediaHubPanel .card>.panel-head{align-items:flex-start;flex-direction:column;gap:10px}
+  #mediaHubPanel .card>.panel-head>.btn{width:100%}
+  #mediaHubPanel .mh-connect-gate{margin:12px auto;padding:18px 15px}
+  #mediaHubPanel .mh-auth-form{grid-template-columns:minmax(0,1fr);gap:12px}
+  #mediaHubPanel .mh-auth-form .actions{grid-column:auto;display:grid;grid-template-columns:1fr 1fr}
+  #mediaHubPanel .mh-auth-form .actions .btn{width:100%;min-width:0}
+  #mediaHubPanel .mh-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 15px}
+  #mediaHubPanel .mh-stats-grid .stat{padding:13px 12px;border-radius:12px}
+  #mediaHubPanel .mh-stats-grid .stat span{font-size:9px;letter-spacing:.025em}
+  #mediaHubPanel .mh-form-grid{grid-template-columns:minmax(0,1fr);gap:13px}
+  #mediaHubPanel .mh-form-grid .field.full{grid-column:auto}
+  #mediaHubPanel .mh-form-grid .field.full.actions{display:flex;flex-direction:row;align-items:stretch}
+  #mediaHubPanel .mh-form-grid .field.full.actions .btn{flex:1 1 135px}
+  #mediaHubPanel .mh-form-grid .field.full.actions .status{flex:1 0 100%;margin:2px 0 0}
+  #mediaHubPanel .mh-toolbar{grid-template-columns:minmax(0,1fr);padding:10px;gap:8px}
+  #mediaHubPanel .mh-toolbar input,#mediaHubPanel .mh-toolbar select{min-height:43px}
+  #mediaHubPanel .mh-inline-form{grid-template-columns:minmax(0,1fr);gap:10px}
+  #mediaHubPanel .mh-inline-form .field{width:100%}
+  #mediaHubPanel .mh-inline-form .btn{width:100%}
+  #mediaHubPanel .mh-inline-form .status{margin:0;min-height:16px}
+  #mediaHubPanel .table-wrap{border-radius:10px}
+  #mediaHubPanel .mh-table{min-width:700px}
+  #mediaHubPanel .mh-section-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;padding:10px}
+  #mediaHubPanel .mh-section-row strong{font-size:12px}
+  #mediaHubPanel .mh-section-row small{grid-column:2/-1;grid-row:2}
+}
+@media(max-width:380px){
+  .shell{padding:8px}
+  .mainpanel{padding:11px}
+  .brand h1{font-size:14px}
+  .topbar>.actions{grid-template-columns:1fr 1fr;gap:6px}
+  .topbar>.actions .btn{padding:9px 7px;font-size:11px}
+  .navbtn{flex-basis:138px;min-width:138px;font-size:10px}
+  #mediaHubPanel .card{padding:12px}
+  #mediaHubPanel .mh-stats-grid .stat{padding:11px 9px}
+  #mediaHubPanel .mh-auth-form .actions{grid-template-columns:1fr}
+  #mediaHubPanel .mh-form-grid .field.full.actions .btn{flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.navbtn,#mediaHubPanel .mh-section-row{transition:none}}
+
+
+    .password-control{position:relative;width:100%;display:block}
+    .password-control>input{padding-right:48px!important}
+    .password-visibility-toggle{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center;padding:0;border:0;border-radius:8px;background:transparent;color:#9aa9a5;cursor:pointer}
+    .password-visibility-toggle:hover{background:rgba(183,255,67,.09);color:var(--green)}
+    .password-visibility-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .password-visibility-toggle:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+
+
+    /* Multi-site CMS v2 workspace system */
+    .workspace-context{display:flex;flex-direction:column;gap:3px;min-width:150px;padding:0 10px;border-left:1px solid var(--line)}
+    .workspace-context-label{font:9px ui-monospace,monospace;letter-spacing:.16em;color:var(--muted)}
+    .workspace-context strong{font-size:13px;line-height:1.2;color:var(--text)}
+    .workspace-context a{font-size:10px;color:var(--green);text-decoration:none}
+    .workspace-picker{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(16,23,24,.96),rgba(9,14,15,.98));padding:clamp(20px,4vw,42px);margin:20px 0 28px;box-shadow:0 28px 90px rgba(0,0,0,.23)}
+    .workspace-picker-head{max-width:760px;margin:0 auto 28px;text-align:center}
+    .workspace-picker-head .eyebrow{font:10px ui-monospace,monospace;letter-spacing:.18em;color:var(--green);margin-bottom:12px}
+    .workspace-picker-head h2{font-size:clamp(25px,4vw,38px);line-height:1.12;margin:0 0 10px;letter-spacing:-.04em}
+    .workspace-picker-head p{font-size:13px;line-height:1.65;color:var(--muted);margin:0 auto;max-width:620px}
+    .workspace-search-wrap,.section-search-wrap{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:0 13px}
+    .workspace-search-wrap{max-width:560px;margin:22px auto 0;min-height:48px;text-align:left}
+    .workspace-search-wrap>span,.section-search-wrap>span{font-size:21px;color:var(--muted)}
+    .workspace-search-wrap input,.section-search-wrap input{min-width:0;width:100%;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;color:var(--text)!important;padding:13px 0!important}
+    .workspace-search-wrap kbd{font:9px ui-monospace,monospace;color:var(--muted);border:1px solid var(--line);padding:4px 6px;border-radius:5px;white-space:nowrap}
+    .workspace-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:1060px;margin:0 auto}
+    .workspace-card{display:flex;flex-direction:column;align-items:stretch;text-align:left;min-width:0;min-height:208px;padding:20px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,var(--panel),var(--panel2));color:var(--text);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;cursor:pointer}
+    .workspace-card:hover,.workspace-card:focus-visible{transform:translateY(-3px);border-color:var(--green);box-shadow:0 18px 42px rgba(0,0,0,.23),0 0 0 3px color-mix(in srgb,var(--green) 12%,transparent);outline:none}
+    .workspace-card-top,.workspace-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .workspace-icon{width:38px;height:38px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--green) 44%,transparent);border-radius:11px;color:var(--green);font:700 12px ui-monospace,monospace;background:color-mix(in srgb,var(--green) 7%,transparent)}
+    .workspace-status{font:9px ui-monospace,monospace;letter-spacing:.13em;color:var(--green)}
+    .workspace-card-title{display:block;font-size:18px;font-weight:750;letter-spacing:-.025em;margin:20px 0 8px}
+    .workspace-card-desc{display:block;color:var(--muted);font-size:12px;line-height:1.65;flex:1}
+    .workspace-card-bottom{margin-top:20px;padding-top:13px;border-top:1px solid var(--line);font:9px ui-monospace,monospace;color:var(--muted);letter-spacing:.07em}
+    .workspace-arrow{color:var(--green);font-size:16px}
+    .alfachat-workspace-note{margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--muted);font-size:12px;line-height:1.65}
+    .alfachat-workspace-frame{display:block;width:100%;height:calc(100vh - 205px);min-height:760px;border:1px solid var(--line);border-radius:14px;background:#071018}
+    @media(max-width:700px){.alfachat-workspace-frame{height:calc(100vh - 190px);min-height:720px}}
+    .workspace-picker-foot{display:flex;justify-content:space-between;gap:16px;align-items:center;max-width:1060px;margin:22px auto 0;color:var(--muted);font-size:10px;line-height:1.55}
+    .workspace-count{white-space:nowrap;font:9px ui-monospace,monospace;letter-spacing:.11em;color:var(--green)}
+    .section-search-wrap{margin:4px 0 13px;min-height:42px}
+    .section-search-wrap input{font-size:12px!important}
+    .section-search-empty{margin:0 0 10px;padding:8px 10px;font-size:11px;color:var(--muted)}
+    .navbtn.search-hidden,.workspace-card.search-hidden{display:none!important}
+    .content-search-wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--panel2)}
+    .content-search-wrap>label{font-size:11px;color:var(--muted);white-space:nowrap}
+    .content-search-wrap>div{display:flex;align-items:center;gap:8px;min-width:0;flex:1;max-width:520px}
+    .content-search-wrap>div>span{color:var(--muted);font-size:19px}
+    .content-search-wrap input{min-width:0;width:100%;border:0;background:transparent;color:var(--text);outline:0;font-size:12px;padding:8px 0}
+    .content-search-wrap .btn{padding:7px 10px;font-size:10px}
+    .search-hidden{display:none!important}
+    .theme-profile-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}
+    .theme-profile-actions .btn{font-size:11px}
+    .media-asset-fields.search-hidden{display:none!important}
+    body[data-theme="light"] .workspace-picker{background:linear-gradient(145deg,#fff,#f4f8f5);box-shadow:0 20px 70px rgba(31,61,41,.08)}
+    body[data-theme="light"] .workspace-card{background:linear-gradient(145deg,#fff,#f7faf8)}
+    body[data-theme="light"] .workspace-card-desc{color:#5e7066}
+    body[data-theme="light"] .workspace-search-wrap,body[data-theme="light"] .section-search-wrap,body[data-theme="light"] .content-search-wrap{background:#f7faf8;border-color:#d6e1da}
+    body[data-theme="light"] .workspace-context{border-left-color:#d6e1da}
+    @media(max-width:900px){
+      .workspace-context{flex:1;border-left:0;padding:0 5px}
+      .workspace-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .content-search-wrap{align-items:stretch;flex-direction:column}
+      .content-search-wrap>div{max-width:none;width:100%}
+    }
+    @media(max-width:620px){
+      .workspace-grid{grid-template-columns:1fr}
+      .workspace-card{min-height:175px;padding:17px}
+      .workspace-picker-foot{align-items:flex-start;flex-direction:column}
+      .workspace-context{display:flex!important;flex-direction:row;align-items:center;gap:8px;width:100%;padding:7px 0;border-left:0;white-space:nowrap}
+      .workspace-context-label{display:none}
+      .section-search-wrap{grid-column:1/-1}
+      .workspace-search-wrap kbd{display:none}
+    }
+
+  
+/* Member-visible User Conversation board and admin reply thread */
+#mediaHubPanel .mh-conversation-count{flex:0 0 auto;border:1px solid rgba(183,255,67,.22);border-radius:99px;padding:7px 11px;color:var(--green);font-size:10px;font-weight:800;white-space:nowrap}
+#mediaHubPanel .mh-conversation-toolbar{grid-template-columns:minmax(0,1fr) minmax(160px,220px)}
+#mediaHubPanel .mh-conversations-card #mhConversationsNotice{margin:0 0 10px;font-size:11px;line-height:1.6;overflow-wrap:anywhere}
+#mediaHubPanel .mh-conversation-detail{margin-top:18px;padding:16px;border:1px solid rgba(183,255,67,.2);border-radius:14px;background:linear-gradient(145deg,rgba(183,255,67,.035),rgba(0,0,0,.1))}
+#mediaHubPanel .mh-conversation-detail[hidden]{display:none}
+#mediaHubPanel .mh-conversation-detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+#mediaHubPanel .mh-conversation-detail-head h4{margin:5px 0;font-size:17px;overflow-wrap:anywhere}
+#mediaHubPanel .mh-conversation-detail-head p{margin:0;color:var(--muted);font-size:10px;line-height:1.6;overflow-wrap:anywhere}
+#mediaHubPanel .mh-conversation-messages{display:grid;gap:10px;max-height:460px;overflow:auto;padding:15px 2px;scrollbar-width:thin}
+#mediaHubPanel .mh-conversation-message{max-width:88%;padding:11px 13px;border:1px solid rgba(139,164,151,.18);border-radius:12px;background:rgba(255,255,255,.025);overflow-wrap:anywhere}
+#mediaHubPanel .mh-conversation-message.admin{margin-left:auto;border-color:rgba(183,255,67,.22);background:rgba(183,255,67,.045)}
+#mediaHubPanel .mh-conversation-message-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px;color:var(--muted);font-size:10px}
+#mediaHubPanel .mh-conversation-message-meta strong{color:var(--text)}
+#mediaHubPanel .mh-conversation-message p{margin:0;color:var(--text);font-size:12px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+#mediaHubPanel .mh-conversation-message p a{color:var(--green);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+#mediaHubPanel .mh-conversation-reply-form{display:grid;gap:9px;padding-top:13px;border-top:1px solid var(--line)}
+#mediaHubPanel .mh-conversation-reply-form .field textarea{min-height:96px}
+#mediaHubPanel .mh-conversation-reply-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#mediaHubPanel #mhConversationReplyHint{margin:0;font-size:10px;line-height:1.5}
+#mediaHubPanel #mhConversationReplyMessage{margin:0;overflow-wrap:anywhere}
+body[data-theme="light"] #mediaHubPanel .mh-conversation-detail{background:linear-gradient(145deg,#f4f9f3,#fff);border-color:#d4e2d5}
+body[data-theme="light"] #mediaHubPanel .mh-conversation-message{background:#f7faf7;border-color:#dce7de}
+body[data-theme="light"] #mediaHubPanel .mh-conversation-message.admin{background:#eff7ed;border-color:#cfe0c8}
+body[data-theme="light"] #mediaHubPanel .mh-conversation-message-meta strong,body[data-theme="light"] #mediaHubPanel .mh-conversation-message p{color:#17251e}
+@media(max-width:640px){#mediaHubPanel .mh-conversation-toolbar{grid-template-columns:1fr}#mediaHubPanel .mh-conversation-detail{padding:12px}#mediaHubPanel .mh-conversation-detail-head{flex-direction:column}#mediaHubPanel .mh-conversation-message{max-width:100%}#mediaHubPanel .mh-conversation-reply-footer{align-items:stretch}#mediaHubPanel .mh-conversation-reply-footer .btn{width:100%}}
+
+
+    #cyberToolkitPanel>.panel-head{padding:20px 22px;border:1px solid rgba(103,247,196,.18);border-radius:15px;background:radial-gradient(ellipse at 5% 0%,rgba(103,247,196,.12),transparent 48%),linear-gradient(135deg,#101e20,#0b1117);}
+    #cyberToolkitPanel .card{background:linear-gradient(145deg,#10191b,#0b1117);border-color:rgba(103,247,196,.12)}
+    #cyberToolkitPanel .card h3{color:#dff8ef;margin-bottom:14px}
+    #cyberToolkitPanel input[type="color"]{min-height:43px;padding:4px;cursor:pointer}
+    #cyberToolkitPanel input[type="checkbox"]{accent-color:#67f7c4}
+    #cyberToolkitPanel .notice a{color:#67f7c4}
+    @media(max-width:600px){#cyberToolkitPanel>.panel-head{padding:16px}}
+
+</style>
+</head>
+<body>
+  <main id="loginScreen" class="login-wrap">
+    <section class="login-card">
+      <div class="mark" style="margin-bottom:16px">CA</div>
+      <h1>CyberAlfa CMS <span style="color:var(--green)">v2.2</span></h1>
+      <p>Sign in first. Then choose the website or page you want to manage.</p>
+      <form id="loginForm">
+        <div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="username" required></div>
+        <div class="field"><label for="loginPassword">Password</label><div class="password-control"><input id="loginPassword" type="password" autocomplete="current-password" required><button class="password-visibility-toggle" type="button" data-password-toggle="loginPassword" aria-label="Show password" title="Show password"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div>
+        <button class="btn primary" type="submit" style="width:100%">Sign in</button>
+      </form>
+      <p id="loginMessage" class="hint" role="status" style="margin-top:14px"></p>
+      <p class="hint">Do not share your password, private credentials, or account recovery codes.</p>
+    </section>
+  </main>
+
+  <div id="appScreen" class="shell hidden">
+    <header class="topbar">
+      <div class="brand"><div class="mark">CA</div><div><h1>CyberAlfa CMS v2.2</h1><p id="topbarSubtitle">Multi-site workspace · Content · Design · Publishing</p></div></div>
+      <div class="workspace-context hidden" id="workspaceContext"><span class="workspace-context-label">CURRENT WEBSITE</span><strong id="activeWorkspaceName">—</strong><a id="activeWorkspaceUrl" href="#" target="_blank" rel="noopener noreferrer">Open website ↗</a></div>
+      <div class="actions">
+        <button id="themeToggle" class="btn theme-toggle" type="button" aria-label="Switch color theme">☀ Light mode</button>
+        <button id="switchWorkspaceButton" class="btn hidden" type="button">⌂ Websites</button>
+        <button id="backButton" class="btn" type="button">← Back</button>
+        <button id="previewButton" class="btn" type="button">Preview</button>
+        <button id="saveDraftButton" class="btn" type="button">Save Draft</button>
+        <button id="publishButton" class="btn primary" type="button">Publish</button>
+        <button id="logoutButton" class="btn" type="button">Log out</button>
+      </div>
+    </header>
+
+    <section id="workspacePicker" class="workspace-picker hidden" aria-labelledby="workspacePickerTitle">
+      <div class="workspace-picker-head">
+        <div class="eyebrow">CYBERALFA CMS / WORKSPACE SELECTOR</div>
+        <h2 id="workspacePickerTitle">Which website are you working on?</h2>
+        <p>Choose a connected website or page. The dashboard will open only the controls that belong to it.</p>
+        <label class="workspace-search-wrap" for="workspaceSearch">
+          <span aria-hidden="true">⌕</span>
+          <input id="workspaceSearch" type="search" autocomplete="off" placeholder="Find a website or workspace…">
+          <kbd>CTRL K</kbd>
+        </label>
+      </div>
+      <div id="workspaceGrid" class="workspace-grid">
+        <button class="workspace-card" type="button" data-select-workspace="cyberalfa">
+          <span class="workspace-card-top"><span class="workspace-icon">CA</span><span class="workspace-status">CONFIGURED</span></span>
+          <span class="workspace-card-title">CyberAlfa Website</span>
+          <span class="workspace-card-desc">Main homepage, page content, qualifications, projects, navigation, design, CV and publishing history.</span>
+          <span class="workspace-card-bottom"><span>NETLIFY · MAIN SITE</span><span class="workspace-arrow">↗</span></span>
+        </button>
+        <button class="workspace-card" type="button" data-select-workspace="alfaVision">
+          <span class="workspace-card-top"><span class="workspace-icon">A.</span><span class="workspace-status">CONFIGURED</span></span>
+          <span class="workspace-card-title">ALFA Vision</span>
+          <span class="workspace-card-desc">Brand identity, ALFA meaning, philosophy, research domains, methodology, long-term vision and shared theme colors.</span>
+          <span class="workspace-card-bottom"><span>GITHUB PAGES · VISION</span><span class="workspace-arrow">↗</span></span>
+        </button>
+        <button class="workspace-card" type="button" data-select-workspace="webPaths">
+          <span class="workspace-card-top"><span class="workspace-icon">WP</span><span class="workspace-status">CONFIGURED</span></span>
+          <span class="workspace-card-title">Web Paths Directory</span>
+          <span class="workspace-card-desc">Manage directory introduction, category links, card order, destinations, visibility and shared theme colors.</span>
+          <span class="workspace-card-bottom"><span>GITHUB PAGES · DIRECTORY</span><span class="workspace-arrow">↗</span></span>
+        </button>
+        <button class="workspace-card" type="button" data-select-workspace="mediaHub">
+          <span class="workspace-card-top"><span class="workspace-icon">MH</span><span class="workspace-status">CONFIGURED</span></span>
+          <span class="workspace-card-title">Public Media Hub</span>
+          <span class="workspace-card-desc">Manage media, categories, comments and members. The Hub keeps its separate verified Admin connection.</span>
+          <span class="workspace-card-bottom"><span>GITHUB PAGES · MEDIA</span><span class="workspace-arrow">↗</span></span>
+        </button>
+        <button class="workspace-card" type="button" data-select-workspace="alfaChat">
+          <span class="workspace-card-top"><span class="workspace-icon">AC</span><span class="workspace-status">OWNER-VERIFIED</span></span>
+          <span class="workspace-card-title">ALFA Chat</span>
+          <span class="workspace-card-desc">Manage member problems, reports, users, groups, moderators, announcements, platform settings and audit history from this CMS.</span>
+          <span class="workspace-card-bottom"><span>ALFA CHAT · LIVE ADMIN</span><span class="workspace-arrow">↗</span></span>
+        </button>
+        <button class="workspace-card" type="button" data-select-workspace="cyberToolkit">
+          <span class="workspace-card-top"><span class="workspace-icon">CT</span><span class="workspace-status">CONNECTED</span></span>
+          <span class="workspace-card-title">Cyber Toolkit</span>
+          <span class="workspace-card-desc">Control toolkit identity, hero content, theme accents, background media, module visibility, navigation labels and every tool's public descriptions.</span>
+          <span class="workspace-card-bottom"><span>NETLIFY · SECURITY LAB</span><span class="workspace-arrow">↗</span></span>
+        </button>
+      </div>
+      <p id="workspaceSearchEmpty" class="empty hidden">No connected website matches that search.</p>
+      <div class="workspace-picker-foot">
+        <span>Each workspace opens only its connected controls. ALFA Chat keeps its own Owner verification and backend permission checks.</span>
+        <span class="workspace-count">6 WORKSPACES CONFIGURED</span>
+      </div>
+    </section>
+
+    <div class="layout hidden" id="workspaceLayout">
+      <aside class="sidebar" aria-label="CMS sections">
+        <label class="section-search-wrap" for="sectionSearch"><span aria-hidden="true">⌕</span><input id="sectionSearch" type="search" placeholder="Search sections…" autocomplete="off"></label>
+        <p id="sectionSearchEmpty" class="section-search-empty hidden">No sections found.</p>
+        <button class="navbtn active" data-panel="overview" data-workspaces="cyberalfa">Overview<small>CMS status</small></button>
+        <button class="navbtn" data-panel="home" data-workspaces="cyberalfa">Home & SEO<small>Hero and metadata</small></button>
+        <button class="navbtn" data-panel="sections" data-workspaces="cyberalfa">Page Sections<small>About, hosting, contact</small></button>
+        <button class="navbtn" data-panel="qualifications" data-workspaces="cyberalfa">Qualifications<small>Add, edit, delete</small></button>
+        <button class="navbtn" data-panel="skills" data-workspaces="cyberalfa">Skills<small>Add, edit, delete</small></button>
+        <button class="navbtn" data-panel="research" data-workspaces="cyberalfa">Research<small>Add, edit, delete</small></button>
+        <button class="navbtn" data-panel="projects" data-workspaces="cyberalfa">Projects<small>Add, edit, delete</small></button>
+        <button class="navbtn" data-panel="alfaHome" data-workspaces="cyberalfa">ALFA Home Card<small>Homepage feature · content and meaning</small></button>
+        <button class="navbtn" data-panel="alfaVision" data-workspaces="alfaVision">ALFA Vision<small>Separate vision page · full content</small></button>
+        <button class="navbtn" data-panel="navigation" data-workspaces="cyberalfa">Navigation<small>Menu links</small></button>
+        <button class="navbtn" data-panel="webPaths" data-workspaces="webPaths">Web Paths<small>3D directory · <span id="webPathsNavCount">31</span> links</small></button>
+        <button class="navbtn" data-panel="media" data-workspaces="cyberalfa,alfaVision,webPaths">Media & Design<small>URLs and theme colors</small></button>
+        <button class="navbtn" data-panel="mediaHub" data-workspaces="mediaHub">Media Hub<small>Videos, photos and learning</small></button>
+        <button class="navbtn" data-panel="cyberToolkit" data-workspaces="cyberToolkit">Cyber Toolkit<small>Brand, content, design and modules</small></button>
+        <button class="navbtn" data-panel="alfachatAdmin" data-workspaces="alfaChat">ALFA Chat<small>Reports, users, groups and controls</small></button>
+        <button class="navbtn" data-panel="cv" data-workspaces="cyberalfa">CV Builder<small>Build and publish your CV</small></button>
+        <button class="navbtn" data-panel="history" data-workspaces="cyberalfa,alfaVision,webPaths">Version History<small>Restore a published version</small></button>
+      </aside>
+      <section class="mainpanel">
+        <div class="content-search-wrap" id="contentSearchWrap"><label for="contentSearch">Search in this section</label><div><span aria-hidden="true">⌕</span><input id="contentSearch" type="search" placeholder="Find a field, card or saved value in this section…" autocomplete="off"><button id="clearContentSearch" class="btn" type="button">Clear</button></div></div>
+        <p id="contentSearchEmpty" class="empty hidden" role="status">No matching fields or cards were found in this section.</p>
+        <div id="overviewPanel" class="panel">
+          <div class="panel-head"><div><h2>Website overview</h2><p>Manage the content currently shown on CyberAlfa. Your original layout and existing website scripts remain separate from this dashboard.</p></div><span id="saveStatus" class="status">Not saved in this session</span></div>
+          <div class="stats">
+            <div class="stat"><strong id="countQualifications">7</strong><span>Qualifications</span></div>
+            <div class="stat"><strong id="countSkills">5</strong><span>Skills</span></div>
+            <div class="stat"><strong id="countResearch">4</strong><span>Research items</span></div>
+            <div class="stat"><strong id="countProjects">3</strong><span>Projects</span></div>
+          </div>
+          <div class="card"><h3>How publishing works</h3><p class="hint">Save Draft stores your changes privately in the CyberALFA content service. Preview sends the current draft to a preview copy of your website. Publish updates the public content document that the website reads. A version snapshot is saved when publishing.</p></div>
+          <div class="notice warn">Media is currently managed through image/video URLs. Direct file uploads are not enabled in this build because cloud file storage has not been configured and reviewed.</div>
+          <div class="card"><h3>Original source protection</h3><p class="hint">This build adds new CMS files and one additional runtime script reference. It does not remove your existing HTML, CSS, JavaScript, sections, animations, or website features.</p></div>
+        </div>
+
+        <div id="homePanel" class="panel hidden">
+          <div class="panel-head"><div><h2>Home & SEO</h2><p>Edit your browser title, search description, hero text and introduction.</p></div></div>
+          <div class="grid">
+            <div class="field full"><label>Website title</label><input data-bind="siteTitle"></div>
+            <div class="field full"><label>SEO meta description</label><textarea data-bind="metaDescription"></textarea></div>
+            <div class="field"><label>Hero status line</label><input data-bind="heroStatus"></div>
+            <div class="field"><label>Hero eyebrow</label><input data-bind="heroEyebrow"></div>
+            <div class="field full"><label>Hero headline (use a new line for the green accent line)</label><textarea data-bind="heroTitle"></textarea></div>
+            <div class="field full"><label>Hero description</label><textarea data-bind="heroDescription"></textarea></div>
+          </div>
+        </div>
+
+        <div id="sectionsPanel" class="panel hidden">
+          <div class="panel-head"><div><h2>Page sections</h2><p>Update section headings, text, project spotlights, feedback details and contact information.</p></div></div>
+          <div class="grid">
+            <div class="field"><label>About heading (new line = accent line)</label><textarea data-bind="aboutTitle"></textarea></div>
+            <div class="field"><label>Qualifications heading</label><textarea data-bind="qualificationsTitle"></textarea></div>
+            <div class="field full"><label>About text</label><textarea data-bind="aboutText"></textarea></div>
+            <div class="field full"><label>About secondary text</label><textarea data-bind="aboutExtra"></textarea></div>
+            <div class="field"><label>Skills heading</label><textarea data-bind="skillsTitle"></textarea></div>
+            <div class="field"><label>Research heading</label><textarea data-bind="researchTitle"></textarea></div>
+            <div class="field"><label>Projects heading</label><textarea data-bind="projectsTitle"></textarea></div>
+            <div class="field"><label>Contact heading</label><textarea data-bind="contactTitle"></textarea></div>
+            <div class="field full"><label>Contact introduction</label><textarea data-bind="contactDescription"></textarea></div>
+            <div class="field"><label>Contact email</label><input data-bind="contactEmail" type="email"></div>
+            <div class="field"><label>GitHub URL</label><input data-bind="githubUrl" type="url"></div>
+            <div class="field"><label>LinkedIn URL</label><input data-bind="linkedinUrl" type="url"></div>
+            <div class="field"><label>Web Hosting heading</label><input data-bind="hostingTitle"></div>
+            <div class="field"><label>Feedback heading</label><input data-bind="feedbackTitle"></div>
+            <div class="field full"><label>Web Hosting description</label><textarea data-bind="hostingDescription"></textarea></div>
+            <div class="field full"><label>Community feedback description</label><textarea data-bind="feedbackDescription"></textarea></div>
+            <div class="field"><label>Feedback page URL</label><input data-bind="feedbackUrl" type="url"></div>
+            <div class="field"><label>Cyber Toolkit title</label><input data-bind="toolkitTitle"></div>
+            <div class="field"><label>Cyber Toolkit badge</label><input data-bind="toolkitBadge"></div>
+            <div class="field full"><label>Cyber Toolkit description</label><textarea data-bind="toolkitDescription"></textarea></div>
+            <div class="field"><label>Cyber Toolkit URL</label><input data-bind="toolkitUrl" type="url"></div>
+            <div class="field"><label>Bug Bounty Calculator title</label><input data-bind="researchToolTitle"></div>
+            <div class="field full"><label>Bug Bounty Calculator description</label><textarea data-bind="researchToolDescription"></textarea></div>
+            <div class="field"><label>Bug Bounty Calculator URL</label><input data-bind="researchToolUrl" type="url"></div>
+          </div>
+        </div>
+
+        <div id="qualificationsPanel" class="panel hidden"><div class="panel-head"><div><h2>Qualifications manager</h2><p>Edit or add education and training cards. Delete removes only the selected CMS card after confirmation.</p></div></div><div id="qualificationsEditor"></div><div class="add-row"><button class="btn" data-add="qualifications">＋ Add qualification</button></div></div>
+        <div id="skillsPanel" class="panel hidden"><div class="panel-head"><div><h2>Skills manager</h2><p>Manage the skill cards shown in your Security Toolkit section.</p></div></div><div id="skillsEditor"></div><div class="add-row"><button class="btn" data-add="skills">＋ Add skill</button></div></div>
+        <div id="researchPanel" class="panel hidden"><div class="panel-head"><div><h2>Research manager</h2><p>Manage research cards, their status and optional destination links.</p></div></div><div id="researchEditor"></div><div class="add-row"><button class="btn" data-add="research">＋ Add research item</button></div></div>
+        <div id="projectsPanel" class="panel hidden"><div class="panel-head"><div><h2>Projects manager</h2><p>Manage cards in the Selected Work section. Mark one card as featured to retain the larger layout.</p></div></div><div id="projectsEditor"></div><div class="add-row"><button class="btn" data-add="projects">＋ Add project</button></div></div>
+
+        <div id="alfaHomePanel" class="panel hidden">
+          <div class="panel-head">
+            <div><h2>ALFA homepage feature</h2><p>Control the ALFA card shown on the CyberAlfa homepage. This is separate from the full ALFA Vision page.</p></div>
+          </div>
+          <div class="notice">This panel controls the exact homepage section titled “A name for the work beneath the surface.” Text, visibility, button URL, card labels and the four ALFA meanings are stored in the existing CyberAlfa content document. Save Draft, Preview and Publish work as usual.</div>
+          <details class="color-group" open>
+            <summary>Section visibility and introduction</summary>
+            <div class="grid">
+              <label class="field"><span>Show this section</span><input data-bind="alfa.enabled" type="checkbox"></label>
+              <label class="field"><span>Small kicker above the section</span><input data-bind="alfa.kicker" maxlength="120"></label>
+              <label class="field"><span>Small label above the heading</span><input data-bind="alfa.label" maxlength="120"></label>
+              <label class="field"><span>Heading — first line</span><input data-bind="alfa.titleLead" maxlength="120"></label>
+              <label class="field"><span>Heading — accent line</span><input data-bind="alfa.titleAccent" maxlength="120"></label>
+              <label class="field full"><span>Introduction paragraph</span><textarea data-bind="alfa.introduction" rows="4" maxlength="1200"></textarea></label>
+              <label class="field full"><span>Research focus paragraph</span><textarea data-bind="alfa.researchFocus" rows="4" maxlength="1200"></textarea></label>
+              <label class="field full"><span>Long-term direction paragraph</span><textarea data-bind="alfa.longView" rows="4" maxlength="1200"></textarea></label>
+            </div>
+          </details>
+          <details class="color-group" open>
+            <summary>Button and supporting text</summary>
+            <div class="grid">
+              <label class="field"><span>Button label</span><input data-bind="alfa.buttonLabel" maxlength="70"></label>
+              <label class="field"><span>Button destination URL</span><input data-bind="alfa.buttonUrl" type="url" placeholder="https://…"></label>
+              <label class="field full"><span>Small note below the button</span><input data-bind="alfa.note" maxlength="180"></label>
+            </div>
+          </details>
+          <details class="color-group" open>
+            <summary>Meaning card</summary>
+            <div class="grid">
+              <label class="field"><span>Card top label</span><input data-bind="alfa.cardEyebrow" maxlength="80"></label>
+              <label class="field"><span>Card heading</span><input data-bind="alfa.cardHeading" maxlength="100"></label>
+              <label class="field"><span>Card footer — left</span><input data-bind="alfa.cardFooterLeft" maxlength="80"></label>
+              <label class="field"><span>Card footer — right</span><input data-bind="alfa.cardFooterRight" maxlength="80"></label>
+            </div>
+            <div class="panel-head"><div><h3>ALFA meaning entries</h3><p>Add, edit, delete or reorder the letters and their explanations. The same list is rendered on the homepage card.</p></div></div>
+            <div id="alfaLettersEditor"></div>
+            <div class="add-row"><button class="btn" type="button" data-add="alfaLetters">＋ Add meaning entry</button></div>
+          </details>
+          <div class="notice warn">The homepage feature and the separate ALFA Vision page have different content editors. Use the ALFA Vision workspace to edit the full page.</div>
+        </div>
+
+        <div id="alfaVisionPanel" class="panel hidden">
+          <div class="panel-head">
+            <div><h2>ALFA Vision page</h2><p>Manage the separate CyberAlfa ALFA Vision page. These fields and lists are published through the existing CyberAlfa content document.</p></div>
+          </div>
+          <div class="notice">The page at <strong>vofbts765-spec.github.io/ALFA_project/</strong> reads the same published CyberAlfa CMS document. Edit here, Save Draft, use Preview, then Publish. No separate admin sign-in connection is used.</div>
+          <details class="color-group" open>
+            <summary>Page identity & navigation</summary>
+            <div class="grid">
+              <div class="field full"><label>Browser page title</label><input data-bind="alfaVision.pageTitle"></div>
+              <div class="field full"><label>SEO description</label><textarea data-bind="alfaVision.metaDescription"></textarea></div>
+              <div class="field"><label>Brand mark</label><input data-bind="alfaVision.brandMark"></div>
+              <div class="field"><label>Brand first word</label><input data-bind="alfaVision.brandNameMain"></div>
+              <div class="field"><label>Brand accent word</label><input data-bind="alfaVision.brandNameAccent"></div>
+              <div class="field"><label>Header button label</label><input data-bind="alfaVision.headerCtaLabel"></div>
+              <div class="field full"><label>Header button destination</label><input data-bind="alfaVision.headerCtaUrl" placeholder="#vision or https://…"></div>
+            </div>
+            <div class="panel-head"><div><h3>Navigation links</h3><p>Change the labels, destinations, order, or number of links in the ALFA Vision header.</p></div></div>
+            <div id="alfaVisionNavLinksEditor"></div>
+            <div class="add-row"><button class="btn" type="button" data-add="alfaVisionNavLinks">＋ Add navigation link</button></div>
+          </details>
+          <details class="color-group" open>
+            <summary>Opening / Hero section</summary>
+            <div class="grid">
+              <div class="field full"><label>Hero kicker</label><input data-bind="alfaVision.heroKicker"></div>
+              <div class="field"><label>Main title first line</label><input data-bind="alfaVision.heroTitleMain"></div>
+              <div class="field"><label>Main title accent line</label><input data-bind="alfaVision.heroTitleAccent"></div>
+              <div class="field full"><label>Hero subtitle</label><input data-bind="alfaVision.heroSubtitle"></div>
+              <div class="field full"><label>Hero description</label><textarea data-bind="alfaVision.heroCopy"></textarea></div>
+              <div class="field"><label>Primary button label</label><input data-bind="alfaVision.heroPrimaryLabel"></div>
+              <div class="field"><label>Primary button destination</label><input data-bind="alfaVision.heroPrimaryUrl"></div>
+              <div class="field"><label>Secondary button label</label><input data-bind="alfaVision.heroSecondaryLabel"></div>
+              <div class="field"><label>Secondary button destination</label><input data-bind="alfaVision.heroSecondaryUrl"></div>
+              <div class="field"><label>Scroll cue</label><input data-bind="alfaVision.scrollCue"></div>
+            </div>
+            <div class="panel-head"><div><h3>Hero supporting labels</h3><p>Small phrases shown under the two main buttons.</p></div></div>
+            <div id="alfaVisionHeroMetaEditor"></div>
+            <div class="add-row"><button class="btn" type="button" data-add="alfaVisionHeroMeta">＋ Add hero label</button></div>
+          </details>
+          <details class="color-group" open>
+            <summary>Meaning / ALFA expansion</summary>
+            <div class="grid">
+              <div class="field"><label>Section kicker</label><input data-bind="alfaVision.meaningEyebrow"></div>
+              <div class="field"><label>Card label</label><input data-bind="alfaVision.meaningCardLabel"></div>
+              <div class="field"><label>Heading first line</label><input data-bind="alfaVision.meaningHeadingMain"></div>
+              <div class="field"><label>Heading accent line</label><input data-bind="alfaVision.meaningHeadingAccent"></div>
+              <div class="field full"><label>First explanation paragraph</label><textarea data-bind="alfaVision.meaningCopyOne"></textarea></div>
+              <div class="field full"><label>Second explanation paragraph</label><textarea data-bind="alfaVision.meaningCopyTwo"></textarea></div>
+              <div class="field full"><label>ALFA expansion text</label><input data-bind="alfaVision.meaningExpansion"></div>
+            </div>
+            <div class="panel-head"><div><h3>ALFA letters</h3><p>Add, edit, delete, or reorder the letter meanings shown in the card.</p></div></div>
+            <div id="alfaVisionLettersEditor"></div>
+            <div class="add-row"><button class="btn" type="button" data-add="alfaVisionLetters">＋ Add letter</button></div>
+          </details>
+          <details class="color-group" open>
+            <summary>Philosophy section</summary>
+            <div class="grid">
+              <div class="field"><label>Section kicker</label><input data-bind="alfaVision.philosophyEyebrow"></div>
+              <div class="field"><label>Heading first line</label><input data-bind="alfaVision.philosophyHeadingMain"></div>
+              <div class="field"><label>Heading accent line</label><input data-bind="alfaVision.philosophyHeadingAccent"></div>
+              <div class="field full"><label>Section description</label><textarea data-bind="alfaVision.philosophyCopy"></textarea></div>
+            </div>
+            <div class="panel-head"><div><h3>Principle cards</h3><p>Manage all title and paragraph text shown in the principles section.</p></div></div>
+            <div id="alfaVisionPrinciplesEditor"></div>
+            <div class="add-row"><button class="btn" type="button" data-add="alfaVisionPrinciples">＋ Add principle</button></div>
+          </details>
+          <details class="color-group" open>
+            <summary>Research domains</summary>
+            <div class="grid">
+              <div class="field"><label>Section kicker</label><input data-bind="alfaVision.researchEyebrow"></div>
+              <div class="field"><label>Heading first line</label><input data-bind="alfaVision.researchHeadingMain"></div>
+              <div class="field"><label>Heading accent line</label><input data-bind="alfaVision.researchHeadingAccent"></div>
+              <div class="field full"><label>Section description</label><textarea data-bind="alfaVision.researchCopy"></textarea></div>
+            </div>
+            <div class="panel-head"><div><h3>Research domain cards</h3><p>Manage vulnerability research, exploit development, reverse engineering and other domains.</p></div></div>
+            <div id="alfaVisionDomainsEditor"></div>
+            <div class="add-row"><button class="btn" type="button" data-add="alfaVisionDomains">＋ Add research domain</button></div>
+          </details>
+          <details class="color-group" open>
+            <summary>Research approach</summary>
+            <div class="grid">
+              <div class="field"><label>Section kicker</label><input data-bind="alfaVision.approachEyebrow"></div>
+              <div class="field"><label>Heading first line</label><input data-bind="alfaVision.approachHeadingMain"></div>
+              <div class="field"><label>Heading accent line</label><input data-bind="alfaVision.approachHeadingAccent"></div>
+              <div class="field full"><label>Section description</label><textarea data-bind="alfaVision.approachCopy"></textarea></div>
+            </div>
+            <div class="panel-head"><div><h3>Stages and standards</h3><p>Add, edit, delete, or reorder the process cards.</p></div></div>
+            <div id="alfaVisionStepsEditor"></div>
+            <div class="add-row"><button class="btn" type="button" data-add="alfaVisionSteps">＋ Add stage / standard</button></div>
+          </details>
+          <details class="color-group" open>
+            <summary>Long-term vision & closing section</summary>
+            <div class="grid">
+              <div class="field"><label>Vision section kicker</label><input data-bind="alfaVision.visionEyebrow"></div>
+              <div class="field"><label>Vision heading first line</label><input data-bind="alfaVision.visionHeadingMain"></div>
+              <div class="field"><label>Vision heading accent line</label><input data-bind="alfaVision.visionHeadingAccent"></div>
+              <div class="field full"><label>Vision paragraph one</label><textarea data-bind="alfaVision.visionCopyOne"></textarea></div>
+              <div class="field full"><label>Vision paragraph two</label><textarea data-bind="alfaVision.visionCopyTwo"></textarea></div>
+              <div class="field"><label>Closing kicker</label><input data-bind="alfaVision.closingEyebrow"></div>
+              <div class="field"><label>Closing heading first line</label><input data-bind="alfaVision.closingHeadingMain"></div>
+              <div class="field"><label>Closing heading accent line</label><input data-bind="alfaVision.closingHeadingAccent"></div>
+              <div class="field full"><label>Closing paragraph</label><textarea data-bind="alfaVision.closingCopy"></textarea></div>
+              <div class="field"><label>Primary closing button label</label><input data-bind="alfaVision.closingPrimaryLabel"></div>
+              <div class="field"><label>Primary closing button URL</label><input data-bind="alfaVision.closingPrimaryUrl"></div>
+              <div class="field"><label>Secondary closing button label</label><input data-bind="alfaVision.closingSecondaryLabel"></div>
+              <div class="field"><label>Secondary closing button URL</label><input data-bind="alfaVision.closingSecondaryUrl"></div>
+              <div class="field"><label>Footer brand</label><input data-bind="alfaVision.footerBrand"></div>
+              <div class="field"><label>Footer descriptor</label><input data-bind="alfaVision.footerDescriptor"></div>
+              <div class="field"><label>Footer meaning line</label><input data-bind="alfaVision.footerMeaning"></div>
+              <div class="field"><label>Footer link label</label><input data-bind="alfaVision.footerLinkLabel"></div>
+              <div class="field full"><label>Footer link URL</label><input data-bind="alfaVision.footerLinkUrl"></div>
+            </div>
+            <div class="panel-head"><div><h3>Vision foot labels</h3><p>Short values displayed at the bottom of the Vision panel.</p></div></div>
+            <div id="alfaVisionVisionFootEditor"></div>
+            <div class="add-row"><button class="btn" type="button" data-add="alfaVisionVisionFoot">＋ Add vision label</button></div>
+          </details>
+          <div class="notice warn">Changes in this panel use the normal CyberAlfa Save Draft / Preview / Publish workflow. The public ALFA Vision page will only show the updated text after Publish.</div>
+        </div>
+
+        <div id="navigationPanel" class="panel hidden"><div class="panel-head"><div><h2>Navigation manager</h2><p>Edit the existing menu labels and destinations.</p></div></div><div id="navigationEditor"></div><div class="add-row"><button type="button" class="btn" data-add="navLinks">＋ Add menu link</button></div></div>
+
+        <div id="webPathsPanel" class="panel hidden">
+          <div class="panel-head">
+            <div><h2>Web Paths manager</h2><p>Control the separate 3D View All Web Paths page. Manage every card, its destination, category, display order and visibility.</p></div>
+          </div>
+          <div class="notice">This page uses the existing CyberAlfa CMS content service and the existing <strong>published content document</strong>. Save Draft keeps your changes in the CMS draft; Publish updates the public directory. No second admin sign-in connection is used.</div>
+          <section class="card">
+            <h3>Web Paths page content</h3>
+            <div class="grid">
+              <label class="field full"><span>Browser page title</span><input data-bind="webPathsSettings.pageTitle" maxlength="120"></label>
+              <label class="field"><span>Hero eyebrow</span><input data-bind="webPathsSettings.eyebrow" maxlength="100"></label>
+              <label class="field"><span>Main heading</span><input data-bind="webPathsSettings.headingMain" maxlength="100"></label>
+              <label class="field"><span>Accent heading</span><input data-bind="webPathsSettings.headingAccent" maxlength="100"></label>
+              <label class="field"><span>Main button label</span><input data-bind="webPathsSettings.ctaLabel" maxlength="80"></label>
+              <label class="field full"><span>Hero description</span><textarea data-bind="webPathsSettings.heroDescription" rows="3" maxlength="500"></textarea></label>
+              <label class="field"><span>Directory eyebrow</span><input data-bind="webPathsSettings.directoryKicker" maxlength="80"></label>
+              <label class="field"><span>Directory heading</span><input data-bind="webPathsSettings.directoryTitle" maxlength="120"></label>
+              <label class="field full"><span>Directory description</span><textarea data-bind="webPathsSettings.directoryDescription" rows="2" maxlength="400"></textarea></label>
+              <label class="field"><span>Footer label</span><input data-bind="webPathsSettings.footerLabel" maxlength="80"></label>
+              <label class="field"><span>Footer description</span><input data-bind="webPathsSettings.footerDescription" maxlength="180"></label>
+            </div>
+          </section>
+          <section class="card">
+            <div class="panel-head"><div><h3>Directory cards</h3><p>Use the arrow controls to change display order. Disabled cards remain saved but are hidden on the public directory.</p></div><span class="status" id="webPathsCount">31 links</span></div>
+            <div id="webPathsEditor"></div>
+            <div class="add-row"><button class="btn" id="webPathsAddButton" type="button">＋ Add web path</button></div>
+          </section>
+          <div class="notice">Category values: <strong>section</strong>, <strong>project</strong>, <strong>learning</strong> or <strong>connect</strong>. Use HTTPS destinations, mailto links or same-site paths beginning with / or #. Only enabled cards with valid destinations appear on the public page.</div>
+        </div>
+
+        <div id="mediaPanel" class="panel hidden">
+          <div class="panel-head"><div><h2>Media & Design</h2><p>Manage media URLs and the shared Dark/Light color profiles. These same profile colors also control the separate ALFA Vision page.</p></div></div>
+          <div class="grid media-asset-fields" data-workspace-only="cyberalfa">
+            <div class="field full"><label>Logo image URL</label><input data-bind="media.logoUrl" type="url"><span class="hint">Used by the navigation and preloader logo.</span></div>
+            <div class="field full"><label>Profile image URL</label><input data-bind="media.profileUrl" type="url"></div>
+            <div class="field full"><label>Background video URL</label><input data-bind="media.backgroundVideoUrl" type="url"></div>
+          </div>
+          <div class="notice media-asset-fields" data-workspace-only="cyberalfa">Use public HTTPS media URLs. Direct upload is not active in this build; adding cloud file storage will require a separate setup and review of its usage limits.</div>
+          <h3>Theme & Color Management</h3>
+          <div class="notice">These 39 semantic color controls are shared by the CyberAlfa homepage, ALFA Vision and Web Paths. Choose the Dark or Light profile below, adjust its colors, then Save Draft and Publish. Changes are read by the public pages from the same published CMS document.</div>
+          <div class="theme-profile-actions"><button class="btn" type="button" id="resetDarkPalette">Reset Dark colors</button><button class="btn" type="button" id="resetLightPalette">Reset Light colors</button><button class="btn" type="button" id="copyDarkToLight">Copy Dark → Light</button></div>
+          <details class="color-profile" open>
+            <summary>Dark Mode · Color Profile</summary>
+            <p>Colors used whenever a visitor selects Dark mode.</p>
+            <details class="color-group" open>
+              <summary>Core palette</summary>
+              <div class="grid">
+                <div class="field color-field"><label>Page background</label><input data-bind="design.dark.bg" type="color"><span class="color-hint">design.dark.bg</span></div>
+                <div class="field color-field"><label>Panels / surfaces</label><input data-bind="design.dark.panel" type="color"><span class="color-hint">design.dark.panel</span></div>
+                <div class="field color-field"><label>Borders / dividers</label><input data-bind="design.dark.line" type="color"><span class="color-hint">design.dark.line</span></div>
+                <div class="field color-field"><label>Base text</label><input data-bind="design.dark.text" type="color"><span class="color-hint">design.dark.text</span></div>
+                <div class="field color-field"><label>Secondary text</label><input data-bind="design.dark.muted" type="color"><span class="color-hint">design.dark.muted</span></div>
+                <div class="field color-field"><label>Primary accent</label><input data-bind="design.dark.green" type="color"><span class="color-hint">design.dark.green</span></div>
+                <div class="field color-field"><label>Secondary accent</label><input data-bind="design.dark.green2" type="color"><span class="color-hint">design.dark.green2</span></div>
+                <div class="field color-field"><label>General heading color</label><input data-bind="design.dark.heading" type="color"><span class="color-hint">design.dark.heading</span></div>
+                <div class="field color-field"><label>General paragraph color</label><input data-bind="design.dark.paragraph" type="color"><span class="color-hint">design.dark.paragraph</span></div>
+              </div>
+            </details>
+            <details class="color-group" >
+              <summary>Navigation & hero</summary>
+              <div class="grid">
+                <div class="field color-field"><label>Navigation text</label><input data-bind="design.dark.navText" type="color"><span class="color-hint">design.dark.navText</span></div>
+                <div class="field color-field"><label>Navigation hover</label><input data-bind="design.dark.navHover" type="color"><span class="color-hint">design.dark.navHover</span></div>
+                <div class="field color-field"><label>Hero main heading</label><input data-bind="design.dark.heroHeading" type="color"><span class="color-hint">design.dark.heroHeading</span></div>
+                <div class="field color-field"><label>Hero description</label><input data-bind="design.dark.heroText" type="color"><span class="color-hint">design.dark.heroText</span></div>
+              </div>
+            </details>
+            <details class="color-group" >
+              <summary>About section</summary>
+              <div class="grid">
+                <div class="field color-field"><label>About heading</label><input data-bind="design.dark.aboutHeading" type="color"><span class="color-hint">design.dark.aboutHeading</span></div>
+                <div class="field color-field"><label>About paragraph text</label><input data-bind="design.dark.aboutText" type="color"><span class="color-hint">design.dark.aboutText</span></div>
+              </div>
+            </details>
+            <details class="color-group" >
+              <summary>Qualifications section</summary>
+              <div class="grid">
+                <div class="field color-field"><label>Qualifications section heading</label><input data-bind="design.dark.qualificationsHeading" type="color"><span class="color-hint">design.dark.qualificationsHeading</span></div>
+                <div class="field color-field"><label>Qualification card title</label><input data-bind="design.dark.qualificationTitle" type="color"><span class="color-hint">design.dark.qualificationTitle</span></div>
+                <div class="field color-field"><label>Institution name</label><input data-bind="design.dark.qualificationInstitution" type="color"><span class="color-hint">design.dark.qualificationInstitution</span></div>
+                <div class="field color-field"><label>Qualification description</label><input data-bind="design.dark.qualificationText" type="color"><span class="color-hint">design.dark.qualificationText</span></div>
+              </div>
+            </details>
+            <details class="color-group" >
+              <summary>Skills section</summary>
+              <div class="grid">
+                <div class="field color-field"><label>Skills section heading</label><input data-bind="design.dark.skillsHeading" type="color"><span class="color-hint">design.dark.skillsHeading</span></div>
+                <div class="field color-field"><label>Skill card title</label><input data-bind="design.dark.skillTitle" type="color"><span class="color-hint">design.dark.skillTitle</span></div>
+                <div class="field color-field"><label>Skill description</label><input data-bind="design.dark.skillText" type="color"><span class="color-hint">design.dark.skillText</span></div>
+              </div>
+            </details>
+            <details class="color-group" >
+              <summary>Research section</summary>
+              <div class="grid">
+                <div class="field color-field"><label>Research section heading</label><input data-bind="design.dark.researchHeading" type="color"><span class="color-hint">design.dark.researchHeading</span></div>
+                <div class="field color-field"><label>Research item title</label><input data-bind="design.dark.researchTitle" type="color"><span class="color-hint">design.dark.researchTitle</span></div>
+                <div class="field color-field"><label>Research description</label><input data-bind="design.dark.researchText" type="color"><span class="color-hint">design.dark.researchText</span></div>
+              </div>
+            </details>
+            <details class="color-group" >
+              <summary>Projects section</summary>
+              <div class="grid">
+                <div class="field color-field"><label>Projects section heading</label><input data-bind="design.dark.projectsHeading" type="color"><span class="color-hint">design.dark.projectsHeading</span></div>
+                <div class="field color-field"><label>Project title</label><input data-bind="design.dark.projectTitle" type="color"><span class="color-hint">design.dark.projectTitle</span></div>
+                <div class="field color-field"><label>Project description</label><input data-bind="design.dark.projectText" type="color"><span class="color-hint">design.dark.projectText</span></div>
+              </div>
+            </details>
+            <details class="color-group" >
+              <summary>Toolkit section</summary>
+              <div class="grid">
+                <div class="field color-field"><label>Toolkit heading</label><input data-bind="design.dark.toolkitHeading" type="color"><span class="color-hint">design.dark.toolkitHeading</span></div>
+                <div class="field color-field"><label>Toolkit description</label><input data-bind="design.dark.toolkitText" type="color"><span class="color-hint">design.dark.toolkitText</span></div>
+              </div>
+            </details>
+            <details class="color-group" >
+              <summary>Contact section</summary>
+              <div class="grid">
+                <div class="field color-field"><label>Contact heading</label><input data-bind="design.dark.contactHeading" type="color"><span class="color-hint">design.dark.contactHeading</span></div>
+                <div class="field color-field"><label>Contact description</label><input data-bind="design.dark.contactText" type="color"><span class="color-hint">design.dark.contactText</span></div>
+              </div>
+            </details>
+            <details class="color-group" >
+              <summary>Cards, buttons & footer</summary>
+              <div class="grid">
+                <div class="field color-field"><label>Card background</label><input data-bind="design.dark.cardBg" type="color"><span class="color-hint">design.dark.cardBg</span></div>
+                <div class="field color-field"><label>Card border</label><input data-bind="design.dark.cardBorder" type="color"><span class="color-hint">design.dark.cardBorder</span></div>
+                <div class="field color-field"><label>Card title</label><input data-bind="design.dark.cardTitle" type="color"><span class="color-hint">design.dark.cardTitle</span></div>
+                <div class="field color-field"><label>Card body text</label><input data-bind="design.dark.cardText" type="color"><span class="color-hint">design.dark.cardText</span></div>
+                <div class="field color-field"><label>Primary button background</label><input data-bind="design.dark.buttonBg" type="color"><span class="color-hint">design.dark.buttonBg</span></div>
+                <div class="field color-field"><label>Primary button text</label><input data-bind="design.dark.buttonText" type="color"><span class="color-hint">design.dark.buttonText</span></div>
+                <div class="field color-field"><label>Footer text</label><input data-bind="design.dark.footerText" type="color"><span class="color-hint">design.dark.footerText</span></div>
+              </div>
+            </details>
+            
+          </details>
+          <details class="color-profile" >
+            <summary>Light Mode · Color Profile</summary>
+            <p>Colors used whenever a visitor selects Light mode.</p>
+            <details class="color-group" open>
+              <summary>Core palette</summary>
+              <div class="grid">
+                <div class="field color-field"><label>Page background</label><input data-bind="design.light.bg" type="color"><span class="color-hint">design.light.bg</span></div>
+                <div class="field color-field"><label>Panels / surfaces</label><input data-bind="design.light.panel" type="color"><span class="color-hint">design.light.panel</span></div>
+                <div class="field color-field"><label>Borders / dividers</label><input data-bind="design.light.line" type="color"><span class="color-hint">design.light.line</span></div>
+                <div class="field color-field"><label>Base text</label><input data-bind="design.light.text" type="color"><span class="color-hint">design.light.text</span></div>
+                <div class="field color-field"><label>Secondary text</label><input data-bind="design.light.muted" type="color"><span class="color-hint">design.light.muted</span></div>
+                <div class="field color-field"><label>Primary accent</label><input data-bind="design.light.green" type="color"><span class="color-hint">design.light.green</span></div>
+                <div class="field color-field"><label>Secondary accent</label><input data-bind="design.light.green2" type="color"><span class="color-hint">design.light.green2</span></div>
+                <div class="field color-field"><label>General heading color</label><input data-bind="design.light.heading" type="color"><span class="color-hint">design.light.heading</span></div>
+                <div class="field color-field"><label>General paragraph color</label><input data-bind="design.light.paragraph" type="color"><span class="color-hint">design.light.paragraph</span></div>
+              </div>
+            </details>
+            <details class="color-group" >
+              <summary>Navigation & hero</summary>
+              <div class="grid">
+                <div class="field color-field"><label>Navigation text</label><input data-bind="design.light.navText" type="color"><span class="color-hint">design.light.navText</span></div>
+                <div class="field color-field"><label>Navigation hover</label><input data-bind="design.light.navHover" type="color"><span class="color-hint">design.light.navHover</span></div>
+                <div class="field color-field"><label>Hero main heading</label><input data-bind="design.light.heroHeading" type="color"><span class="color-hint">design.light.heroHeading</span></div>
+                <div class="field color-field"><label>Hero description</label><input data-bind="design.light.heroText" type="color"><span class="color-hint">design.light.heroText</span></div>
+              </div>
+            </details>
+            <details class="color-group" >
+              <summary>About section</summary>
+              <div class="grid">
+                <div class="field color-field"><label>About heading</label><input data-bind="design.light.aboutHeading" type="color"><span class="color-hint">design.light.aboutHeading</span></div>
+                <div class="field color-field"><label>About paragraph text</label><input data-bind="design.light.aboutText" type="color"><span class="color-hint">design.light.aboutText</span></div>
+              </div>
+            </details>
+            <details class="color-group" >
+              <summary>Qualifications section</summary>
+              <div class="grid">
+                <div class="field color-field"><label>Qualifications section heading</label><input data-bind="design.light.qualificationsHeading" type="color"><span class="color-hint">design.light.qualificationsHeading</span></div>
+                <div class="field color-field"><label>Qualification card title</label><input data-bind="design.light.qualificationTitle" type="color"><span class="color-hint">design.light.qualificationTitle</span></div>
+                <div class="field color-field"><label>Institution name</label><input data-bind="design.light.qualificationInstitution" type="color"><span class="color-hint">design.light.qualificationInstitution</span></div>
+                <div class="field color-field"><label>Qualification description</label><input data-bind="design.light.qualificationText" type="color"><span class="color-hint">design.light.qualificationText</span></div>
+              </div>
+            </details>
+            <details class="color-group" >
+              <summary>Skills section</summary>
+              <div class="grid">
+                <div class="field color-field"><label>Skills section heading</label><input data-bind="design.light.skillsHeading" type="color"><span class="color-hint">design.light.skillsHeading</span></div>
+                <div class="field color-field"><label>Skill card title</label><input data-bind="design.light.skillTitle" type="color"><span class="color-hint">design.light.skillTitle</span></div>
+                <div class="field color-field"><label>Skill description</label><input data-bind="design.light.skillText" type="color"><span class="color-hint">design.light.skillText</span></div>
+              </div>
+            </details>
+            <details class="color-group" >
+              <summary>Research section</summary>
+              <div class="grid">
+                <div class="field color-field"><label>Research section heading</label><input data-bind="design.light.researchHeading" type="color"><span class="color-hint">design.light.researchHeading</span></div>
+                <div class="field color-field"><label>Research item title</label><input data-bind="design.light.researchTitle" type="color"><span class="color-hint">design.light.researchTitle</span></div>
+                <div class="field color-field"><label>Research description</label><input data-bind="design.light.researchText" type="color"><span class="color-hint">design.light.researchText</span></div>
+              </div>
+            </details>
+            <details class="color-group" >
+              <summary>Projects section</summary>
+              <div class="grid">
+                <div class="field color-field"><label>Projects section heading</label><input data-bind="design.light.projectsHeading" type="color"><span class="color-hint">design.light.projectsHeading</span></div>
+                <div class="field color-field"><label>Project title</label><input data-bind="design.light.projectTitle" type="color"><span class="color-hint">design.light.projectTitle</span></div>
+                <div class="field color-field"><label>Project description</label><input data-bind="design.light.projectText" type="color"><span class="color-hint">design.light.projectText</span></div>
+              </div>
+            </details>
+            <details class="color-group" >
+              <summary>Toolkit section</summary>
+              <div class="grid">
+                <div class="field color-field"><label>Toolkit heading</label><input data-bind="design.light.toolkitHeading" type="color"><span class="color-hint">design.light.toolkitHeading</span></div>
+                <div class="field color-field"><label>Toolkit description</label><input data-bind="design.light.toolkitText" type="color"><span class="color-hint">design.light.toolkitText</span></div>
+              </div>
+            </details>
+            <details class="color-group" >
+              <summary>Contact section</summary>
+              <div class="grid">
+                <div class="field color-field"><label>Contact heading</label><input data-bind="design.light.contactHeading" type="color"><span class="color-hint">design.light.contactHeading</span></div>
+                <div class="field color-field"><label>Contact description</label><input data-bind="design.light.contactText" type="color"><span class="color-hint">design.light.contactText</span></div>
+              </div>
+            </details>
+            <details class="color-group" >
+              <summary>Cards, buttons & footer</summary>
+              <div class="grid">
+                <div class="field color-field"><label>Card background</label><input data-bind="design.light.cardBg" type="color"><span class="color-hint">design.light.cardBg</span></div>
+                <div class="field color-field"><label>Card border</label><input data-bind="design.light.cardBorder" type="color"><span class="color-hint">design.light.cardBorder</span></div>
+                <div class="field color-field"><label>Card title</label><input data-bind="design.light.cardTitle" type="color"><span class="color-hint">design.light.cardTitle</span></div>
+                <div class="field color-field"><label>Card body text</label><input data-bind="design.light.cardText" type="color"><span class="color-hint">design.light.cardText</span></div>
+                <div class="field color-field"><label>Primary button background</label><input data-bind="design.light.buttonBg" type="color"><span class="color-hint">design.light.buttonBg</span></div>
+                <div class="field color-field"><label>Primary button text</label><input data-bind="design.light.buttonText" type="color"><span class="color-hint">design.light.buttonText</span></div>
+                <div class="field color-field"><label>Footer text</label><input data-bind="design.light.footerText" type="color"><span class="color-hint">design.light.footerText</span></div>
+              </div>
+            </details>
+          </details>
+        </div>
+
+
+            
+
+
+        <div id="cyberToolkitPanel" class="panel hidden">
+          <div class="panel-head">
+            <div><h2>Cyber Toolkit control center</h2><p>Manage the public Cyber Toolkit from this workspace. Save Draft keeps the configuration private; Preview checks the current draft; Publish sends the selected Toolkit configuration to the shared public content document.</p></div>
+          </div>
+          <div class="notice"><strong>Connected website:</strong> <a href="https://cytoolkit.netlify.app/" target="_blank" rel="noopener noreferrer">cytoolkit.netlify.app</a>. This workspace controls content, branding, theme accents, background media and the availability/presentation of each built-in module. The original tool logic remains in the site's own index.html.</div>
+          <details class="color-group" open>
+            <summary>01 · Website identity and SEO</summary>
+            <div class="grid">
+              <label class="field full"><span>Browser title</span><input data-bind="cyberToolkit.pageTitle" maxlength="120"></label>
+              <label class="field"><span>Brand title</span><input data-bind="cyberToolkit.brandTitle" maxlength="80"></label>
+              <label class="field"><span>Brand subtitle</span><input data-bind="cyberToolkit.brandSubtitle" maxlength="100"></label>
+            </div>
+          </details>
+          <details class="color-group" open>
+            <summary>02 · Hero and introduction</summary>
+            <div class="grid">
+              <label class="field full"><span>Hero eyebrow</span><input data-bind="cyberToolkit.heroEyebrow" maxlength="120"></label>
+              <label class="field"><span>Heading — first colour</span><input data-bind="cyberToolkit.heroTitleMain" maxlength="80"></label>
+              <label class="field"><span>Heading — accent colour</span><input data-bind="cyberToolkit.heroTitleAccent" maxlength="80"></label>
+              <label class="field full"><span>Hero description</span><textarea data-bind="cyberToolkit.heroDescription" rows="4" maxlength="800"></textarea></label>
+              <label class="field full"><span>Security note text</span><textarea data-bind="cyberToolkit.securityNote" rows="2" maxlength="350"></textarea></label>
+              <label class="field"><span>Show security note</span><input type="checkbox" data-bind="cyberToolkit.showSecurityNote"></label>
+            </div>
+          </details>
+          <details class="color-group" open>
+            <summary>03 · Visual design and background</summary>
+            <div class="grid">
+              <label class="field"><span>Primary accent</span><input type="color" data-bind="cyberToolkit.accentPrimary"></label>
+              <label class="field"><span>Secondary accent</span><input type="color" data-bind="cyberToolkit.accentSecondary"></label>
+              <label class="field"><span>Show moving background video</span><input type="checkbox" data-bind="cyberToolkit.showBackgroundVideo"></label>
+              <label class="field"><span>Background video HTTPS URL</span><input type="url" data-bind="cyberToolkit.backgroundVideoUrl" placeholder="https://…"></label>
+            </div>
+            <p class="hint">Use a trusted HTTPS video source. If the video is disabled, the toolkit uses its local gradient background.</p>
+          </details>
+          <details class="color-group" open>
+            <summary>04 · Module controls</summary>
+            <p class="hint">Each module can be shown or hidden independently. You can also edit its navigation label, dashboard card, section heading and descriptions. Disabling a module removes its navigation and dashboard entry from the public page.</p>
+            <div class="card">
+              <h3>Password Strength Lab</h3>
+              <div class="grid">
+                <label class="field"><span>Enable module</span><input type="checkbox" data-bind="cyberToolkit.tools.password.enabled"></label>
+                <label class="field"><span>Navigation label</span><input data-bind="cyberToolkit.tools.password.navLabel" maxlength="40"></label>
+                <label class="field"><span>Dashboard card title</span><input data-bind="cyberToolkit.tools.password.cardTitle" maxlength="70"></label>
+                <label class="field"><span>Section heading</span><input data-bind="cyberToolkit.tools.password.sectionTitle" maxlength="80"></label>
+                <label class="field full"><span>Dashboard card description</span><textarea data-bind="cyberToolkit.tools.password.cardDescription" rows="2" maxlength="260"></textarea></label>
+                <label class="field full"><span>Section description</span><textarea data-bind="cyberToolkit.tools.password.sectionDescription" rows="2" maxlength="260"></textarea></label>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Hash Laboratory</h3>
+              <div class="grid">
+                <label class="field"><span>Enable module</span><input type="checkbox" data-bind="cyberToolkit.tools.hash.enabled"></label>
+                <label class="field"><span>Navigation label</span><input data-bind="cyberToolkit.tools.hash.navLabel" maxlength="40"></label>
+                <label class="field"><span>Dashboard card title</span><input data-bind="cyberToolkit.tools.hash.cardTitle" maxlength="70"></label>
+                <label class="field"><span>Section heading</span><input data-bind="cyberToolkit.tools.hash.sectionTitle" maxlength="80"></label>
+                <label class="field full"><span>Dashboard card description</span><textarea data-bind="cyberToolkit.tools.hash.cardDescription" rows="2" maxlength="260"></textarea></label>
+                <label class="field full"><span>Section description</span><textarea data-bind="cyberToolkit.tools.hash.sectionDescription" rows="2" maxlength="260"></textarea></label>
+              </div>
+            </div>
+            <div class="card">
+              <h3>RSA Laboratory</h3>
+              <div class="grid">
+                <label class="field"><span>Enable module</span><input type="checkbox" data-bind="cyberToolkit.tools.rsa.enabled"></label>
+                <label class="field"><span>Navigation label</span><input data-bind="cyberToolkit.tools.rsa.navLabel" maxlength="40"></label>
+                <label class="field"><span>Dashboard card title</span><input data-bind="cyberToolkit.tools.rsa.cardTitle" maxlength="70"></label>
+                <label class="field"><span>Section heading</span><input data-bind="cyberToolkit.tools.rsa.sectionTitle" maxlength="80"></label>
+                <label class="field full"><span>Dashboard card description</span><textarea data-bind="cyberToolkit.tools.rsa.cardDescription" rows="2" maxlength="260"></textarea></label>
+                <label class="field full"><span>Section description</span><textarea data-bind="cyberToolkit.tools.rsa.sectionDescription" rows="2" maxlength="260"></textarea></label>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Web Live Editor</h3>
+              <div class="grid">
+                <label class="field"><span>Enable module</span><input type="checkbox" data-bind="cyberToolkit.tools.website.enabled"></label>
+                <label class="field"><span>Navigation label</span><input data-bind="cyberToolkit.tools.website.navLabel" maxlength="40"></label>
+                <label class="field"><span>Dashboard card title</span><input data-bind="cyberToolkit.tools.website.cardTitle" maxlength="70"></label>
+                <label class="field"><span>Section heading</span><input data-bind="cyberToolkit.tools.website.sectionTitle" maxlength="80"></label>
+                <label class="field full"><span>Dashboard card description</span><textarea data-bind="cyberToolkit.tools.website.cardDescription" rows="2" maxlength="260"></textarea></label>
+                <label class="field full"><span>Section description</span><textarea data-bind="cyberToolkit.tools.website.sectionDescription" rows="2" maxlength="260"></textarea></label>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Python Laboratory</h3>
+              <div class="grid">
+                <label class="field"><span>Enable module</span><input type="checkbox" data-bind="cyberToolkit.tools.python.enabled"></label>
+                <label class="field"><span>Navigation label</span><input data-bind="cyberToolkit.tools.python.navLabel" maxlength="40"></label>
+                <label class="field"><span>Dashboard card title</span><input data-bind="cyberToolkit.tools.python.cardTitle" maxlength="70"></label>
+                <label class="field"><span>Section heading</span><input data-bind="cyberToolkit.tools.python.sectionTitle" maxlength="80"></label>
+                <label class="field full"><span>Dashboard card description</span><textarea data-bind="cyberToolkit.tools.python.cardDescription" rows="2" maxlength="260"></textarea></label>
+                <label class="field full"><span>Section description</span><textarea data-bind="cyberToolkit.tools.python.sectionDescription" rows="2" maxlength="260"></textarea></label>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Security Utilities</h3>
+              <div class="grid">
+                <label class="field"><span>Enable module</span><input type="checkbox" data-bind="cyberToolkit.tools.utilities.enabled"></label>
+                <label class="field"><span>Navigation label</span><input data-bind="cyberToolkit.tools.utilities.navLabel" maxlength="40"></label>
+                <label class="field"><span>Dashboard card title</span><input data-bind="cyberToolkit.tools.utilities.cardTitle" maxlength="70"></label>
+                <label class="field"><span>Section heading</span><input data-bind="cyberToolkit.tools.utilities.sectionTitle" maxlength="80"></label>
+                <label class="field full"><span>Dashboard card description</span><textarea data-bind="cyberToolkit.tools.utilities.cardDescription" rows="2" maxlength="260"></textarea></label>
+                <label class="field full"><span>Section description</span><textarea data-bind="cyberToolkit.tools.utilities.sectionDescription" rows="2" maxlength="260"></textarea></label>
+              </div>
+            </div>
+          </details>
+          <details class="color-group" open>
+            <summary>05 · Footer and publishing</summary>
+            <div class="grid">
+              <label class="field full"><span>Footer text</span><input data-bind="cyberToolkit.footerText" maxlength="220"></label>
+            </div>
+            <div class="notice warn">Publishing updates the Cyber Toolkit configuration only. It does not replace its JavaScript algorithms or execute code supplied through CMS fields. Save Draft first, review Preview, then Publish.</div>
+          </details>
+        </div>
+
+        <div id="mediaHubPanel" class="panel hidden">
+          <div class="panel-head">
+            <div><h2>Media Hub Control Center</h2><p>Manage the same live Media Hub database used by the public website. This connection is separate from the main CyberAlfa CMS account.</p></div>
+            <div class="actions"><button id="mhRefreshButton" class="btn" type="button">Refresh data</button><button id="mhDisconnectButton" class="btn danger" type="button" hidden>Disconnect Hub</button><span id="mhStatus" class="status">Hub not connected</span></div>
+          </div>
+
+          <section id="mhConnectGate" class="card mh-connect-gate">
+            <div class="eyebrow">SECONDARY CYBERALFA AUTHORIZATION</div>
+            <h3>Connect the Media Hub administrator account</h3>
+            <p>The main CMS keeps its existing admin identity. This secure connection signs in separately to the Media Hub and accepts only the fixed, verified Admin UID.</p>
+            <form id="mhHubLoginForm" class="mh-auth-form">
+              <label class="field"><span>Media Hub Admin email</span><input id="mhHubEmail" type="email" autocomplete="username" maxlength="254" required></label>
+              <div class="field"><label for="mhHubPassword">Media Hub Admin password</label><div class="password-control"><input id="mhHubPassword" type="password" autocomplete="current-password" required><button class="password-visibility-toggle" type="button" data-password-toggle="mhHubPassword" aria-label="Show password" title="Show password"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div>
+              <div class="actions"><button id="mhHubLoginButton" class="btn primary" type="submit">Connect securely</button><button id="mhHubForgot" class="btn" type="button">Reset password</button></div>
+            </form>
+            <div id="mhVerifyActions" class="actions" hidden><button id="mhResendVerification" class="btn primary" type="button">Resend verification email</button><button id="mhCheckVerification" class="btn" type="button">I have verified</button><button id="mhHubSignOut" class="btn" type="button">Sign out</button></div>
+            <p id="mhGateMessage" class="mh-gate-message" role="status" aria-live="polite"></p>
+          </section>
+
+          <div id="mhWorkspace" hidden>
+            <div class="mh-stats-grid">
+              <div class="stat"><strong id="mhCountMedia">0</strong><span>Media records</span></div>
+              <div class="stat"><strong id="mhCountPublished">0</strong><span>Published</span></div>
+              <div class="stat"><strong id="mhCountComments">0</strong><span>Visible comments</span></div>
+              <div class="stat"><strong id="mhCountMembers">0</strong><span>Members</span></div>
+            </div>
+
+            <div class="card">
+              <div class="panel-head"><div><h3>Website settings and appearance</h3><p>These settings are read by the public Media Hub homepage. Visitor theme choice remains individually switchable.</p></div></div>
+              <form id="mhSettingsForm" class="mh-form-grid">
+                <label class="field"><span>Website title</span><input id="mhSiteTitle" maxlength="90" required></label>
+                <label class="field"><span>Accent color</span><input id="mhAccentColor" type="color" value="#5be3df"></label>
+                <label class="field full"><span>Homepage introduction</span><textarea id="mhSiteDescription" rows="3" maxlength="500"></textarea></label>
+                <div class="field full"><button class="btn primary" type="submit">Save website settings</button><span id="mhSettingsMessage" class="status"></span></div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="panel-head"><div><h3 id="mhMediaFormTitle">Add a media resource</h3><p>Add YouTube, Vimeo, Dailymotion or direct video URLs, public PDF links from Google Drive / Dropbox, images, articles and external resources. Files stay hosted at their source; the Hub stores their links and metadata.</p></div></div>
+              <form id="mhMediaForm" class="mh-form-grid">
+                <input id="mhMediaId" type="hidden">
+                <label class="field"><span>Title</span><input id="mhMediaTitle" maxlength="140" required></label>
+                <label class="field"><span>Content type</span><select id="mhMediaKind"><option value="video">Video (YouTube / Vimeo / direct)</option><option value="poc">Research POC</option><option value="article">Tutorial / Article</option><option value="image">Image</option><option value="pdf">PDF document</option><option value="resource">Other resource / website</option></select></label>
+                <label class="field"><span>Category</span><select id="mhMediaCategory"></select></label>
+                <label class="field"><span>Publication status</span><select id="mhMediaStatus"><option value="draft">Draft</option><option value="published">Published</option><option value="hidden">Hidden (Admin only)</option></select></label>
+                <p class="field full" style="margin:-5px 0 0;color:var(--muted);font-size:11px;line-height:1.6">Hidden resources are shown in the Public Media Hub only to the verified Admin account. Regular members and visitors cannot see or open them.</p>
+                <label class="field full"><span>Video URL (YouTube, Vimeo, Dailymotion or direct MP4 / WebM)</span><input id="mhYoutubeUrl" type="url" placeholder="https://…"></label>
+                <label class="field full"><span>PDF / article / image / external resource URL (HTTPS only)</span><input id="mhResourceUrl" type="url" placeholder="Google Drive share link, Dropbox link, PDF or website URL"></label>
+                <label class="field full"><span>Thumbnail / cover image URL (optional, HTTPS only)</span><input id="mhThumbnailUrl" type="url" placeholder="https://…"></label><p class="field full" style="margin:0;color:var(--muted);font-size:11px;line-height:1.6">For Google Drive or Dropbox, set the resource to the intended sharing level and paste its share URL above. Ensure external resources are accessible to your intended audience.</p>
+                <label class="field"><span>Display order</span><input id="mhMediaOrder" type="number" value="100" min="0" max="100000"></label>
+                <label class="field checkbox"><span>Feature on homepage</span><input id="mhMediaFeatured" type="checkbox"></label>
+                <label class="field full"><span>Description</span><textarea id="mhMediaDescription" rows="4" maxlength="5000"></textarea></label>
+                <div class="field full actions"><button id="mhSaveMedia" class="btn primary" type="submit">Save resource</button><button id="mhResetMedia" class="btn" type="button">Clear form</button><span id="mhMediaMessage" class="status"></span></div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="panel-head"><div><h3>Media library</h3><p>Edit, publish, hide, reorder or delete every item used by the public website.</p></div><button id="mhPublishDrafts" class="btn primary" type="button">Publish all drafts</button></div>
+              <div class="mh-toolbar"><input id="mhSearch" type="search" placeholder="Search title, description or category"><select id="mhFilterStatus"><option value="all">All statuses</option><option value="published">Published</option><option value="draft">Drafts</option><option value="hidden">Hidden</option></select><select id="mhFilterKind"><option value="all">All types</option><option value="video">Videos</option><option value="poc">POCs</option><option value="article">Articles</option><option value="image">Images</option><option value="pdf">PDFs</option><option value="resource">Other resources</option></select></div>
+              <div class="table-wrap"><table class="mh-table"><thead><tr><th>Resource</th><th>Type</th><th>Category</th><th>Status</th><th>Featured</th><th>Views</th><th>Likes</th><th>Dislikes</th><th>Actions</th></tr></thead><tbody id="mhMediaTable"><tr><td colspan="9">Connect the Media Hub Admin account first.</td></tr></tbody></table></div>
+            </div>
+
+            <div class="card">
+              <div class="panel-head"><div><h3>Categories</h3><p>Manage the categories shown in the public library.</p></div></div>
+              <form id="mhCategoryForm" class="mh-inline-form"><label class="field"><span>New category name</span><input id="mhCategoryName" maxlength="60" required></label><label class="field"><span>Order</span><input id="mhCategoryOrder" type="number" value="100" min="0" max="100000"></label><button class="btn primary" type="submit">Add category</button><span id="mhCategoryMessage" class="status"></span></form>
+              <div class="table-wrap"><table class="mh-table"><thead><tr><th>Name</th><th>Status</th><th>Actions</th></tr></thead><tbody id="mhCategoryTable"></tbody></table></div>
+            </div>
+
+            <div class="card">
+              <div class="panel-head"><div><h3>Member comments</h3><p>Moderate comments from all public resource pages.</p></div></div>
+              <div class="table-wrap"><table class="mh-table"><thead><tr><th>Comment</th><th>Member</th><th>Resource</th><th>Status</th><th>Actions</th></tr></thead><tbody id="mhCommentsTable"></tbody></table></div>
+            </div>
+
+            <div class="card mh-conversations-card">
+              <div class="panel-head">
+                <div><h3>User Conversation</h3><p>Member-visible support board. Read learning requests, check reactions, add media in the library and send resource links or explanations directly from this CMS.</p></div>
+                <span id="mhConversationCount" class="mh-conversation-count">0 conversations</span>
+              </div>
+              <p id="mhConversationsNotice" class="status" role="status" aria-live="polite">Connect the Media Hub administrator account to open the inbox.</p>
+              <div class="mh-toolbar mh-conversation-toolbar">
+                <input id="mhConversationSearch" type="search" placeholder="Search topic, member or request…" aria-label="Search conversations">
+                <select id="mhConversationStatusFilter" aria-label="Filter conversations by status"><option value="all">All requests</option><option value="open">Open</option><option value="answered">Answered</option><option value="closed">Closed</option><option value="deleting">Deleting</option></select>
+              </div>
+              <div class="table-wrap"><table class="mh-table"><thead><tr><th>Topic / request</th><th>Member</th><th>Status</th><th>Likes</th><th>Dislikes</th><th>Last activity</th><th>Action</th></tr></thead><tbody id="mhConversationsTable"><tr><td colspan="7">Connect the Hub Admin account first.</td></tr></tbody></table></div>
+              <div id="mhConversationDetail" class="mh-conversation-detail" hidden>
+                <div class="mh-conversation-detail-head">
+                  <div><span class="eyebrow">Member-visible support thread</span><h4 id="mhConversationDetailTitle">Conversation</h4><p id="mhConversationDetailMeta"></p></div>
+                  <div class="mh-row-actions"><button id="mhConversationClose" class="btn" type="button">Close request</button><button id="mhConversationDelete" class="btn danger" type="button">Delete conversation</button></div>
+                </div>
+                <div id="mhConversationMessages" class="mh-conversation-messages"></div>
+                <form id="mhConversationReplyForm" class="mh-conversation-reply-form">
+                  <label class="field full"><span>Reply as CyberAlfa Admin</span><textarea id="mhConversationReply" rows="4" maxlength="2000" placeholder="Write a helpful response or paste a published Media Hub resource link…" required></textarea></label>
+                  <div class="mh-conversation-reply-footer"><span id="mhConversationReplyHint" class="status">Your reply appears in the shared member conversation thread.</span><button id="mhConversationSendReply" class="btn primary" type="submit">Send reply</button></div>
+                  <p id="mhConversationReplyMessage" class="status" role="status" aria-live="polite"></p>
+                </form>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="panel-head"><div><h3>Member management</h3><p>Suspend or restore member commenting. This does not delete or disable their CyberALFA sign-in account.</p></div></div>
+              <div class="table-wrap"><table class="mh-table"><thead><tr><th>Member</th><th>Email</th><th>UID</th><th>Status</th><th>Actions</th></tr></thead><tbody id="mhMembersTable"></tbody></table></div>
+            </div>
+
+            <div class="card">
+              <div class="panel-head"><div><h3>Public homepage layout</h3><p>Reorder sections and choose which sections appear on the public homepage.</p></div></div>
+              <div id="mhSectionsEditor" class="mh-sections"></div>
+              <div class="actions"><button id="mhSaveLayout" class="btn primary" type="button">Save homepage layout</button><span id="mhLayoutMessage" class="status"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="cvPanel" class="panel hidden">
+          <div class="panel-head"><div><h2>Dynamic CV Builder</h2><p>Manage your public CV here. Save Draft keeps changes private; Publish updates the public CV page.</p></div></div>
+          <div class="grid">
+            <div class="field full"><label>Publish CV publicly</label><input type="checkbox" data-bind="cv.public"></div>
+            <label class="field"><span>Full name</span><input data-bind="cv.name" placeholder="Your professional name"></label>
+            <label class="field"><span>Professional headline</span><input data-bind="cv.headline" placeholder="Cybersecurity Student / Researcher"></label>
+            <label class="field full"><span>Professional summary</span><textarea data-bind="cv.summary" rows="4"></textarea></label>
+            <label class="field"><span>Public contact email (optional)</span><input type="email" data-bind="cv.email"></label>
+            <label class="field"><span>Location (optional)</span><input data-bind="cv.location"></label>
+            <label class="field"><span>Website URL</span><input type="url" data-bind="cv.website"></label>
+            <label class="field"><span>GitHub URL</span><input type="url" data-bind="cv.github"></label>
+            <label class="field"><span>LinkedIn URL</span><input type="url" data-bind="cv.linkedin"></label>
+          </div>
+          <div class="panel-head"><div><h3>Education</h3><p>Degrees, institutions and study dates</p></div></div><div class="add-row"><button class="btn" type="button" data-add="cvEducation">＋ Add Education</button></div>
+          <div id="cvEducationEditor"></div>
+          <div class="panel-head"><div><h3>Experience & Research</h3><p>Work, labs, internships and research experience</p></div></div><div class="add-row"><button class="btn" type="button" data-add="cvExperience">＋ Add Experience</button></div>
+          <div id="cvExperienceEditor"></div>
+          <div class="panel-head"><div><h3>Selected Projects</h3><p>Projects you want to feature on your CV</p></div></div><div class="add-row"><button class="btn" type="button" data-add="cvProjects">＋ Add Project</button></div>
+          <div id="cvProjectsEditor"></div>
+          <div class="panel-head"><div><h3>Certifications & Achievements</h3><p>Courses, certifications, awards and achievements</p></div></div><div class="add-row"><button class="btn" type="button" data-add="cvCertifications">＋ Add Certification</button></div>
+          <div id="cvCertificationsEditor"></div>
+          <div class="panel-head"><div><h3>Technical Skills</h3><p>Skills and proficiency descriptions</p></div></div><div class="add-row"><button class="btn" type="button" data-add="cvSkills">＋ Add Skill</button></div>
+          <div id="cvSkillsEditor"></div>
+          <div class="hint">Tip: Add only accurate information. Do not publish private contact details unless you want them visible publicly. Use Save Draft to keep edits private, then Publish when your CV is ready.</div>
+        </div>
+        <div id="historyPanel" class="panel hidden"><div class="panel-head"><div><h2>Version history</h2><p>Each successful Publish creates a restore point. Restoring loads that version into the editor; publish it again to make it live.</p></div><button id="refreshHistoryButton" class="btn">Refresh</button></div><div id="historyList"><div class="empty">Sign in and refresh to load version history.</div></div></div>
+
+        <div id="alfachatAdminPanel" class="panel hidden">
+          <div class="panel-head"><div><h2>ALFA Chat control center</h2><p>Existing ALFA Chat administration, connected inside the central CyberALFA CMS.</p></div></div>
+          <p class="alfachat-workspace-note"><strong>Separate project authorization:</strong> sign in here with the verified ALFA Chat Owner or an authorized Moderator account. The main CMS login does not grant ALFA Chat permissions. Every action is still checked by ALFA Chat's Realtime Database rules.</p>
+          <iframe id="alfaChatAdminFrame" class="alfachat-workspace-frame" src="about:blank" title="ALFA Chat administration panel" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <dialog id="mhPreviewDialog" class="mh-preview-dialog">
+    <div class="mh-preview-head"><strong id="mhPreviewTitle">Media preview</strong><button id="mhClosePreview" class="btn" type="button">Close</button></div>
+    <div id="mhPreviewContent" class="mh-preview-content"></div>
+    <p id="mhPreviewCaption" class="mh-preview-caption"></p>
+  </dialog>
+  <div id="previewWrap" class="preview-wrap" aria-hidden="true"><div class="preview-head"><strong>Draft preview</strong><button id="closePreviewButton" class="btn">Close preview</button></div><iframe id="previewFrame" class="preview-frame" title="CyberAlfa draft preview"></iframe></div>
+
+  <script type="text/plain" id="alfaChatAdminPayload">PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9ImVuIj4KPGhlYWQ+CjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij4KPG1ldGEgbmFtZT0idmlld3BvcnQiIGNvbnRlbnQ9IndpZHRoPWRldmljZS13aWR0aCwgaW5pdGlhbC1zY2FsZT0xLCB2aWV3cG9ydC1maXQ9Y292ZXIiPgo8bWV0YSBuYW1lPSJyb2JvdHMiIGNvbnRlbnQ9Im5vaW5kZXgsbm9mb2xsb3ciPgo8bWV0YSBuYW1lPSJ0aGVtZS1jb2xvciIgY29udGVudD0iIzA5MTExZiI+Cjx0aXRsZT5BTEZBIENoYXQgfCBDeWJlckFMRkEgQWRtaW4gQ29udHJvbDwvdGl0bGU+CjxzdHlsZT4KOnJvb3R7Y29sb3Itc2NoZW1lOmRhcms7LS1iZzojMDcxMDFkOy0tcGFuZWw6IzBlMWEyYTstLXBhbmVsMjojMTIyMjM4Oy0tbGluZTpyZ2JhKDE5MCwyMTEsMjM4LC4xMyk7LS10ZXh0OiNlZGY0ZmY7LS1tdXRlZDojOTRhOGMyOy0tYWNjZW50OiNmMGI4NWI7LS1hY2NlbnQyOiNmZmQ1OGE7LS1kYW5nZXI6I2VmNmI3MzstLWdvb2Q6IzNiYzk5YTstLWJsdWU6IzY4YTlmZjstLXNoYWRvdzowIDIycHggNjVweCByZ2JhKDAsMCwwLC4zNSl9CltkYXRhLXRoZW1lPSJsaWdodCJde2NvbG9yLXNjaGVtZTpsaWdodDstLWJnOiNlZWYzZjg7LS1wYW5lbDojZmZmOy0tcGFuZWwyOiNmM2Y3ZmI7LS1saW5lOnJnYmEoMjQsNDcsNzUsLjEzKTstLXRleHQ6IzE1MjMzNzstLW11dGVkOiM2MTc0OGI7LS1hY2NlbnQ6I2I4NzUxNzstLWFjY2VudDI6IzhjNTMwYzstLWRhbmdlcjojYzEzYzRhOy0tZ29vZDojMTY4OTY3Oy0tYmx1ZTojMjQ2YmM0Oy0tc2hhZG93OjAgMjBweCA1NXB4IHJnYmEoMzAsNTUsODUsLjEzKX0KKntib3gtc2l6aW5nOmJvcmRlci1ib3h9aHRtbCxib2R5e21hcmdpbjowO21pbi1oZWlnaHQ6MTAwJTtmb250LWZhbWlseTpJbnRlcix1aS1zYW5zLXNlcmlmLHN5c3RlbS11aSwtYXBwbGUtc3lzdGVtLCJTZWdvZSBVSSIsc2Fucy1zZXJpZjtiYWNrZ3JvdW5kOnZhcigtLWJnKTtjb2xvcjp2YXIoLS10ZXh0KX1ib2R5e21pbi1oZWlnaHQ6MTAwdmg7YmFja2dyb3VuZDpyYWRpYWwtZ3JhZGllbnQoZWxsaXBzZSBhdCA4JSA1JSxyZ2JhKDQ2LDkxLDE0OCwuMTgpLHRyYW5zcGFyZW50IDM1JSkscmFkaWFsLWdyYWRpZW50KGVsbGlwc2UgYXQgOTAlIDkwJSxyZ2JhKDE3MywxMTcsMzUsLjEpLHRyYW5zcGFyZW50IDMwJSksdmFyKC0tYmcpfWJ1dHRvbixpbnB1dCx0ZXh0YXJlYSxzZWxlY3R7Zm9udDppbmhlcml0fWJ1dHRvbntjdXJzb3I6cG9pbnRlcn1idXR0b246ZGlzYWJsZWR7b3BhY2l0eTouNTtjdXJzb3I6bm90LWFsbG93ZWR9LmhpZGRlbntkaXNwbGF5Om5vbmUhaW1wb3J0YW50fQouYnRue2JvcmRlcjowO2JvcmRlci1yYWRpdXM6MTFweDtwYWRkaW5nOjEwcHggMTNweDtmb250LXNpemU6MTJweDtmb250LXdlaWdodDo4MDB9LnByaW1hcnl7YmFja2dyb3VuZDpsaW5lYXItZ3JhZGllbnQoMTM1ZGVnLHZhcigtLWFjY2VudDIpLHZhcigtLWFjY2VudCkpO2NvbG9yOiMxYzI0MzB9LnNlY29uZGFyeXtiYWNrZ3JvdW5kOnZhcigtLXBhbmVsMik7Ym9yZGVyOjFweCBzb2xpZCB2YXIoLS1saW5lKTtjb2xvcjp2YXIoLS10ZXh0KX0uZGFuZ2Vye2JhY2tncm91bmQ6cmdiYSgyMzksMTA3LDExNSwuMTMpO2JvcmRlcjoxcHggc29saWQgcmdiYSgyMzksMTA3LDExNSwuMyk7Y29sb3I6dmFyKC0tZGFuZ2VyKX0uc29mdHtiYWNrZ3JvdW5kOnJnYmEoMTA0LDE2OSwyNTUsLjEyKTtib3JkZXI6MXB4IHNvbGlkIHJnYmEoMTA0LDE2OSwyNTUsLjI1KTtjb2xvcjp2YXIoLS1ibHVlKX0KLmF1dGgtd3JhcHttaW4taGVpZ2h0OjEwMHZoO2Rpc3BsYXk6Z3JpZDtwbGFjZS1pdGVtczpjZW50ZXI7cGFkZGluZzoxOHB4fS5hdXRoLWNhcmR7d2lkdGg6bWluKDQ0MHB4LDEwMCUpO2JhY2tncm91bmQ6dmFyKC0tcGFuZWwpO2JvcmRlcjoxcHggc29saWQgdmFyKC0tbGluZSk7Ym9yZGVyLXJhZGl1czoyMnB4O3BhZGRpbmc6MjZweDtib3gtc2hhZG93OnZhcigtLXNoYWRvdyl9LmJyYW5ke2Rpc3BsYXk6ZmxleDtnYXA6MTJweDthbGlnbi1pdGVtczpjZW50ZXI7bWFyZ2luLWJvdHRvbToyMnB4fS5sb2dve3dpZHRoOjQ0cHg7aGVpZ2h0OjQ0cHg7ZGlzcGxheTpncmlkO3BsYWNlLWl0ZW1zOmNlbnRlcjtib3JkZXItcmFkaXVzOjE0cHg7YmFja2dyb3VuZDpsaW5lYXItZ3JhZGllbnQoMTQ1ZGVnLCNmZmRiOTEsI2I3NzgyMyk7Y29sb3I6IzE3MjAzMztmb250LXdlaWdodDoxMDAwO2ZvbnQtc2l6ZToyMXB4fS5icmFuZCBzdHJvbmd7Zm9udC1zaXplOjIwcHg7bGV0dGVyLXNwYWNpbmc6LS43cHh9LmJyYW5kIHN0cm9uZyBzcGFue2NvbG9yOnZhcigtLWFjY2VudCl9LmJyYW5kIHNtYWxse2Rpc3BsYXk6YmxvY2s7Y29sb3I6dmFyKC0tbXV0ZWQpO2ZvbnQtc2l6ZTo5cHg7bGV0dGVyLXNwYWNpbmc6MnB4O21hcmdpbi10b3A6M3B4fS5hdXRoLWNhcmQgaDF7Zm9udC1zaXplOjIycHg7bWFyZ2luOjAgMCA3cHh9Lm11dGVke2NvbG9yOnZhcigtLW11dGVkKX0uYXV0aC1jYXJkIHB7Zm9udC1zaXplOjEycHg7bGluZS1oZWlnaHQ6MS42fS5maWVsZHtkaXNwbGF5OmdyaWQ7Z2FwOjZweDttYXJnaW46MTRweCAwfS5maWVsZCBsYWJlbHtmb250LXNpemU6MTFweDtjb2xvcjp2YXIoLS1tdXRlZCk7Zm9udC13ZWlnaHQ6ODAwfS5maWVsZCBpbnB1dCwuZmllbGQgc2VsZWN0LC5maWVsZCB0ZXh0YXJlYXt3aWR0aDoxMDAlO3BhZGRpbmc6MTJweDtib3JkZXI6MXB4IHNvbGlkIHZhcigtLWxpbmUpO2JvcmRlci1yYWRpdXM6MTFweDtiYWNrZ3JvdW5kOnZhcigtLXBhbmVsMik7Y29sb3I6dmFyKC0tdGV4dCk7b3V0bGluZTowfS5maWVsZCB0ZXh0YXJlYXttaW4taGVpZ2h0OjkwcHg7cmVzaXplOnZlcnRpY2FsfS5maWVsZCBpbnB1dDpmb2N1cywuZmllbGQgc2VsZWN0OmZvY3VzLC5maWVsZCB0ZXh0YXJlYTpmb2N1c3tib3JkZXItY29sb3I6dmFyKC0tYWNjZW50KTtib3gtc2hhZG93OjAgMCAwIDNweCByZ2JhKDI0MCwxODQsOTEsLjEpfS5hdXRoLWVycm9ye21pbi1oZWlnaHQ6MjBweDtjb2xvcjp2YXIoLS1kYW5nZXIpO2ZvbnQtc2l6ZToxMXB4O2xpbmUtaGVpZ2h0OjEuNTttYXJnaW4tdG9wOjlweH0KLmFwcHt3aWR0aDptaW4oMTUwMHB4LDEwMCUpO21pbi1oZWlnaHQ6MTAwdmg7bWFyZ2luOmF1dG87cGFkZGluZzoxOHB4O2Rpc3BsYXk6Z3JpZDtncmlkLXRlbXBsYXRlLWNvbHVtbnM6MjU1cHggbWlubWF4KDAsMWZyKTtnYXA6MTZweH0uc2lkZSwubWFpbntiYWNrZ3JvdW5kOnZhcigtLXBhbmVsKTtib3JkZXI6MXB4IHNvbGlkIHZhcigtLWxpbmUpO2JvcmRlci1yYWRpdXM6MjBweDtib3gtc2hhZG93OnZhcigtLXNoYWRvdyk7bWluLXdpZHRoOjA7b3ZlcmZsb3c6aGlkZGVufS5zaWRle3BhZGRpbmc6MTdweDtkaXNwbGF5OmZsZXg7ZmxleC1kaXJlY3Rpb246Y29sdW1uO2dhcDoxNXB4fS5zaWRlIC5icmFuZHtwYWRkaW5nLWJvdHRvbToxNXB4O2JvcmRlci1ib3R0b206MXB4IHNvbGlkIHZhcigtLWxpbmUpO21hcmdpbjowfS5pZGVudGl0eXtwYWRkaW5nOjExcHg7Ym9yZGVyOjFweCBzb2xpZCB2YXIoLS1saW5lKTtiYWNrZ3JvdW5kOnZhcigtLXBhbmVsMik7Ym9yZGVyLXJhZGl1czoxM3B4O21pbi13aWR0aDowfS5pZGVudGl0eSBie2Rpc3BsYXk6YmxvY2s7Zm9udC1zaXplOjEycHg7b3ZlcmZsb3ctd3JhcDphbnl3aGVyZX0uaWRlbnRpdHkgc21hbGx7Zm9udC1zaXplOjEwcHg7Y29sb3I6dmFyKC0tbXV0ZWQpfS5uYXZ7ZGlzcGxheTpncmlkO2dhcDo1cHh9Lm5hdiBidXR0b257cGFkZGluZzoxMXB4IDEycHg7dGV4dC1hbGlnbjpsZWZ0O2JvcmRlcjoxcHggc29saWQgdHJhbnNwYXJlbnQ7Ym9yZGVyLXJhZGl1czoxMXB4O2JhY2tncm91bmQ6dHJhbnNwYXJlbnQ7Y29sb3I6dmFyKC0tbXV0ZWQpO2ZvbnQtc2l6ZToxMnB4O2ZvbnQtd2VpZ2h0OjgwMH0ubmF2IGJ1dHRvbi5hY3RpdmUsLm5hdiBidXR0b246aG92ZXJ7YmFja2dyb3VuZDp2YXIoLS1wYW5lbDIpO2JvcmRlci1jb2xvcjp2YXIoLS1saW5lKTtjb2xvcjp2YXIoLS10ZXh0KX0ubmF2IGJ1dHRvbiAuY291bnR7ZmxvYXQ6cmlnaHQ7Y29sb3I6dmFyKC0tYWNjZW50Mil9LnNpZGUtZm9vdHttYXJnaW4tdG9wOmF1dG87Ym9yZGVyLXRvcDoxcHggc29saWQgdmFyKC0tbGluZSk7cGFkZGluZy10b3A6MTJweDtjb2xvcjp2YXIoLS1tdXRlZCk7Zm9udC1zaXplOjEwcHg7bGluZS1oZWlnaHQ6MS42fQoubWFpbntkaXNwbGF5OmZsZXg7ZmxleC1kaXJlY3Rpb246Y29sdW1uO21pbi1oZWlnaHQ6Y2FsYygxMDB2aCAtIDM2cHgpfS50b3B7ZGlzcGxheTpmbGV4O2FsaWduLWl0ZW1zOmNlbnRlcjtqdXN0aWZ5LWNvbnRlbnQ6c3BhY2UtYmV0d2VlbjtnYXA6MTJweDtwYWRkaW5nOjE2cHggMjBweDtib3JkZXItYm90dG9tOjFweCBzb2xpZCB2YXIoLS1saW5lKX0udG9wIGgxe2ZvbnQtc2l6ZToxOHB4O21hcmdpbjowIDAgNHB4fS50b3AgcHtmb250LXNpemU6MTFweDtjb2xvcjp2YXIoLS1tdXRlZCk7bWFyZ2luOjB9LnRvcC1hY3Rpb25ze2Rpc3BsYXk6ZmxleDtnYXA6N3B4O2FsaWduLWl0ZW1zOmNlbnRlcn0uY29udGVudHtwYWRkaW5nOjIwcHg7bWluLXdpZHRoOjB9LnZpZXd7ZGlzcGxheTpub25lfS52aWV3LmFjdGl2ZXtkaXNwbGF5OmJsb2NrfS5zZWN0aW9uLXRpdGxle2Rpc3BsYXk6ZmxleDthbGlnbi1pdGVtczpmbGV4LXN0YXJ0O2p1c3RpZnktY29udGVudDpzcGFjZS1iZXR3ZWVuO2dhcDoxMnB4O21hcmdpbi1ib3R0b206MTZweH0uc2VjdGlvbi10aXRsZSBoMntmb250LXNpemU6MTlweDttYXJnaW46MCAwIDVweH0uc2VjdGlvbi10aXRsZSBwe2ZvbnQtc2l6ZToxMXB4O2NvbG9yOnZhcigtLW11dGVkKTttYXJnaW46MDtsaW5lLWhlaWdodDoxLjV9LmNhcmRze2Rpc3BsYXk6Z3JpZDtncmlkLXRlbXBsYXRlLWNvbHVtbnM6cmVwZWF0KDQsbWlubWF4KDAsMWZyKSk7Z2FwOjEycHh9LnN0YXR7Ym9yZGVyOjFweCBzb2xpZCB2YXIoLS1saW5lKTtib3JkZXItcmFkaXVzOjE1cHg7YmFja2dyb3VuZDp2YXIoLS1wYW5lbDIpO3BhZGRpbmc6MTVweDttaW4td2lkdGg6MH0uc3RhdCBzbWFsbHtkaXNwbGF5OmJsb2NrO2NvbG9yOnZhcigtLW11dGVkKTtmb250LXNpemU6MTBweH0uc3RhdCBzdHJvbmd7ZGlzcGxheTpibG9jaztmb250LXNpemU6MjZweDttYXJnaW4tdG9wOjdweDtsZXR0ZXItc3BhY2luZzotMXB4fS5zdGF0IC5oaW50e2ZvbnQtc2l6ZTo5cHg7Y29sb3I6dmFyKC0tbXV0ZWQpO21hcmdpbi10b3A6M3B4fS5wYW5lbHtiYWNrZ3JvdW5kOnZhcigtLXBhbmVsMik7Ym9yZGVyOjFweCBzb2xpZCB2YXIoLS1saW5lKTtib3JkZXItcmFkaXVzOjE1cHg7cGFkZGluZzoxNXB4O21hcmdpbi10b3A6MTRweDttaW4td2lkdGg6MH0ucGFuZWwgaDN7Zm9udC1zaXplOjEzcHg7bWFyZ2luOjAgMCAxMnB4fS50b29sYmFye2Rpc3BsYXk6ZmxleDtnYXA6OHB4O2ZsZXgtd3JhcDp3cmFwO2FsaWduLWl0ZW1zOmNlbnRlcjttYXJnaW4tYm90dG9tOjEycHh9LnRvb2xiYXIgaW5wdXQsLnRvb2xiYXIgc2VsZWN0e21pbi13aWR0aDoxNzBweDtmbGV4OjE7cGFkZGluZzoxMHB4IDExcHg7Ym9yZGVyOjFweCBzb2xpZCB2YXIoLS1saW5lKTtib3JkZXItcmFkaXVzOjEwcHg7YmFja2dyb3VuZDp2YXIoLS1wYW5lbCk7Y29sb3I6dmFyKC0tdGV4dCk7b3V0bGluZTowfS5saXN0e2Rpc3BsYXk6Z3JpZDtnYXA6MTBweH0uaXRlbXtib3JkZXI6MXB4IHNvbGlkIHZhcigtLWxpbmUpO2JhY2tncm91bmQ6dmFyKC0tcGFuZWwpO2JvcmRlci1yYWRpdXM6MTNweDtwYWRkaW5nOjEzcHg7ZGlzcGxheTpncmlkO2dhcDo5cHg7bWluLXdpZHRoOjB9Lml0ZW0taGVhZHtkaXNwbGF5OmZsZXg7anVzdGlmeS1jb250ZW50OnNwYWNlLWJldHdlZW47YWxpZ24taXRlbXM6ZmxleC1zdGFydDtnYXA6MTBweH0uaXRlbS1oZWFkIHN0cm9uZ3tmb250LXNpemU6MTJweDtvdmVyZmxvdy13cmFwOmFueXdoZXJlfS5tZXRhe2NvbG9yOnZhcigtLW11dGVkKTtmb250LXNpemU6MTBweDtsaW5lLWhlaWdodDoxLjU1O292ZXJmbG93LXdyYXA6YW55d2hlcmV9LnBpbGx7ZGlzcGxheTppbmxpbmUtZmxleDthbGlnbi1pdGVtczpjZW50ZXI7Ym9yZGVyOjFweCBzb2xpZCB2YXIoLS1saW5lKTtib3JkZXItcmFkaXVzOjk5cHg7cGFkZGluZzo1cHggOHB4O2ZvbnQtc2l6ZTo5cHg7Zm9udC13ZWlnaHQ6ODUwO3doaXRlLXNwYWNlOm5vd3JhcH0ucGlsbC5wZW5kaW5ne2NvbG9yOnZhcigtLWFjY2VudDIpO2JhY2tncm91bmQ6cmdiYSgyNDAsMTg0LDkxLC4xKTtib3JkZXItY29sb3I6cmdiYSgyNDAsMTg0LDkxLC4yKX0ucGlsbC5kb25lLC5waWxsLmFjdGl2ZXtjb2xvcjp2YXIoLS1nb29kKTtiYWNrZ3JvdW5kOnJnYmEoNTksMjAxLDE1NCwuMSk7Ym9yZGVyLWNvbG9yOnJnYmEoNTksMjAxLDE1NCwuMil9LnBpbGwuc3VzcGVuZGVke2NvbG9yOnZhcigtLWRhbmdlcik7YmFja2dyb3VuZDpyZ2JhKDIzOSwxMDcsMTE1LC4xKTtib3JkZXItY29sb3I6cmdiYSgyMzksMTA3LDExNSwuMil9Lml0ZW0tYWN0aW9uc3tkaXNwbGF5OmZsZXg7Z2FwOjdweDtmbGV4LXdyYXA6d3JhcDthbGlnbi1pdGVtczpjZW50ZXJ9Lml0ZW0tYWN0aW9ucyBzZWxlY3QsLml0ZW0tYWN0aW9ucyBpbnB1dHttaW4td2lkdGg6MTMwcHg7ZmxleDoxO3BhZGRpbmc6OXB4IDEwcHg7Ym9yZGVyOjFweCBzb2xpZCB2YXIoLS1saW5lKTtib3JkZXItcmFkaXVzOjlweDtiYWNrZ3JvdW5kOnZhcigtLXBhbmVsMik7Y29sb3I6dmFyKC0tdGV4dCl9Lml0ZW0tYWN0aW9ucyB0ZXh0YXJlYXt3aWR0aDoxMDAlO21pbi1oZWlnaHQ6NjVweDtwYWRkaW5nOjlweCAxMHB4O2JvcmRlcjoxcHggc29saWQgdmFyKC0tbGluZSk7Ym9yZGVyLXJhZGl1czo5cHg7YmFja2dyb3VuZDp2YXIoLS1wYW5lbDIpO2NvbG9yOnZhcigtLXRleHQpO3Jlc2l6ZTp2ZXJ0aWNhbH0uZW1wdHl7cGFkZGluZzoyMnB4O3RleHQtYWxpZ246Y2VudGVyO2NvbG9yOnZhcigtLW11dGVkKTtmb250LXNpemU6MTFweDtib3JkZXI6MXB4IGRhc2hlZCB2YXIoLS1saW5lKTtib3JkZXItcmFkaXVzOjEycHh9LmdyaWQtdHdve2Rpc3BsYXk6Z3JpZDtncmlkLXRlbXBsYXRlLWNvbHVtbnM6MWZyIDFmcjtnYXA6MTNweH0uY2hlY2stZ3JpZHtkaXNwbGF5OmdyaWQ7Z3JpZC10ZW1wbGF0ZS1jb2x1bW5zOnJlcGVhdCgyLG1pbm1heCgwLDFmcikpO2dhcDo5cHh9LmNoZWNre2Rpc3BsYXk6ZmxleDtnYXA6OHB4O2FsaWduLWl0ZW1zOmNlbnRlcjtwYWRkaW5nOjlweDtib3JkZXI6MXB4IHNvbGlkIHZhcigtLWxpbmUpO2JvcmRlci1yYWRpdXM6MTBweDtiYWNrZ3JvdW5kOnZhcigtLXBhbmVsKX0uY2hlY2sgaW5wdXR7YWNjZW50LWNvbG9yOnZhcigtLWFjY2VudCk7d2lkdGg6MTZweDtoZWlnaHQ6MTZweH0uY2hlY2sgc3Bhbntmb250LXNpemU6MTFweH0udWlke2ZvbnQtZmFtaWx5OnVpLW1vbm9zcGFjZSxtb25vc3BhY2U7d29yZC1icmVhazpicmVhay1hbGw7Zm9udC1zaXplOjlweDtjb2xvcjp2YXIoLS1tdXRlZCl9Lm5vdGljZXtmb250LXNpemU6MTBweDtjb2xvcjp2YXIoLS1tdXRlZCk7bGluZS1oZWlnaHQ6MS42fS50YWJsZS13cmFwe292ZXJmbG93OmF1dG87Ym9yZGVyOjFweCBzb2xpZCB2YXIoLS1saW5lKTtib3JkZXItcmFkaXVzOjEycHh9LnRhYmxle3dpZHRoOjEwMCU7Ym9yZGVyLWNvbGxhcHNlOmNvbGxhcHNlO21pbi13aWR0aDo2NjBweH0udGFibGUgdGgsLnRhYmxlIHRke3RleHQtYWxpZ246bGVmdDtwYWRkaW5nOjExcHg7Ym9yZGVyLWJvdHRvbToxcHggc29saWQgdmFyKC0tbGluZSk7Zm9udC1zaXplOjEwcHg7dmVydGljYWwtYWxpZ246dG9wfS50YWJsZSB0aHtjb2xvcjp2YXIoLS1tdXRlZCk7Zm9udC1zaXplOjlweDt0ZXh0LXRyYW5zZm9ybTp1cHBlcmNhc2U7bGV0dGVyLXNwYWNpbmc6MXB4O2JhY2tncm91bmQ6dmFyKC0tcGFuZWwpfS50YWJsZSB0cjpsYXN0LWNoaWxkIHRke2JvcmRlci1ib3R0b206MH0udG9hc3R7cG9zaXRpb246Zml4ZWQ7bGVmdDo1MCU7Ym90dG9tOjIycHg7dHJhbnNmb3JtOnRyYW5zbGF0ZSgtNTAlLDE1cHgpO29wYWNpdHk6MDtwb2ludGVyLWV2ZW50czpub25lO3otaW5kZXg6MTAwO2JhY2tncm91bmQ6dmFyKC0tcGFuZWwyKTtib3JkZXI6MXB4IHNvbGlkIHZhcigtLWxpbmUpO2JveC1zaGFkb3c6dmFyKC0tc2hhZG93KTtwYWRkaW5nOjExcHggMTRweDtib3JkZXItcmFkaXVzOjEycHg7Zm9udC1zaXplOjExcHg7bWF4LXdpZHRoOm1pbig5MnZ3LDUyMHB4KTt0cmFuc2l0aW9uOi4xOHN9LnRvYXN0LnNob3d7b3BhY2l0eToxO3RyYW5zZm9ybTp0cmFuc2xhdGUoLTUwJSwwKX0ubW9iaWxlLW5hdntkaXNwbGF5Om5vbmV9CkBtZWRpYShtYXgtd2lkdGg6MTAwMHB4KXsuYXBwe2dyaWQtdGVtcGxhdGUtY29sdW1uczoyMjBweCBtaW5tYXgoMCwxZnIpO3BhZGRpbmc6MTBweDtnYXA6MTBweH0uY2FyZHN7Z3JpZC10ZW1wbGF0ZS1jb2x1bW5zOnJlcGVhdCgyLG1pbm1heCgwLDFmcikpfX0KQG1lZGlhKG1heC13aWR0aDo3NjBweCl7LmFwcHtkaXNwbGF5OmZsZXg7ZmxleC1kaXJlY3Rpb246Y29sdW1uO21pbi1oZWlnaHQ6MTAwZHZoO3BhZGRpbmc6MDtnYXA6MH0uc2lkZXtib3JkZXItcmFkaXVzOjA7Ym9yZGVyOjA7Ym9yZGVyLWJvdHRvbToxcHggc29saWQgdmFyKC0tbGluZSk7cGFkZGluZzoxMHB4IDEycHg7Z2FwOjlweH0uc2lkZSAuYnJhbmR7cGFkZGluZzowO2JvcmRlcjowfS5zaWRlIC5pZGVudGl0eSwuc2lkZSAuc2lkZS1mb290e2Rpc3BsYXk6bm9uZX0ubmF2e2Rpc3BsYXk6ZmxleDtvdmVyZmxvdy14OmF1dG87Z2FwOjZweDtwYWRkaW5nLWJvdHRvbToycHh9Lm5hdiBidXR0b257d2hpdGUtc3BhY2U6bm93cmFwO3BhZGRpbmc6OXB4IDExcHg7Zm9udC1zaXplOjEwcHg7ZmxleDowIDAgYXV0b30ubmF2IGJ1dHRvbiAuY291bnR7bWFyZ2luLWxlZnQ6NnB4fS5tYWlue2JvcmRlcjowO2JvcmRlci1yYWRpdXM6MDtib3gtc2hhZG93Om5vbmU7bWluLWhlaWdodDowO2ZsZXg6MX0udG9we3BhZGRpbmc6MTJweCAxNHB4O3Bvc2l0aW9uOnN0aWNreTt0b3A6MDtiYWNrZ3JvdW5kOnZhcigtLXBhbmVsKTt6LWluZGV4OjV9LnRvcCBoMXtmb250LXNpemU6MTVweH0uY29udGVudHtwYWRkaW5nOjEzcHh9LmdyaWQtdHdve2dyaWQtdGVtcGxhdGUtY29sdW1uczoxZnJ9LnNlY3Rpb24tdGl0bGUgaDJ7Zm9udC1zaXplOjE3cHh9Lml0ZW0tYWN0aW9ucyAuYnRue2ZsZXg6MX0uY2FyZHN7Z2FwOjhweH0uc3RhdHtwYWRkaW5nOjExcHh9LnN0YXQgc3Ryb25ne2ZvbnQtc2l6ZToyMnB4fX0KQG1lZGlhKG1heC13aWR0aDo0MjBweCl7LmNhcmRze2dyaWQtdGVtcGxhdGUtY29sdW1uczoxZnIgMWZyfS50b3AtYWN0aW9ucyAuaGlkZS1zbWFsbHtkaXNwbGF5Om5vbmV9LmNoZWNrLWdyaWR7Z3JpZC10ZW1wbGF0ZS1jb2x1bW5zOjFmcn0uZmllbGQgaW5wdXQsLmZpZWxkIHRleHRhcmVhe2ZvbnQtc2l6ZToxNnB4fX0KPC9zdHlsZT4KPC9oZWFkPgo8Ym9keSBkYXRhLXRoZW1lPSJkYXJrIj4KPHNlY3Rpb24gY2xhc3M9ImF1dGgtd3JhcCIgaWQ9ImF1dGhWaWV3Ij4KICA8ZGl2IGNsYXNzPSJhdXRoLWNhcmQiPgogICAgPGRpdiBjbGFzcz0iYnJhbmQiPjxkaXYgY2xhc3M9ImxvZ28iPkEuPC9kaXY+PGRpdj48c3Ryb25nPkFMRkE8c3Bhbj5DaGF0PC9zcGFuPjwvc3Ryb25nPjxzbWFsbD5BRE1JTiBDT05UUk9MIENFTlRFUjwvc21hbGw+PC9kaXY+PC9kaXY+CiAgICA8aDE+QWRtaW4gc2lnbiBpbjwvaDE+PHAgY2xhc3M9Im11dGVkIj5Pbmx5IHRoZSByZWdpc3RlcmVkIE93bmVyIG9yIGFuIGV4cGxpY2l0bHkgYXV0aG9yaXplZCBNb2RlcmF0b3IgY2FuIGVudGVyIHRoaXMgY29uc29sZS4gS25vd2luZyB0aGlzIFVSTCBkb2VzIG5vdCBncmFudCBhY2Nlc3MuPC9wPgogICAgPGZvcm0gaWQ9ImxvZ2luRm9ybSI+CiAgICAgIDxkaXYgY2xhc3M9ImZpZWxkIj48bGFiZWwgZm9yPSJsb2dpbkVtYWlsIj5BZG1pbiBlbWFpbDwvbGFiZWw+PGlucHV0IGlkPSJsb2dpbkVtYWlsIiB0eXBlPSJlbWFpbCIgYXV0b2NvbXBsZXRlPSJ1c2VybmFtZSIgcmVxdWlyZWQ+PC9kaXY+CiAgICAgIDxkaXYgY2xhc3M9ImZpZWxkIj48bGFiZWwgZm9yPSJsb2dpblBhc3N3b3JkIj5QYXNzd29yZDwvbGFiZWw+PGlucHV0IGlkPSJsb2dpblBhc3N3b3JkIiB0eXBlPSJwYXNzd29yZCIgYXV0b2NvbXBsZXRlPSJjdXJyZW50LXBhc3N3b3JkIiByZXF1aXJlZD48L2Rpdj4KICAgICAgPGJ1dHRvbiBjbGFzcz0iYnRuIHByaW1hcnkiIGlkPSJsb2dpbkJ0biIgdHlwZT0ic3VibWl0IiBzdHlsZT0id2lkdGg6MTAwJSI+U2lnbiBpbiBzZWN1cmVseTwvYnV0dG9uPgogICAgPC9mb3JtPgogICAgPGRpdiBjbGFzcz0iYXV0aC1lcnJvciIgaWQ9ImF1dGhFcnJvciIgcm9sZT0ic3RhdHVzIj48L2Rpdj4KICAgIDxwIGNsYXNzPSJub3RpY2UiPlRoaXMgcGFnZSBkb2VzIG5vdCBjcmVhdGUgYWRtaW5pc3RyYXRvciBhY2NvdW50cy4gVGhlIE93bmVyIG11c3QgZ3JhbnQgTW9kZXJhdG9yIGFjY2VzcyBmcm9tIGluc2lkZSB0aGUgYXV0aGVudGljYXRlZCBDTVMuPC9wPgogIDwvZGl2Pgo8L3NlY3Rpb24+CjxzZWN0aW9uIGlkPSJkZW5pZWRWaWV3IiBjbGFzcz0iYXV0aC13cmFwIGhpZGRlbiI+PGRpdiBjbGFzcz0iYXV0aC1jYXJkIj48ZGl2IGNsYXNzPSJicmFuZCI+PGRpdiBjbGFzcz0ibG9nbyI+QS48L2Rpdj48ZGl2PjxzdHJvbmc+QUxGQTxzcGFuPkNoYXQ8L3NwYW4+PC9zdHJvbmc+PHNtYWxsPkFDQ0VTUyBDT05UUk9MPC9zbWFsbD48L2Rpdj48L2Rpdj48aDE+QWRtaW4gYWNjZXNzIG5vdCBncmFudGVkPC9oMT48cCBjbGFzcz0ibXV0ZWQiPlRoaXMgc2lnbmVkLWluIGFjY291bnQgaXMgbm90IHRoZSBjb25maWd1cmVkIE93bmVyIGFuZCBkb2VzIG5vdCBoYXZlIGFuIGFjdGl2ZSBNb2RlcmF0b3Igcm9sZS4gS25vd2luZyB0aGUgcG9ydGFsIGFkZHJlc3MgZG9lcyBub3QgZ3JhbnQgYWNjZXNzLjwvcD48ZGl2IGNsYXNzPSJhdXRoLWVycm9yIiBpZD0iZGVuaWVkTWVzc2FnZSI+PC9kaXY+PGJ1dHRvbiBjbGFzcz0iYnRuIHNlY29uZGFyeSIgaWQ9ImRlbmllZFNpZ25PdXQiPlNpZ24gb3V0PC9idXR0b24+PC9kaXY+PC9zZWN0aW9uPgo8c2VjdGlvbiBjbGFzcz0iYXBwIGhpZGRlbiIgaWQ9ImFkbWluQXBwIj4KICA8YXNpZGUgY2xhc3M9InNpZGUiPgogICAgPGRpdiBjbGFzcz0iYnJhbmQiPjxkaXYgY2xhc3M9ImxvZ28iPkEuPC9kaXY+PGRpdj48c3Ryb25nPkFMRkE8c3Bhbj5DaGF0PC9zcGFuPjwvc3Ryb25nPjxzbWFsbD5DT05UUk9MIENFTlRFUjwvc21hbGw+PC9kaXY+PC9kaXY+CiAgICA8ZGl2IGNsYXNzPSJpZGVudGl0eSI+PGIgaWQ9ImlkZW50aXR5TmFtZSI+QWRtaW48L2I+PHNtYWxsIGlkPSJpZGVudGl0eVJvbGUiPkF1dGhlbnRpY2F0ZWQgYWRtaW5pc3RyYXRvcjwvc21hbGw+PC9kaXY+CiAgICA8bmF2IGNsYXNzPSJuYXYiIGlkPSJhZG1pbk5hdiIgYXJpYS1sYWJlbD0iQWRtaW4gc2VjdGlvbnMiPgogICAgICA8YnV0dG9uIGNsYXNzPSJhY3RpdmUiIGRhdGEtdGFiPSJkYXNoYm9hcmQiPuKWpiBEYXNoYm9hcmQ8L2J1dHRvbj4KICAgICAgPGJ1dHRvbiBkYXRhLXRhYj0icmVwb3J0cyIgZGF0YS1wZXJtaXNzaW9uPSJyZXBvcnRzIj7impEgUmVwb3J0cyA8c3BhbiBjbGFzcz0iY291bnQiIGlkPSJwZW5kaW5nQ291bnQiPjA8L3NwYW4+PC9idXR0b24+CiAgICAgIDxidXR0b24gZGF0YS10YWI9InVzZXJzIiBkYXRhLXBlcm1pc3Npb249InVzZXJzIj7imZkgVXNlcnM8L2J1dHRvbj4KICAgICAgPGJ1dHRvbiBkYXRhLXRhYj0iZ3JvdXBzIiBkYXRhLXBlcm1pc3Npb249Imdyb3VwcyI+4pajIEdyb3VwczwvYnV0dG9uPgogICAgICA8YnV0dG9uIGRhdGEtdGFiPSJtb2RlcmF0b3JzIiBkYXRhLW93bmVyLW9ubHk9InRydWUiPuKZpyBNb2RlcmF0b3JzPC9idXR0b24+CiAgICAgIDxidXR0b24gZGF0YS10YWI9ImFubm91bmNlbWVudHMiIGRhdGEtcGVybWlzc2lvbj0iYW5ub3VuY2VtZW50cyI+4peIIEFubm91bmNlbWVudHM8L2J1dHRvbj4KICAgICAgPGJ1dHRvbiBkYXRhLXRhYj0icGxhdGZvcm0iIGRhdGEtb3duZXItb25seT0idHJ1ZSI+4pqZIFBsYXRmb3JtPC9idXR0b24+CiAgICAgIDxidXR0b24gZGF0YS10YWI9ImF1ZGl0IiBkYXRhLW93bmVyLW9ubHk9InRydWUiPuKJoSBBdWRpdCBMb2dzPC9idXR0b24+CiAgICA8L25hdj4KICAgIDxkaXYgY2xhc3M9InNpZGUtZm9vdCI+T3duZXIgVUlEIGlzIGVuZm9yY2VkIGJ5IFJlYWx0aW1lIERhdGFiYXNlIFJ1bGVzLiBNb2RlcmF0b3IgcGVybWlzc2lvbnMgYXJlIGdyYW50ZWQgYnkgdGhlIE93bmVyIG9ubHkuPC9kaXY+CiAgPC9hc2lkZT4KICA8bWFpbiBjbGFzcz0ibWFpbiI+CiAgICA8aGVhZGVyIGNsYXNzPSJ0b3AiPjxkaXY+PGgxIGlkPSJwYWdlVGl0bGUiPkRhc2hib2FyZDwvaDE+PHAgaWQ9InBhZ2VTdWJ0aXRsZSI+QUxGQUNoYXQgYWRtaW5pc3RyYXRpb24gYW5kIG1vZGVyYXRpb24uPC9wPjwvZGl2PjxkaXYgY2xhc3M9InRvcC1hY3Rpb25zIj48YnV0dG9uIGNsYXNzPSJidG4gc2Vjb25kYXJ5IGhpZGUtc21hbGwiIGlkPSJ0aGVtZUJ0biI+TGlnaHQgbW9kZTwvYnV0dG9uPjxidXR0b24gY2xhc3M9ImJ0biBkYW5nZXIiIGlkPSJsb2dvdXRCdG4iPlNpZ24gb3V0PC9idXR0b24+PC9kaXY+PC9oZWFkZXI+CiAgICA8ZGl2IGNsYXNzPSJjb250ZW50Ij4KICAgICAgPHNlY3Rpb24gY2xhc3M9InZpZXcgYWN0aXZlIiBpZD0idmlldy1kYXNoYm9hcmQiPgogICAgICAgIDxkaXYgY2xhc3M9InNlY3Rpb24tdGl0bGUiPjxkaXY+PGgyPlBsYXRmb3JtIG92ZXJ2aWV3PC9oMj48cD5MaXZlIGNvdW50cyBmcm9tIHRoZSBBTEZBQ2hhdCBSZWFsdGltZSBEYXRhYmFzZS48L3A+PC9kaXY+PGJ1dHRvbiBjbGFzcz0iYnRuIHNlY29uZGFyeSIgaWQ9InJlZnJlc2hCdG4iPlJlZnJlc2g8L2J1dHRvbj48L2Rpdj4KICAgICAgICA8ZGl2IGNsYXNzPSJjYXJkcyI+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJzdGF0Ij48c21hbGw+UHVibGljIHByb2ZpbGVzPC9zbWFsbD48c3Ryb25nIGlkPSJzdGF0VXNlcnMiPuKAlDwvc3Ryb25nPjxkaXYgY2xhc3M9ImhpbnQiPlJlZ2lzdGVyZWQgcHJvZmlsZSByZWNvcmRzPC9kaXY+PC9kaXY+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJzdGF0Ij48c21hbGw+R3JvdXBzPC9zbWFsbD48c3Ryb25nIGlkPSJzdGF0R3JvdXBzIj7igJQ8L3N0cm9uZz48ZGl2IGNsYXNzPSJoaW50Ij5MaXN0ZWQgZ3JvdXBzPC9kaXY+PC9kaXY+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJzdGF0Ij48c21hbGw+UGVuZGluZyByZXBvcnRzPC9zbWFsbD48c3Ryb25nIGlkPSJzdGF0UmVwb3J0cyI+4oCUPC9zdHJvbmc+PGRpdiBjbGFzcz0iaGludCI+QXdhaXRpbmcgYSBkZWNpc2lvbjwvZGl2PjwvZGl2PgogICAgICAgICAgPGRpdiBjbGFzcz0ic3RhdCI+PHNtYWxsPlN1c3BlbmRlZCBhY2NvdW50czwvc21hbGw+PHN0cm9uZyBpZD0ic3RhdFN1c3BlbmRlZCI+4oCUPC9zdHJvbmc+PGRpdiBjbGFzcz0iaGludCI+UGxhdGZvcm0gYWNjZXNzIHJlc3RyaWN0ZWQ8L2Rpdj48L2Rpdj4KICAgICAgICA8L2Rpdj4KICAgICAgICA8ZGl2IGNsYXNzPSJwYW5lbCI+PGgzPk93bmVyIHNlY3VyaXR5PC9oMz48cCBjbGFzcz0ibm90aWNlIj5Pd25lciBhY2Nlc3MgaXMgcGVybWFuZW50bHkgYm91bmQgdG8gdGhlIGNvbmZpZ3VyZWQgYWNjb3VudCBJRC4gT25seSB0aGUgT3duZXIgY2FuIGNoYW5nZSBNb2RlcmF0b3Igcm9sZXMuIE1vZGVyYXRvcnMgY2Fubm90IHByb21vdGUgdGhlbXNlbHZlcywgY2hhbmdlIHRoZSBPd25lciwgb3IgZ3JhbnQgb3RoZXIgbW9kZXJhdG9ycy48L3A+PHAgY2xhc3M9Im5vdGljZSIgaWQ9ImRhc2hOb3RlIj48L3A+PC9kaXY+CiAgICAgIDwvc2VjdGlvbj4KCiAgICAgIDxzZWN0aW9uIGNsYXNzPSJ2aWV3IiBpZD0idmlldy1yZXBvcnRzIj4KICAgICAgICA8ZGl2IGNsYXNzPSJzZWN0aW9uLXRpdGxlIj48ZGl2PjxoMj5SZXBvcnQgcmV2aWV3PC9oMj48cD5SZXZpZXcgdXNlci1zdWJtaXR0ZWQgcmVwb3J0cyBhbmQgcHVibGlzaCB0aGUgZGVjaXNpb24gYmFjayB0byB0aGUgcmVwb3J0ZXLigJlzIFJlcG9ydCBPdmVydmlldy48L3A+PC9kaXY+PHNwYW4gY2xhc3M9InBpbGwgcGVuZGluZyIgaWQ9InJlcG9ydFN1bW1hcnkiPkxvYWRpbmc8L3NwYW4+PC9kaXY+CiAgICAgICAgPGRpdiBjbGFzcz0idG9vbGJhciI+PGlucHV0IGlkPSJyZXBvcnRTZWFyY2giIHR5cGU9InNlYXJjaCIgcGxhY2Vob2xkZXI9IlNlYXJjaCByZXBvcnRlciwgdGFyZ2V0LCByb29tIG9yIHJlYXNvbuKApiI+PHNlbGVjdCBpZD0icmVwb3J0RmlsdGVyIj48b3B0aW9uIHZhbHVlPSJhbGwiPkFsbCByZXBvcnRzPC9vcHRpb24+PG9wdGlvbiB2YWx1ZT0icGVuZGluZyI+UGVuZGluZzwvb3B0aW9uPjxvcHRpb24gdmFsdWU9ImNvbXBsZXRlZCI+Q29tcGxldGVkPC9vcHRpb24+PG9wdGlvbiB2YWx1ZT0idXNlcl9wcm9ibGVtcyI+VXNlciBwcm9ibGVtczwvb3B0aW9uPjwvc2VsZWN0PjwvZGl2PgogICAgICAgIDxkaXYgY2xhc3M9Imxpc3QiIGlkPSJyZXBvcnRzTGlzdCI+PGRpdiBjbGFzcz0iZW1wdHkiPkxvYWRpbmcgcmVwb3J0c+KApjwvZGl2PjwvZGl2PgogICAgICA8L3NlY3Rpb24+CgogICAgICA8c2VjdGlvbiBjbGFzcz0idmlldyIgaWQ9InZpZXctdXNlcnMiPgogICAgICAgIDxkaXYgY2xhc3M9InNlY3Rpb24tdGl0bGUiPjxkaXY+PGgyPlVzZXIgbWFuYWdlbWVudDwvaDI+PHA+U2VhcmNoIHByb2ZpbGVzIGFuZCBzdXNwZW5kIG9yIHJlc3RvcmUgQUxGQUNoYXQgcGxhdGZvcm0gYWNjZXNzLiBUaGlzIGRvZXMgbm90IGRlbGV0ZSB0aGUgdW5kZXJseWluZyBzaWduLWluIGFjY291bnQuPC9wPjwvZGl2PjwvZGl2PgogICAgICAgIDxkaXYgY2xhc3M9InRvb2xiYXIiPjxpbnB1dCBpZD0idXNlclNlYXJjaCIgdHlwZT0ic2VhcmNoIiBwbGFjZWhvbGRlcj0iU2VhcmNoIGRpc3BsYXkgbmFtZSwgZW1haWwgb3IgVUlE4oCmIj48L2Rpdj4KICAgICAgICA8ZGl2IGNsYXNzPSJ0YWJsZS13cmFwIj48dGFibGUgY2xhc3M9InRhYmxlIj48dGhlYWQ+PHRyPjx0aD5Vc2VyPC90aD48dGg+RW1haWw8L3RoPjx0aD5VSUQ8L3RoPjx0aD5TdGF0dXM8L3RoPjx0aD5BY3Rpb248L3RoPjwvdHI+PC90aGVhZD48dGJvZHkgaWQ9InVzZXJzVGFibGUiPjx0cj48dGQgY29sc3Bhbj0iNSIgY2xhc3M9Im1ldGEiPkxvYWRpbmcgdXNlcnPigKY8L3RkPjwvdHI+PC90Ym9keT48L3RhYmxlPjwvZGl2PgogICAgICA8L3NlY3Rpb24+CgogICAgICA8c2VjdGlvbiBjbGFzcz0idmlldyIgaWQ9InZpZXctZ3JvdXBzIj4KICAgICAgICA8ZGl2IGNsYXNzPSJzZWN0aW9uLXRpdGxlIj48ZGl2PjxoMj5Hcm91cCBtYW5hZ2VtZW50PC9oMj48cD5JbnNwZWN0IGxpc3RlZCBncm91cHMgYW5kIGRlbGV0ZSBhIGdyb3VwIHdpdGggaXRzIG1lc3NhZ2VzLCBtZW1iZXJzaGlwIGFuZCBwYXNzd29yZCByZWNvcmRzLjwvcD48L2Rpdj48L2Rpdj4KICAgICAgICA8ZGl2IGNsYXNzPSJ0b29sYmFyIj48aW5wdXQgaWQ9Imdyb3VwU2VhcmNoIiB0eXBlPSJzZWFyY2giIHBsYWNlaG9sZGVyPSJTZWFyY2ggZ3JvdXAgbmFtZSwgb3duZXIgb3Iga2V5d29yZHPigKYiPjwvZGl2PgogICAgICAgIDxkaXYgY2xhc3M9Imxpc3QiIGlkPSJncm91cHNMaXN0Ij48ZGl2IGNsYXNzPSJlbXB0eSI+TG9hZGluZyBncm91cHPigKY8L2Rpdj48L2Rpdj4KICAgICAgPC9zZWN0aW9uPgoKICAgICAgPHNlY3Rpb24gY2xhc3M9InZpZXciIGlkPSJ2aWV3LW1vZGVyYXRvcnMiPgogICAgICAgIDxkaXYgY2xhc3M9InNlY3Rpb24tdGl0bGUiPjxkaXY+PGgyPk1vZGVyYXRvciBhY2Nlc3M8L2gyPjxwPk9ubHkgdGhlIE93bmVyIGNhbiBncmFudCBvciByZXZva2Ugc2NvcGVkIE1vZGVyYXRvciBwZXJtaXNzaW9ucy48L3A+PC9kaXY+PHNwYW4gY2xhc3M9InBpbGwgYWN0aXZlIj5Pd25lciBvbmx5PC9zcGFuPjwvZGl2PgogICAgICAgIDxkaXYgY2xhc3M9ImdyaWQtdHdvIj4KICAgICAgICAgIDxkaXYgY2xhc3M9InBhbmVsIiBzdHlsZT0ibWFyZ2luOjAiPgogICAgICAgICAgICA8aDMgaWQ9Im1vZGVyYXRvckZvcm1UaXRsZSI+R3JhbnQgTW9kZXJhdG9yIGFjY2VzczwvaDM+CiAgICAgICAgICAgIDxkaXYgY2xhc3M9ImZpZWxkIj48bGFiZWwgZm9yPSJtb2RVaWQiPkFjY291bnQgVUlEPC9sYWJlbD48aW5wdXQgaWQ9Im1vZFVpZCIgbWF4bGVuZ3RoPSIxMjgiIHBsYWNlaG9sZGVyPSJQYXN0ZSB0aGUgZXhpc3RpbmcgdXNlcidzIFVJRCI+PC9kaXY+CiAgICAgICAgICAgIDxkaXYgY2xhc3M9ImZpZWxkIj48bGFiZWwgZm9yPSJtb2ROYW1lIj5EaXNwbGF5IG5hbWU8L2xhYmVsPjxpbnB1dCBpZD0ibW9kTmFtZSIgbWF4bGVuZ3RoPSIzMiIgcGxhY2Vob2xkZXI9Ik1vZGVyYXRvciBuYW1lIj48L2Rpdj4KICAgICAgICAgICAgPGRpdiBjbGFzcz0iY2hlY2stZ3JpZCI+CiAgICAgICAgICAgICAgPGxhYmVsIGNsYXNzPSJjaGVjayI+PGlucHV0IGlkPSJwZXJtUmVwb3J0cyIgdHlwZT0iY2hlY2tib3giIGNoZWNrZWQ+PHNwYW4+TWFuYWdlIFJlcG9ydHM8L3NwYW4+PC9sYWJlbD4KICAgICAgICAgICAgICA8bGFiZWwgY2xhc3M9ImNoZWNrIj48aW5wdXQgaWQ9InBlcm1Vc2VycyIgdHlwZT0iY2hlY2tib3giPjxzcGFuPk1hbmFnZSBVc2Vyczwvc3Bhbj48L2xhYmVsPgogICAgICAgICAgICAgIDxsYWJlbCBjbGFzcz0iY2hlY2siPjxpbnB1dCBpZD0icGVybUdyb3VwcyIgdHlwZT0iY2hlY2tib3giPjxzcGFuPk1hbmFnZSBHcm91cHM8L3NwYW4+PC9sYWJlbD4KICAgICAgICAgICAgICA8bGFiZWwgY2xhc3M9ImNoZWNrIj48aW5wdXQgaWQ9InBlcm1Bbm5vdW5jZW1lbnRzIiB0eXBlPSJjaGVja2JveCI+PHNwYW4+UHVibGlzaCBBbm5vdW5jZW1lbnRzPC9zcGFuPjwvbGFiZWw+CiAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICA8YnV0dG9uIGNsYXNzPSJidG4gcHJpbWFyeSIgaWQ9ImdyYW50TW9kQnRuIiBzdHlsZT0id2lkdGg6MTAwJTttYXJnaW4tdG9wOjEzcHgiPkdyYW50IHNlbGVjdGVkIGFjY2VzczwvYnV0dG9uPjxidXR0b24gY2xhc3M9ImJ0biBzZWNvbmRhcnkgaGlkZGVuIiBpZD0iY2FuY2VsTW9kRWRpdCIgdHlwZT0iYnV0dG9uIiBzdHlsZT0id2lkdGg6MTAwJTttYXJnaW4tdG9wOjhweCI+Q2FuY2VsIGVkaXRpbmc8L2J1dHRvbj4KICAgICAgICAgICAgPHAgY2xhc3M9Im5vdGljZSI+VGhlIHRhcmdldCBwZXJzb24gbXVzdCBhbHJlYWR5IGhhdmUgYSB2ZXJpZmllZCBBTEZBQ2hhdCBhY2NvdW50LiBHcmFudGluZyBhY2Nlc3MgYnkgVUlEIGlzIHNhZmVyIHRoYW4gdHJ1c3RpbmcgYW4gZW1haWwgb3IgdGhlIHBvcnRhbCBVUkwuPC9wPgogICAgICAgICAgPC9kaXY+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJwYW5lbCIgc3R5bGU9Im1hcmdpbjowIj48aDM+Q3VycmVudCBtb2RlcmF0b3JzPC9oMz48ZGl2IGNsYXNzPSJsaXN0IiBpZD0ibW9kZXJhdG9yc0xpc3QiPjxkaXYgY2xhc3M9ImVtcHR5Ij5ObyBtb2RlcmF0b3JzIGxvYWRlZC48L2Rpdj48L2Rpdj48L2Rpdj4KICAgICAgICA8L2Rpdj4KICAgICAgPC9zZWN0aW9uPgoKICAgICAgPHNlY3Rpb24gY2xhc3M9InZpZXciIGlkPSJ2aWV3LWFubm91bmNlbWVudHMiPgogICAgICAgIDxkaXYgY2xhc3M9InNlY3Rpb24tdGl0bGUiPjxkaXY+PGgyPkFubm91bmNlbWVudHM8L2gyPjxwPlB1Ymxpc2ggcGxhdGZvcm0gbm90aWNlcyB0aGF0IGFwcGVhciBpbiB1c2Vyc+KAmSBNeSBTcGFjZSDihpIgQW5ub3VuY2VtZW50cy48L3A+PC9kaXY+PC9kaXY+CiAgICAgICAgPGRpdiBjbGFzcz0icGFuZWwiIHN0eWxlPSJtYXJnaW46MCAwIDE0cHgiPgogICAgICAgICAgPGRpdiBjbGFzcz0iZmllbGQiPjxsYWJlbCBmb3I9ImFubm91bmNlbWVudFRpdGxlIj5UaXRsZTwvbGFiZWw+PGlucHV0IGlkPSJhbm5vdW5jZW1lbnRUaXRsZSIgbWF4bGVuZ3RoPSIxMDAiIHBsYWNlaG9sZGVyPSJNYWludGVuYW5jZSBub3RpY2UiPjwvZGl2PgogICAgICAgICAgPGRpdiBjbGFzcz0iZmllbGQiPjxsYWJlbCBmb3I9ImFubm91bmNlbWVudEJvZHkiPk1lc3NhZ2U8L2xhYmVsPjx0ZXh0YXJlYSBpZD0iYW5ub3VuY2VtZW50Qm9keSIgbWF4bGVuZ3RoPSIxMjAwIiBwbGFjZWhvbGRlcj0iV3JpdGUgYSBjbGVhciBhbm5vdW5jZW1lbnQgZm9yIEFMRkFDaGF0IG1lbWJlcnPigKYiPjwvdGV4dGFyZWE+PC9kaXY+CiAgICAgICAgICA8YnV0dG9uIGNsYXNzPSJidG4gcHJpbWFyeSIgaWQ9InB1Ymxpc2hBbm5vdW5jZW1lbnRCdG4iPlB1Ymxpc2ggYW5ub3VuY2VtZW50PC9idXR0b24+CiAgICAgICAgPC9kaXY+CiAgICAgICAgPGRpdiBjbGFzcz0ibGlzdCIgaWQ9ImFubm91bmNlbWVudHNBZG1pbkxpc3QiPjxkaXYgY2xhc3M9ImVtcHR5Ij5Mb2FkaW5nIGFubm91bmNlbWVudHPigKY8L2Rpdj48L2Rpdj4KICAgICAgPC9zZWN0aW9uPgoKICAgICAgPHNlY3Rpb24gY2xhc3M9InZpZXciIGlkPSJ2aWV3LXBsYXRmb3JtIj4KICAgICAgICA8ZGl2IGNsYXNzPSJzZWN0aW9uLXRpdGxlIj48ZGl2PjxoMj5QbGF0Zm9ybSBjb250cm9sczwvaDI+PHA+T3duZXItb25seSBzd2l0Y2hlcyBmb3IgcmVnaXN0cmF0aW9uIGFuZCBtYWludGVuYW5jZS48L3A+PC9kaXY+PC9kaXY+CiAgICAgICAgPGRpdiBjbGFzcz0icGFuZWwiIHN0eWxlPSJtYXJnaW46MCI+CiAgICAgICAgICA8bGFiZWwgY2xhc3M9ImNoZWNrIj48aW5wdXQgaWQ9InJlZ2lzdHJhdGlvbk9wZW4iIHR5cGU9ImNoZWNrYm94IiBjaGVja2VkPjxzcGFuPkFsbG93IG5ldyByZWdpc3RyYXRpb25zPC9zcGFuPjwvbGFiZWw+CiAgICAgICAgICA8bGFiZWwgY2xhc3M9ImNoZWNrIiBzdHlsZT0ibWFyZ2luLXRvcDo5cHgiPjxpbnB1dCBpZD0ibWFpbnRlbmFuY2VNb2RlIiB0eXBlPSJjaGVja2JveCI+PHNwYW4+TWFpbnRlbmFuY2UgbW9kZSAobmV3IHNpZ24taW5zIGFyZSBibG9ja2VkIGJ5IHRoZSBhcHAgb25seSB3aGVuIHRoZSBhcHAgYXBwbGllcyB0aGlzIGZsYWcpPC9zcGFuPjwvbGFiZWw+CiAgICAgICAgICA8YnV0dG9uIGNsYXNzPSJidG4gcHJpbWFyeSIgaWQ9InNhdmVQbGF0Zm9ybUJ0biIgc3R5bGU9Im1hcmdpbi10b3A6MTNweCI+U2F2ZSBwbGF0Zm9ybSBzZXR0aW5nczwvYnV0dG9uPgogICAgICAgICAgPHAgY2xhc3M9Im5vdGljZSI+UGxhdGZvcm0gc2V0dGluZ3MgYXJlIHJlYWRhYmxlIGJ5IHNpZ25lZC1pbiBjbGllbnRzIGJlY2F1c2UgdGhlIGFwcCBuZWVkcyB0byBjaGVjayByZWdpc3RyYXRpb24gc3RhdGU7IG9ubHkgdGhlIE93bmVyIGNhbiBjaGFuZ2UgdGhlbS48L3A+CiAgICAgICAgPC9kaXY+CiAgICAgIDwvc2VjdGlvbj4KCiAgICAgIDxzZWN0aW9uIGNsYXNzPSJ2aWV3IiBpZD0idmlldy1hdWRpdCI+CiAgICAgICAgPGRpdiBjbGFzcz0ic2VjdGlvbi10aXRsZSI+PGRpdj48aDI+QWRtaW4gYXVkaXQgbG9nczwvaDI+PHA+T3duZXItb25seSBoaXN0b3J5IG9mIG1vZGVyYXRpb24gYW5kIENNUyBhY3Rpb25zLjwvcD48L2Rpdj48YnV0dG9uIGNsYXNzPSJidG4gc2Vjb25kYXJ5IiBpZD0icmVmcmVzaEF1ZGl0QnRuIj5SZWZyZXNoPC9idXR0b24+PC9kaXY+CiAgICAgICAgPGRpdiBjbGFzcz0ibGlzdCIgaWQ9ImF1ZGl0TGlzdCI+PGRpdiBjbGFzcz0iZW1wdHkiPkxvYWRpbmcgYXVkaXQgbG9nc+KApjwvZGl2PjwvZGl2PgogICAgICA8L3NlY3Rpb24+CiAgICA8L2Rpdj4KICA8L21haW4+Cjwvc2VjdGlvbj4KPGRpdiBjbGFzcz0idG9hc3QiIGlkPSJ0b2FzdCIgcm9sZT0ic3RhdHVzIj48L2Rpdj4KPHNjcmlwdCBzcmM9Imh0dHBzOi8vd3d3LmdzdGF0aWMuY29tL2ZpcmViYXNlanMvMTMuNC4wL2ZpcmViYXNlLWFwcC1jb21wYXQuanMiPjwvc2NyaXB0Pgo8c2NyaXB0IHNyYz0iaHR0cHM6Ly93d3cuZ3N0YXRpYy5jb20vZmlyZWJhc2Vqcy8xMy40LjAvZmlyZWJhc2UtYXV0aC1jb21wYXQuanMiPjwvc2NyaXB0Pgo8c2NyaXB0IHNyYz0iaHR0cHM6Ly93d3cuZ3N0YXRpYy5jb20vZmlyZWJhc2Vqcy8xMy40LjAvZmlyZWJhc2UtZGF0YWJhc2UtY29tcGF0LmpzIj48L3NjcmlwdD4KPHNjcmlwdD4KJ3VzZSBzdHJpY3QnOwpjb25zdCBPV05FUl9VSUQ9JzNvVG1jNDVwS1lSbE9vUXYzTm9VcFFGdkhSbzInOwpjb25zdCBmaXJlYmFzZUNvbmZpZz17YXBpS2V5OidBSXphU3lCWE9aazEzeENORVVxd1N6NmhzQmlEcmJlcDlLaUd6UmcnLGF1dGhEb21haW46J2FsZmFjaGF0LWEwNGJiLmZpcmViYXNlYXBwLmNvbScsZGF0YWJhc2VVUkw6J2h0dHBzOi8vYWxmYWNoYXQtYTA0YmItZGVmYXVsdC1ydGRiLmFzaWEtc291dGhlYXN0MS5maXJlYmFzZWRhdGFiYXNlLmFwcCcscHJvamVjdElkOidhbGZhY2hhdC1hMDRiYicsc3RvcmFnZUJ1Y2tldDonYWxmYWNoYXQtYTA0YmIuZmlyZWJhc2VzdG9yYWdlLmFwcCcsbWVzc2FnaW5nU2VuZGVySWQ6JzczMDM2MzQ5MjE0NicsYXBwSWQ6JzE6NzMwMzYzNDkyMTQ2OndlYjozNWU5MTgwODQ5MThlYmNkZTM4OTJiJyxtZWFzdXJlbWVudElkOidHLVc0V0JLRzRHR0MnfTsKY29uc3QgYXBwPWZpcmViYXNlLmFwcHMubGVuZ3RoP2ZpcmViYXNlLmFwcCgpOmZpcmViYXNlLmluaXRpYWxpemVBcHAoZmlyZWJhc2VDb25maWcpOwpjb25zdCBhdXRoPWZpcmViYXNlLmF1dGgoKSxkYj1maXJlYmFzZS5kYXRhYmFzZSgpO2F1dGguc2V0UGVyc2lzdGVuY2UoZmlyZWJhc2UuYXV0aC5BdXRoLlBlcnNpc3RlbmNlLkxPQ0FMKS5jYXRjaCgoKT0+e30pOwpjb25zdCAkPWlkPT5kb2N1bWVudC5nZXRFbGVtZW50QnlJZChpZCk7CmNvbnN0IFA9J3YxLyc7CmNvbnN0IHBlcm1pc3Npb25zPVsncmVwb3J0cycsJ3VzZXJzJywnZ3JvdXBzJywnYW5ub3VuY2VtZW50cyddOwpsZXQgY3VycmVudFVzZXI9bnVsbCxhY3Rvck5hbWU9J0FkbWluJyxpc093bmVyPWZhbHNlLHJvbGVSZWNvcmQ9bnVsbCxlZGl0aW5nTW9kZXJhdG9yVWlkPW51bGwsYWNjZXNzPXt9LGRhdGFDYWNoZT17cHJvZmlsZXM6e30scHVibGljUHJvZmlsZXM6e30sc3RhdHVzZXM6e30scmVwb3J0czp7fSxncm91cHM6e30sbW9kZXJhdG9yczp7fSxhbm5vdW5jZW1lbnRzOnt9LGF1ZGl0Ont9fTsKY29uc3QgdG9hc3Q9KG0pPT57Y29uc3QgZWw9JCgndG9hc3QnKTtlbC50ZXh0Q29udGVudD1tO2VsLmNsYXNzTGlzdC5hZGQoJ3Nob3cnKTtjbGVhclRpbWVvdXQodG9hc3QudGltZXIpO3RvYXN0LnRpbWVyPXNldFRpbWVvdXQoKCk9PmVsLmNsYXNzTGlzdC5yZW1vdmUoJ3Nob3cnKSwzMzAwKX07CmNvbnN0IGVyclRleHQ9ZT0+e2NvbnN0IG1hcD17J2F1dGgvdG9vLW1hbnktcmVxdWVzdHMnOidBTEZBQ2hhdCBzaWduLWluIGhhcyB0ZW1wb3JhcmlseSBwYXVzZWQgcmVwZWF0ZWQgYXR0ZW1wdHMuIFdhaXQgYmVmb3JlIHRyeWluZyBhZ2Fpbi4nLCdhdXRoL3VuYXV0aG9yaXplZC1kb21haW4nOidUaGlzIHdlYnNpdGUgYWRkcmVzcyBpcyBub3QgYXBwcm92ZWQgZm9yIGFjY291bnQgc2lnbi1pbi4gQXNrIHRoZSBPd25lciB0byBjaGVjayB0aGUgYXBwcm92ZWQgc2lnbi1pbiBkb21haW4gc2V0dGluZ3MuJywnYXV0aC9pbnZhbGlkLWNyZWRlbnRpYWwnOidFbWFpbCBvciBwYXNzd29yZCBpcyBpbmNvcnJlY3QuJywnYXV0aC9vcGVyYXRpb24tbm90LWFsbG93ZWQnOidFbWFpbCBhbmQgcGFzc3dvcmQgc2lnbi1pbiBpcyBub3QgZW5hYmxlZCBmb3IgdGhpcyBBTEZBQ2hhdCBwcm9qZWN0Lid9O2NvbnN0IGZhbGxiYWNrPVN0cmluZyhlPy5tZXNzYWdlfHwnQW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZC4nKTtyZXR1cm4gbWFwW2U/LmNvZGVdfHxmYWxsYmFjay5yZXBsYWNlKC9maXJlYmFzZS9naSwnQ3liZXJBTEZBJyl9Owpjb25zdCBpc0FsbG93ZWQ9KHBlcm1pc3Npb24pPT5pc093bmVyfHxhY2Nlc3NbcGVybWlzc2lvbl09PT10cnVlOwpmdW5jdGlvbiBzaG93T25seSh2aWV3KXskKCdhdXRoVmlldycpLmNsYXNzTGlzdC50b2dnbGUoJ2hpZGRlbicsdmlldyE9PSdhdXRoJyk7JCgnZGVuaWVkVmlldycpLmNsYXNzTGlzdC50b2dnbGUoJ2hpZGRlbicsdmlldyE9PSdkZW5pZWQnKTskKCdhZG1pbkFwcCcpLmNsYXNzTGlzdC50b2dnbGUoJ2hpZGRlbicsdmlldyE9PSdhcHAnKTt9CmZ1bmN0aW9uIGNsZWFuVGV4dCh2LG1heD0zMDApe3JldHVybiBTdHJpbmcodj8/JycpLnRyaW0oKS5zbGljZSgwLG1heCl9CmZ1bmN0aW9uIGVzY2FwZUh0bWwocyl7cmV0dXJuIFN0cmluZyhzPz8nJykucmVwbGFjZSgvWyY8PiInXS9nLGM9Pih7JyYnOicmYW1wOycsJzwnOicmbHQ7JywnPic6JyZndDsnLCciJzonJnF1b3Q7JywiJyI6JyYjMzk7J31bY10pKX0KZnVuY3Rpb24gY2FuT3BlblRhYih0YWIpe2lmKHRhYj09PSdkYXNoYm9hcmQnKXJldHVybiB0cnVlO2lmKHRhYj09PSdtb2RlcmF0b3JzJ3x8dGFiPT09J3BsYXRmb3JtJ3x8dGFiPT09J2F1ZGl0JylyZXR1cm4gaXNPd25lcjtyZXR1cm4gaXNBbGxvd2VkKHRhYil9CmZ1bmN0aW9uIHNldHVwTmF2KCl7ZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgnW2RhdGEtdGFiXScpLmZvckVhY2goYnV0dG9uPT57Y29uc3QgdGFiPWJ1dHRvbi5kYXRhc2V0LnRhYjtjb25zdCBvaz1jYW5PcGVuVGFiKHRhYik7YnV0dG9uLmNsYXNzTGlzdC50b2dnbGUoJ2hpZGRlbicsIW9rKTtidXR0b24ub25jbGljaz0oKT0+c2hvd1RhYih0YWIpO30pO30KZnVuY3Rpb24gc2hvd1RhYih0YWIpe2lmKCFjYW5PcGVuVGFiKHRhYikpe3RvYXN0KCdZb3VyIHJvbGUgZG9lcyBub3QgaW5jbHVkZSB0aGlzIHNlY3Rpb24uJyk7cmV0dXJuO31kb2N1bWVudC5xdWVyeVNlbGVjdG9yQWxsKCcudmlldycpLmZvckVhY2godj0+di5jbGFzc0xpc3QucmVtb3ZlKCdhY3RpdmUnKSk7JCgndmlldy0nK3RhYikuY2xhc3NMaXN0LmFkZCgnYWN0aXZlJyk7ZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgnW2RhdGEtdGFiXScpLmZvckVhY2goYj0+Yi5jbGFzc0xpc3QudG9nZ2xlKCdhY3RpdmUnLGIuZGF0YXNldC50YWI9PT10YWIpKTtjb25zdCB0aXRsZXM9e2Rhc2hib2FyZDpbJ0Rhc2hib2FyZCcsJ0FMRkFDaGF0IGFkbWluaXN0cmF0aW9uIGFuZCBtb2RlcmF0aW9uLiddLHJlcG9ydHM6WydSZXBvcnRzJywnUmV2aWV3IHJlcG9ydHMgYW5kIHB1Ymxpc2ggZGVjaXNpb25zIHRvIHVzZXJzLiddLHVzZXJzOlsnVXNlcnMnLCdNYW5hZ2UgQUxGQUNoYXQgcGxhdGZvcm0gYWNjZXNzLiddLGdyb3VwczpbJ0dyb3VwcycsJ01hbmFnZSBncm91cCBkaXJlY3RvcnkgYW5kIGdyb3VwIHJlY29yZHMuJ10sbW9kZXJhdG9yczpbJ01vZGVyYXRvcnMnLCdHcmFudCBzY29wZWQgYWNjZXNzIHRvIHRydXN0ZWQgdXNlcnMuJ10sYW5ub3VuY2VtZW50czpbJ0Fubm91bmNlbWVudHMnLCdQdWJsaXNoIG5vdGljZXMgdG8gdmVyaWZpZWQgbWVtYmVycy4nXSxwbGF0Zm9ybTpbJ1BsYXRmb3JtJywnUmVnaXN0cmF0aW9uIGFuZCBtYWludGVuYW5jZSBjb250cm9scy4nXSxhdWRpdDpbJ0F1ZGl0IExvZ3MnLCdPd25lci1vbmx5IGFkbWluIGFjdGlvbiBoaXN0b3J5LiddfTskKCdwYWdlVGl0bGUnKS50ZXh0Q29udGVudD10aXRsZXNbdGFiXVswXTskKCdwYWdlU3VidGl0bGUnKS50ZXh0Q29udGVudD10aXRsZXNbdGFiXVsxXTtpZih0YWI9PT0ncmVwb3J0cycpbG9hZFJlcG9ydHMoKTtpZih0YWI9PT0ndXNlcnMnKWxvYWRVc2VycygpO2lmKHRhYj09PSdncm91cHMnKWxvYWRHcm91cHMoKTtpZih0YWI9PT0nbW9kZXJhdG9ycycpbG9hZE1vZGVyYXRvcnMoKTtpZih0YWI9PT0nYW5ub3VuY2VtZW50cycpbG9hZEFubm91bmNlbWVudHMoKTtpZih0YWI9PT0ncGxhdGZvcm0nKWxvYWRQbGF0Zm9ybSgpO2lmKHRhYj09PSdhdWRpdCcpbG9hZEF1ZGl0KCk7fQphc3luYyBmdW5jdGlvbiBhdWRpdChhY3Rpb24sdGFyZ2V0KXt0cnl7YXdhaXQgZGIucmVmKFArJ2FkbWluQXVkaXQnKS5wdXNoKHthY3RvclVpZDpjdXJyZW50VXNlci51aWQsYWN0b3JOYW1lOmFjdG9yTmFtZSxhY3Rpb246Y2xlYW5UZXh0KGFjdGlvbiw4MCksdGFyZ2V0OmNsZWFuVGV4dCh0YXJnZXQsMTIwKSxjcmVhdGVkQXQ6ZmlyZWJhc2UuZGF0YWJhc2UuU2VydmVyVmFsdWUuVElNRVNUQU1QfSk7fWNhdGNoKGUpe2NvbnNvbGUud2FybignQXVkaXQgbG9nIHdyaXRlIGZhaWxlZCcsZSk7fX0KZnVuY3Rpb24gZGVuaWVkKG1lc3NhZ2UpeyQoJ2RlbmllZE1lc3NhZ2UnKS50ZXh0Q29udGVudD1tZXNzYWdlfHwnQXNrIHRoZSBPd25lciB0byBncmFudCB5b3VyIGFjY291bnQgYSBNb2RlcmF0b3Igcm9sZS4nO3Nob3dPbmx5KCdkZW5pZWQnKTt9CmFzeW5jIGZ1bmN0aW9uIGF1dGhvcml6ZVVzZXIodXNlcil7CiAgY3VycmVudFVzZXI9dXNlcjtyb2xlUmVjb3JkPW51bGw7YWNjZXNzPXt9O2lzT3duZXI9dXNlci51aWQ9PT1PV05FUl9VSUQ7CiAgaWYoIXVzZXIuZW1haWxWZXJpZmllZCl7ZGVuaWVkKCdWZXJpZnkgeW91ciBlbWFpbCBhZGRyZXNzIGJlZm9yZSB1c2luZyB0aGUgQWRtaW4gQ29udHJvbCBDZW50ZXIuJyk7cmV0dXJuO30KICBhY3Rvck5hbWU9Y2xlYW5UZXh0KHVzZXIuZGlzcGxheU5hbWV8fFN0cmluZyh1c2VyLmVtYWlsfHwnQWRtaW4nKS5zcGxpdCgnQCcpWzBdLDMyKXx8J0FkbWluJzsKICBpZihpc093bmVyKXthY2Nlc3M9e3JlcG9ydHM6dHJ1ZSx1c2Vyczp0cnVlLGdyb3Vwczp0cnVlLGFubm91bmNlbWVudHM6dHJ1ZX07JCgnaWRlbnRpdHlSb2xlJykudGV4dENvbnRlbnQ9J093bmVyIMK3IEZ1bGwgQ01TIGFjY2Vzcyc7fQogIGVsc2V7CiAgICBjb25zdCBzbmFwPWF3YWl0IGRiLnJlZihQKydhZG1pblJvbGVzLycrdXNlci51aWQpLm9uY2UoJ3ZhbHVlJyk7cm9sZVJlY29yZD1zbmFwLnZhbCgpOwogICAgaWYoIXJvbGVSZWNvcmR8fHJvbGVSZWNvcmQuYWN0aXZlIT09dHJ1ZXx8cm9sZVJlY29yZC5yb2xlIT09J21vZGVyYXRvcicpe2RlbmllZCgnVGhpcyBhY2NvdW50IGlzIG5vdCB0aGUgY29uZmlndXJlZCBPd25lciBhbmQgaGFzIG5vIGFjdGl2ZSBNb2RlcmF0b3IgZ3JhbnQuJyk7cmV0dXJuO30KICAgIGFjY2Vzcz1yb2xlUmVjb3JkLnBlcm1pc3Npb25zfHx7fTskKCdpZGVudGl0eVJvbGUnKS50ZXh0Q29udGVudD0nTW9kZXJhdG9yIMK3IFNjb3BlZCBhY2Nlc3MnO2FjdG9yTmFtZT1jbGVhblRleHQocm9sZVJlY29yZC5kaXNwbGF5TmFtZXx8YWN0b3JOYW1lLDMyKTsKICAgIGlmKCFwZXJtaXNzaW9ucy5zb21lKHA9PmFjY2Vzc1twXT09PXRydWUpKXtkZW5pZWQoJ1lvdXIgTW9kZXJhdG9yIHJvbGUgaXMgYWN0aXZlIGJ1dCBoYXMgbm8gQ01TIHBlcm1pc3Npb25zLiBBc2sgdGhlIE93bmVyIHRvIGFzc2lnbiBhIHNjb3BlLicpO3JldHVybjt9CiAgfQogICQoJ2lkZW50aXR5TmFtZScpLnRleHRDb250ZW50PWFjdG9yTmFtZTskKCdpZGVudGl0eVJvbGUnKS50ZXh0Q29udGVudD1pc093bmVyPydPd25lciDCtyBGdWxsIENNUyBhY2Nlc3MnOidNb2RlcmF0b3IgwrcgU2NvcGVkIGFjY2Vzcyc7CiAgc2V0dXBOYXYoKTtzaG93T25seSgnYXBwJyk7YXdhaXQgbG9hZERhc2hib2FyZCgpOwp9CmF1dGgub25BdXRoU3RhdGVDaGFuZ2VkKGFzeW5jIHVzZXI9PnsKICBpZighdXNlcil7Y3VycmVudFVzZXI9bnVsbDtzaG93T25seSgnYXV0aCcpO3JldHVybjt9CiAgdHJ5e2F3YWl0IHVzZXIucmVsb2FkKCk7YXdhaXQgdXNlci5nZXRJZFRva2VuKHRydWUpO2F3YWl0IGF1dGhvcml6ZVVzZXIodXNlcik7fWNhdGNoKGUpe2RlbmllZChlcnJUZXh0KGUpKTt9Cn0pOwokKCdsb2dpbkZvcm0nKS5hZGRFdmVudExpc3RlbmVyKCdzdWJtaXQnLGFzeW5jIGU9PntlLnByZXZlbnREZWZhdWx0KCk7JCgnbG9naW5CdG4nKS5kaXNhYmxlZD10cnVlOyQoJ2F1dGhFcnJvcicpLnRleHRDb250ZW50PScnO3RyeXthd2FpdCBhdXRoLnNpZ25JbldpdGhFbWFpbEFuZFBhc3N3b3JkKCQoJ2xvZ2luRW1haWwnKS52YWx1ZS50cmltKCkudG9Mb3dlckNhc2UoKSwkKCdsb2dpblBhc3N3b3JkJykudmFsdWUpO31jYXRjaChlcnJvcil7JCgnYXV0aEVycm9yJykudGV4dENvbnRlbnQ9ZXJyVGV4dChlcnJvcik7fWZpbmFsbHl7JCgnbG9naW5CdG4nKS5kaXNhYmxlZD1mYWxzZTt9fSk7CiQoJ2RlbmllZFNpZ25PdXQnKS5vbmNsaWNrPSgpPT5hdXRoLnNpZ25PdXQoKTskKCdsb2dvdXRCdG4nKS5vbmNsaWNrPSgpPT5hdXRoLnNpZ25PdXQoKTsKJCgndGhlbWVCdG4nKS5vbmNsaWNrPSgpPT57Y29uc3QgbmV4dD1kb2N1bWVudC5ib2R5LmRhdGFzZXQudGhlbWU9PT0nZGFyayc/J2xpZ2h0JzonZGFyayc7ZG9jdW1lbnQuYm9keS5kYXRhc2V0LnRoZW1lPW5leHQ7JCgndGhlbWVCdG4nKS50ZXh0Q29udGVudD1uZXh0PT09J2RhcmsnPydMaWdodCBtb2RlJzonRGFyayBtb2RlJzt9OwoKYXN5bmMgZnVuY3Rpb24gbG9hZERhc2hib2FyZCgpewogIGNvbnN0IHRhc2tzPVtdOwogIHRhc2tzLnB1c2goZGIucmVmKFArJ3B1YmxpY1Byb2ZpbGVzJykub25jZSgndmFsdWUnKS50aGVuKHM9PmRhdGFDYWNoZS5wdWJsaWNQcm9maWxlcz1zLnZhbCgpfHx7fSkpOwogIGlmKGlzQWxsb3dlZCgnZ3JvdXBzJykpdGFza3MucHVzaChkYi5yZWYoUCsncm9vbURpcmVjdG9yeScpLm9uY2UoJ3ZhbHVlJykudGhlbihzPT5kYXRhQ2FjaGUuZ3JvdXBzPXMudmFsKCl8fHt9KSk7CiAgaWYoaXNBbGxvd2VkKCdyZXBvcnRzJykpdGFza3MucHVzaChkYi5yZWYoUCsncmVwb3J0Q2VudGVyJykub25jZSgndmFsdWUnKS50aGVuKHM9PmRhdGFDYWNoZS5yZXBvcnRzPXMudmFsKCl8fHt9KSk7CiAgaWYoaXNBbGxvd2VkKCd1c2VycycpKXt0YXNrcy5wdXNoKGRiLnJlZihQKydwcm9maWxlcycpLm9uY2UoJ3ZhbHVlJykudGhlbihzPT5kYXRhQ2FjaGUucHJvZmlsZXM9cy52YWwoKXx8e30pKTt0YXNrcy5wdXNoKGRiLnJlZihQKydhY2NvdW50U3RhdHVzJykub25jZSgndmFsdWUnKS50aGVuKHM9PmRhdGFDYWNoZS5zdGF0dXNlcz1zLnZhbCgpfHx7fSkpO30KICBhd2FpdCBQcm9taXNlLmFsbCh0YXNrcyk7CiAgJCgnc3RhdFVzZXJzJykudGV4dENvbnRlbnQ9T2JqZWN0LmtleXMoZGF0YUNhY2hlLnB1YmxpY1Byb2ZpbGVzKS5sZW5ndGg7CiAgJCgnc3RhdEdyb3VwcycpLnRleHRDb250ZW50PWlzQWxsb3dlZCgnZ3JvdXBzJyk/T2JqZWN0LmtleXMoZGF0YUNhY2hlLmdyb3VwcykubGVuZ3RoOifigJQnOwogIGNvbnN0IHBlbmRpbmc9T2JqZWN0LnZhbHVlcyhkYXRhQ2FjaGUucmVwb3J0cykuZmlsdGVyKHI9PnI/LnN0YXR1cyE9PSdjb21wbGV0ZWQnKS5sZW5ndGg7CiAgJCgnc3RhdFJlcG9ydHMnKS50ZXh0Q29udGVudD1pc0FsbG93ZWQoJ3JlcG9ydHMnKT9wZW5kaW5nOifigJQnOyQoJ3BlbmRpbmdDb3VudCcpLnRleHRDb250ZW50PWlzQWxsb3dlZCgncmVwb3J0cycpP3BlbmRpbmc6Jyc7CiAgJCgnc3RhdFN1c3BlbmRlZCcpLnRleHRDb250ZW50PWlzQWxsb3dlZCgndXNlcnMnKT9PYmplY3QudmFsdWVzKGRhdGFDYWNoZS5zdGF0dXNlcykuZmlsdGVyKHY9PnY/LnN1c3BlbmRlZD09PXRydWUpLmxlbmd0aDon4oCUJzsKICAkKCdkYXNoTm90ZScpLnRleHRDb250ZW50PWlzT3duZXI/J093bmVyIFVJRDogJytPV05FUl9VSUQrJy4gWW91IGhhdmUgYWxsIENNUyBwZXJtaXNzaW9ucy4nOignQXNzaWduZWQgc2NvcGVzOiAnK3Blcm1pc3Npb25zLmZpbHRlcihwPT5hY2Nlc3NbcF09PT10cnVlKS5qb2luKCcsICcpKycuJyk7Cn0KCmFzeW5jIGZ1bmN0aW9uIGxvYWRSZXBvcnRzKCl7CiAgaWYoIWlzQWxsb3dlZCgncmVwb3J0cycpKXJldHVybjsKICBjb25zdCBsaXN0PSQoJ3JlcG9ydHNMaXN0Jyk7bGlzdC5pbm5lckhUTUw9JzxkaXYgY2xhc3M9ImVtcHR5Ij5Mb2FkaW5nIHJlcG9ydHPigKY8L2Rpdj4nOwogIHRyeXtjb25zdCBzbmFwPWF3YWl0IGRiLnJlZihQKydyZXBvcnRDZW50ZXInKS5vbmNlKCd2YWx1ZScpO2RhdGFDYWNoZS5yZXBvcnRzPXNuYXAudmFsKCl8fHt9O3JlbmRlclJlcG9ydHMoKTt9CiAgY2F0Y2goZSl7bGlzdC5pbm5lckhUTUw9JzxkaXYgY2xhc3M9ImVtcHR5Ij5DYW5ub3QgbG9hZCByZXBvcnRzOiAnK2VzY2FwZUh0bWwoZXJyVGV4dChlKSkrJzwvZGl2Pic7fQp9CmZ1bmN0aW9uIHJlbmRlclJlcG9ydHMoKXsKICBjb25zdCBsaXN0PSQoJ3JlcG9ydHNMaXN0Jyk7bGlzdC5pbm5lckhUTUw9Jyc7CiAgY29uc3QgcXVlcnk9JCgncmVwb3J0U2VhcmNoJykudmFsdWUudHJpbSgpLnRvTG93ZXJDYXNlKCksZmlsdGVyPSQoJ3JlcG9ydEZpbHRlcicpLnZhbHVlOwogIGNvbnN0IGVudHJpZXM9T2JqZWN0LmVudHJpZXMoZGF0YUNhY2hlLnJlcG9ydHN8fHt9KS5zb3J0KChhLGIpPT4oYlsxXT8uY3JlYXRlZEF0fHwwKS0oYVsxXT8uY3JlYXRlZEF0fHwwKSkuZmlsdGVyKChbaWQscl0pPT57CiAgICBjb25zdCBtYXRjaGVzPVtpZCxyLnJlcG9ydFR5cGUsci5wcm9ibGVtQ2F0ZWdvcnksci5zdWJqZWN0LHIucmVwb3J0ZXJOYW1lLHIudGFyZ2V0TmFtZSxyLnJlcG9ydGVyVWlkLHIudGFyZ2V0VWlkLHIucm9vbUlkLHIucmVhc29uLHIuZGV0YWlsc10uam9pbignICcpLnRvTG93ZXJDYXNlKCkuaW5jbHVkZXMocXVlcnkpOwogICAgY29uc3QgaXNVc2VyUHJvYmxlbT1yLnJlcG9ydFR5cGU9PT0ndXNlcl9wcm9ibGVtJ3x8ci5yZWFzb249PT0ndXNlcl9wcm9ibGVtJzsKICAgIHJldHVybiBtYXRjaGVzJiYoZmlsdGVyPT09J2FsbCd8fChmaWx0ZXI9PT0ncGVuZGluZyc/ci5zdGF0dXMhPT0nY29tcGxldGVkJzpmaWx0ZXI9PT0nY29tcGxldGVkJz9yLnN0YXR1cz09PSdjb21wbGV0ZWQnOmZpbHRlcj09PSd1c2VyX3Byb2JsZW1zJz9pc1VzZXJQcm9ibGVtOmZhbHNlKSk7CiAgfSk7CiAgY29uc3QgcGVuZGluZz1PYmplY3QudmFsdWVzKGRhdGFDYWNoZS5yZXBvcnRzfHx7fSkuZmlsdGVyKHI9PnI/LnN0YXR1cyE9PSdjb21wbGV0ZWQnKS5sZW5ndGg7CiAgJCgncGVuZGluZ0NvdW50JykudGV4dENvbnRlbnQ9cGVuZGluZzskKCdyZXBvcnRTdW1tYXJ5JykudGV4dENvbnRlbnQ9cGVuZGluZysnIHBlbmRpbmcgwrcgJytPYmplY3Qua2V5cyhkYXRhQ2FjaGUucmVwb3J0c3x8e30pLmxlbmd0aCsnIHRvdGFsJzsKICBpZighZW50cmllcy5sZW5ndGgpe2xpc3QuaW5uZXJIVE1MPSc8ZGl2IGNsYXNzPSJlbXB0eSI+Tm8gcmVwb3J0cyBtYXRjaCB0aGlzIGZpbHRlci48L2Rpdj4nO3JldHVybjt9CiAgZW50cmllcy5mb3JFYWNoKChbaWQscl0pPT57CiAgICBjb25zdCBjYXJkPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ2FydGljbGUnKTtjYXJkLmNsYXNzTmFtZT0naXRlbSc7CiAgICBjb25zdCBoZWFkPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ2RpdicpO2hlYWQuY2xhc3NOYW1lPSdpdGVtLWhlYWQnOwogICAgY29uc3QgaXNVc2VyUHJvYmxlbT1yLnJlcG9ydFR5cGU9PT0ndXNlcl9wcm9ibGVtJ3x8ci5yZWFzb249PT0ndXNlcl9wcm9ibGVtJzsKICAgIGNvbnN0IHRpdGxlPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ3N0cm9uZycpO3RpdGxlLnRleHRDb250ZW50PWlzVXNlclByb2JsZW0KICAgICAgPydVU0VSIFBST0JMRU0gwrcgJysoci5zdWJqZWN0fHxyLnByb2JsZW1DYXRlZ29yeXx8J0FwcCBzdXBwb3J0JykKICAgICAgOihyLnJlYXNvbnx8J1JlcG9ydCcpLnRvVXBwZXJDYXNlKCkrJyDCtyAnKyhyLnRhcmdldE5hbWV8fHIudGFyZ2V0VWlkfHwnVW5rbm93biB1c2VyJyk7CiAgICBjb25zdCBzdGF0dXM9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnc3BhbicpO3N0YXR1cy5jbGFzc05hbWU9J3BpbGwgJysoci5zdGF0dXM9PT0nY29tcGxldGVkJz8nZG9uZSc6J3BlbmRpbmcnKTtzdGF0dXMudGV4dENvbnRlbnQ9ci5zdGF0dXM9PT0nY29tcGxldGVkJz8nQ29tcGxldGVkJzonUGVuZGluZyc7aGVhZC5hcHBlbmQodGl0bGUsc3RhdHVzKTsKICAgIGNvbnN0IG1ldGE9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnZGl2Jyk7bWV0YS5jbGFzc05hbWU9J21ldGEnO21ldGEudGV4dENvbnRlbnQ9aXNVc2VyUHJvYmxlbQogICAgICA/J1JlcG9ydGVyOiAnKyhyLnJlcG9ydGVyTmFtZXx8ci5yZXBvcnRlclVpZCkrJyDCtyBDYXRlZ29yeTogJytTdHJpbmcoci5wcm9ibGVtQ2F0ZWdvcnl8fCdvdGhlcicpLnJlcGxhY2UoL18vZywnICcpKycgwrcgJytuZXcgRGF0ZShyLmNyZWF0ZWRBdHx8RGF0ZS5ub3coKSkudG9Mb2NhbGVTdHJpbmcoKQogICAgICA6J1JlcG9ydGVyOiAnKyhyLnJlcG9ydGVyTmFtZXx8ci5yZXBvcnRlclVpZCkrJyDCtyBUYXJnZXQgVUlEOiAnK3IudGFyZ2V0VWlkKycgwrcgUm9vbTogJysoci5yb29tSWR8fCdnbG9iYWwnKSsnIMK3ICcrbmV3IERhdGUoci5jcmVhdGVkQXR8fERhdGUubm93KCkpLnRvTG9jYWxlU3RyaW5nKCk7CiAgICBjb25zdCBkZXRhaWw9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnZGl2Jyk7ZGV0YWlsLmNsYXNzTmFtZT0nbWV0YSc7ZGV0YWlsLnRleHRDb250ZW50PShpc1VzZXJQcm9ibGVtPydTdWJqZWN0OiAnKyhyLnN1YmplY3R8fCdBcHAgcHJvYmxlbScpKycgwrcgJzonJykrKHIuZGV0YWlsc3x8J05vIGFkZGl0aW9uYWwgZGV0YWlscyBwcm92aWRlZC4nKTsKICAgIGNvbnN0IGFjdGlvbnM9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnZGl2Jyk7YWN0aW9ucy5jbGFzc05hbWU9J2l0ZW0tYWN0aW9ucyc7CiAgICBjYXJkLmFwcGVuZChoZWFkLG1ldGEsZGV0YWlsKTsKICAgIGlmKHIuc3RhdHVzPT09J2NvbXBsZXRlZCcpewogICAgICBjb25zdCBkb25lPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ2RpdicpO2RvbmUuY2xhc3NOYW1lPSdwYW5lbCc7ZG9uZS5zdHlsZS5tYXJnaW49JzAnO2RvbmUuaW5uZXJIVE1MPSc8c3Ryb25nIHN0eWxlPSJmb250LXNpemU6MTFweCI+Jytlc2NhcGVIdG1sKHIuZGVjaXNpb258fCdSZXZpZXdlZCcpKyc8L3N0cm9uZz48cCBjbGFzcz0ibWV0YSIgc3R5bGU9Im1hcmdpbjo1cHggMCAwIj4nK2VzY2FwZUh0bWwoci5kZWNpc2lvbk5vdGV8fCdObyBhZGRpdGlvbmFsIGRlY2lzaW9uIG5vdGUuJykrJzwvcD48cCBjbGFzcz0ibWV0YSIgc3R5bGU9Im1hcmdpbjo1cHggMCAwIj5BY3Rpb246ICcrZXNjYXBlSHRtbChyLmFjdGlvbkxhYmVsfHwnUmV2aWV3IGNvbXBsZXRlZCcpKyc8L3A+JztjYXJkLmFwcGVuZChkb25lKTsKICAgIH1lbHNlewogICAgICBjb25zdCBhY3Rpb249ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnc2VsZWN0Jyk7YWN0aW9uLnNldEF0dHJpYnV0ZSgnYXJpYS1sYWJlbCcsJ1NlbGVjdCByZXBvcnQgYWN0aW9uJyk7CiAgICAgIGNvbnN0IGFjdGlvbkNob2ljZXM9aXNVc2VyUHJvYmxlbQogICAgICAgID9bWydzdXBwb3J0X3JlcGx5JywnUHJvdmlkZSBzdXBwb3J0IHJlc3BvbnNlIC8gcmVzb2x2ZSddLFsnbm9fYWN0aW9uJywnUmV2aWV3ZWQg4oCUIG5vIGZ1cnRoZXIgYWN0aW9uJ11dCiAgICAgICAgOltbJ25vX2FjdGlvbicsJ05vIGZ1cnRoZXIgYWN0aW9uJ10sWyd3YXJuaW5nJywnUmVjb3JkIGEgd2FybmluZyddXTsKICAgICAgYWN0aW9uQ2hvaWNlcy5mb3JFYWNoKChbdix0XSk9Pntjb25zdCBvPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ29wdGlvbicpO28udmFsdWU9djtvLnRleHRDb250ZW50PXQ7YWN0aW9uLmFwcGVuZChvKTt9KTsKICAgICAgaWYoIWlzVXNlclByb2JsZW0mJmlzQWxsb3dlZCgndXNlcnMnKSYmci50YXJnZXRVaWQhPT1PV05FUl9VSUQpe2NvbnN0IG89ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnb3B0aW9uJyk7by52YWx1ZT0nc3VzcGVuZCc7by50ZXh0Q29udGVudD0nU3VzcGVuZCByZXBvcnRlZCBhY2NvdW50JzthY3Rpb24uYXBwZW5kKG8pO30KICAgICAgY29uc3Qgbm90ZT1kb2N1bWVudC5jcmVhdGVFbGVtZW50KCd0ZXh0YXJlYScpO25vdGUubWF4TGVuZ3RoPTUwMDtub3RlLnBsYWNlaG9sZGVyPSdEZWNpc2lvbiBub3RlIHZpc2libGUgdG8gdGhlIHVzZXIgKHJlcXVpcmVkKeKApic7CiAgICAgIGNvbnN0IHN1Ym1pdD1kb2N1bWVudC5jcmVhdGVFbGVtZW50KCdidXR0b24nKTtzdWJtaXQuY2xhc3NOYW1lPSdidG4gcHJpbWFyeSc7c3VibWl0LnRleHRDb250ZW50PSdDb21wbGV0ZSByZXBvcnQnOwogICAgICBzdWJtaXQub25jbGljaz0oKT0+Y29tcGxldGVSZXBvcnQoaWQscixhY3Rpb24udmFsdWUsbm90ZS52YWx1ZSxzdWJtaXQpOwogICAgICBhY3Rpb25zLmFwcGVuZChhY3Rpb24pO2NhcmQuYXBwZW5kKGFjdGlvbnMsbm90ZSxzdWJtaXQpOwogICAgfQogICAgbGlzdC5hcHBlbmQoY2FyZCk7CiAgfSk7Cn0KYXN5bmMgZnVuY3Rpb24gY29tcGxldGVSZXBvcnQoaWQscmVwb3J0LGFjdGlvblR5cGUsbm90ZSxidXR0b24pewogIGNvbnN0IGRlY2lzaW9uTm90ZT1jbGVhblRleHQobm90ZSw1MDApO2lmKCFkZWNpc2lvbk5vdGUpe3RvYXN0KCdFbnRlciBhIGRlY2lzaW9uIG5vdGUgc28gdGhlIHJlcG9ydGVyIGNhbiB1bmRlcnN0YW5kIHRoZSBvdXRjb21lLicpO3JldHVybjt9CiAgaWYoYWN0aW9uVHlwZT09PSdzdXNwZW5kJyYmIWlzQWxsb3dlZCgndXNlcnMnKSl7dG9hc3QoJ1lvdXIgcm9sZSBjYW5ub3Qgc3VzcGVuZCBhY2NvdW50cy4nKTtyZXR1cm47fQogIGNvbnN0IGxhYmVscz17bm9fYWN0aW9uOidSZXZpZXdlZCDigJQgbm8gYWNjb3VudCBhY3Rpb24nLHdhcm5pbmc6J1dhcm5pbmcgcmVjb3JkZWQnLHN1c3BlbmQ6J1JlcG9ydGVkIGFjY291bnQgc3VzcGVuZGVkJyxzdXBwb3J0X3JlcGx5OidBTEZBQ2hhdCBTdXBwb3J0IHJlc3BvbnNlIHByb3ZpZGVkJ307CiAgY29uc3QgdXBkYXRlZD17Li4ucmVwb3J0LHN0YXR1czonY29tcGxldGVkJyxkZWNpc2lvbjphY3Rpb25UeXBlPT09J25vX2FjdGlvbic/J05vIGZ1cnRoZXIgYWN0aW9uJzphY3Rpb25UeXBlPT09J3dhcm5pbmcnPydXYXJuaW5nJzphY3Rpb25UeXBlPT09J3N1cHBvcnRfcmVwbHknPydTdXBwb3J0IHJlc3BvbnNlJzonQWNjb3VudCBzdXNwZW5kZWQnLGRlY2lzaW9uTm90ZSxhY3Rpb25UeXBlLGFjdGlvbkxhYmVsOmxhYmVsc1thY3Rpb25UeXBlXSxyZXZpZXdlZEJ5VWlkOmN1cnJlbnRVc2VyLnVpZCxyZXZpZXdlZEJ5TmFtZTphY3Rvck5hbWUsY29tcGxldGVkQXQ6RGF0ZS5ub3coKX07CiAgY29uc3QgdXBkYXRlcz17fTt1cGRhdGVzW1ArJ3JlcG9ydENlbnRlci8nK2lkXT11cGRhdGVkO3VwZGF0ZXNbUCsndXNlclJlcG9ydHMvJytyZXBvcnQucmVwb3J0ZXJVaWQrJy8nK2lkXT11cGRhdGVkOwogIGlmKGFjdGlvblR5cGU9PT0nc3VzcGVuZCcpdXBkYXRlc1tQKydhY2NvdW50U3RhdHVzLycrcmVwb3J0LnRhcmdldFVpZF09e3N1c3BlbmRlZDp0cnVlLHJlYXNvbjonQWNjb3VudCBzdXNwZW5kZWQgYWZ0ZXIgcmV2aWV3IG9mIHJlcG9ydCAnK2lkLHVwZGF0ZWRBdDpEYXRlLm5vdygpLHVwZGF0ZWRCeTpjdXJyZW50VXNlci51aWQsdXBkYXRlZEJ5TmFtZTphY3Rvck5hbWV9OwogIGJ1dHRvbi5kaXNhYmxlZD10cnVlOwogIHRyeXthd2FpdCBkYi5yZWYoKS51cGRhdGUodXBkYXRlcyk7YXdhaXQgYXVkaXQoJ0NvbXBsZXRlZCByZXBvcnQ6ICcrYWN0aW9uVHlwZSxpZCk7ZGF0YUNhY2hlLnJlcG9ydHNbaWRdPXVwZGF0ZWQ7cmVuZGVyUmVwb3J0cygpO3RvYXN0KCdSZXBvcnQgY29tcGxldGVkLiBUaGUgcmVwb3J0ZXIgY2FuIG5vdyBzZWUgeW91ciBkZWNpc2lvbi4nKTt9CiAgY2F0Y2goZSl7dG9hc3QoJ0NvdWxkIG5vdCBjb21wbGV0ZSByZXBvcnQ6ICcrZXJyVGV4dChlKSk7YnV0dG9uLmRpc2FibGVkPWZhbHNlO30KfQokKCdyZXBvcnRTZWFyY2gnKS5hZGRFdmVudExpc3RlbmVyKCdpbnB1dCcscmVuZGVyUmVwb3J0cyk7JCgncmVwb3J0RmlsdGVyJykuYWRkRXZlbnRMaXN0ZW5lcignY2hhbmdlJyxyZW5kZXJSZXBvcnRzKTsKCmFzeW5jIGZ1bmN0aW9uIGxvYWRVc2VycygpewogIGlmKCFpc0FsbG93ZWQoJ3VzZXJzJykpcmV0dXJuO2NvbnN0IGJvZHk9JCgndXNlcnNUYWJsZScpO2JvZHkuaW5uZXJIVE1MPSc8dHI+PHRkIGNvbHNwYW49IjUiIGNsYXNzPSJtZXRhIj5Mb2FkaW5nIHVzZXJz4oCmPC90ZD48L3RyPic7CiAgdHJ5e2NvbnN0IFtwdWIscHJpdixzdGF0dXNdPWF3YWl0IFByb21pc2UuYWxsKFtkYi5yZWYoUCsncHVibGljUHJvZmlsZXMnKS5vbmNlKCd2YWx1ZScpLGRiLnJlZihQKydwcm9maWxlcycpLm9uY2UoJ3ZhbHVlJyksZGIucmVmKFArJ2FjY291bnRTdGF0dXMnKS5vbmNlKCd2YWx1ZScpXSk7ZGF0YUNhY2hlLnB1YmxpY1Byb2ZpbGVzPXB1Yi52YWwoKXx8e307ZGF0YUNhY2hlLnByb2ZpbGVzPXByaXYudmFsKCl8fHt9O2RhdGFDYWNoZS5zdGF0dXNlcz1zdGF0dXMudmFsKCl8fHt9O3JlbmRlclVzZXJzKCk7fQogIGNhdGNoKGUpe2JvZHkuaW5uZXJIVE1MPSc8dHI+PHRkIGNvbHNwYW49IjUiIGNsYXNzPSJtZXRhIj5Db3VsZCBub3QgbG9hZCB1c2VyczogJytlc2NhcGVIdG1sKGVyclRleHQoZSkpKyc8L3RkPjwvdHI+Jzt9Cn0KZnVuY3Rpb24gcmVuZGVyVXNlcnMoKXsKICBjb25zdCBib2R5PSQoJ3VzZXJzVGFibGUnKTtib2R5LmlubmVySFRNTD0nJztjb25zdCBxPSQoJ3VzZXJTZWFyY2gnKS52YWx1ZS50cmltKCkudG9Mb3dlckNhc2UoKTtsZXQgY291bnQ9MDsKICBPYmplY3QuZW50cmllcyhkYXRhQ2FjaGUucHVibGljUHJvZmlsZXN8fHt9KS5mb3JFYWNoKChbdWlkLHBdKT0+ewogICAgY29uc3QgcHJvZmlsZT1kYXRhQ2FjaGUucHJvZmlsZXNbdWlkXXx8e307Y29uc3Qgc3RhdHVzPWRhdGFDYWNoZS5zdGF0dXNlc1t1aWRdfHx7fTtjb25zdCB0ZXh0PVt1aWQscC5kaXNwbGF5TmFtZSxwcm9maWxlLmVtYWlsXS5qb2luKCcgJykudG9Mb3dlckNhc2UoKTtpZihxJiYhdGV4dC5pbmNsdWRlcyhxKSlyZXR1cm47Y291bnQrKzsKICAgIGNvbnN0IHRyPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ3RyJyk7CiAgICBjb25zdCBuYW1lPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ3RkJyk7bmFtZS50ZXh0Q29udGVudD1wLmRpc3BsYXlOYW1lfHwnTWVtYmVyJzsKICAgIGNvbnN0IGVtYWlsPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ3RkJyk7ZW1haWwudGV4dENvbnRlbnQ9cHJvZmlsZS5lbWFpbHx8J+KAlCc7CiAgICBjb25zdCBpZD1kb2N1bWVudC5jcmVhdGVFbGVtZW50KCd0ZCcpO2lkLmNsYXNzTmFtZT0ndWlkJztpZC50ZXh0Q29udGVudD11aWQ7CiAgICBjb25zdCBzdGF0ZT1kb2N1bWVudC5jcmVhdGVFbGVtZW50KCd0ZCcpO2NvbnN0IHBpbGw9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnc3BhbicpO3BpbGwuY2xhc3NOYW1lPSdwaWxsICcrKHN0YXR1cy5zdXNwZW5kZWQ/J3N1c3BlbmRlZCc6J2FjdGl2ZScpO3BpbGwudGV4dENvbnRlbnQ9c3RhdHVzLnN1c3BlbmRlZD8nU3VzcGVuZGVkJzonQWN0aXZlJztzdGF0ZS5hcHBlbmQocGlsbCk7CiAgICBjb25zdCBhY3Rpb249ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgndGQnKTsKICAgIGlmKHVpZD09PU9XTkVSX1VJRCl7YWN0aW9uLnRleHRDb250ZW50PSdQcm90ZWN0ZWQgT3duZXInO30KICAgIGVsc2V7Y29uc3QgYj1kb2N1bWVudC5jcmVhdGVFbGVtZW50KCdidXR0b24nKTtiLmNsYXNzTmFtZT0nYnRuICcrKHN0YXR1cy5zdXNwZW5kZWQ/J3NlY29uZGFyeSc6J2RhbmdlcicpO2IudGV4dENvbnRlbnQ9c3RhdHVzLnN1c3BlbmRlZD8nUmVzdG9yZSc6J1N1c3BlbmQnO2Iub25jbGljaz0oKT0+c2V0VXNlclN1c3BlbnNpb24odWlkLHAuZGlzcGxheU5hbWV8fCdNZW1iZXInLCFzdGF0dXMuc3VzcGVuZGVkKTthY3Rpb24uYXBwZW5kKGIpO30KICAgIHRyLmFwcGVuZChuYW1lLGVtYWlsLGlkLHN0YXRlLGFjdGlvbik7Ym9keS5hcHBlbmQodHIpOwogIH0pOwogIGlmKCFjb3VudClib2R5LmlubmVySFRNTD0nPHRyPjx0ZCBjb2xzcGFuPSI1IiBjbGFzcz0ibWV0YSI+Tm8gbWF0Y2hpbmcgdXNlcnMuPC90ZD48L3RyPic7Cn0KYXN5bmMgZnVuY3Rpb24gc2V0VXNlclN1c3BlbnNpb24odWlkLG5hbWUsc3VzcGVuZCl7CiAgaWYoIWlzQWxsb3dlZCgndXNlcnMnKXx8dWlkPT09T1dORVJfVUlEKXJldHVybjsKICBjb25zdCBlbnRlcmVkUmVhc29uPXN1c3BlbmQ/cHJvbXB0KCdSZWFzb24gZm9yIHN1c3BlbmRpbmcgJytuYW1lKycgKHZpc2libGUgdG8gYWRtaW5zIG9ubHkpOicsJ1Zpb2xhdGlvbiBvZiBBTEZBQ2hhdCBjb21tdW5pdHkgcnVsZXMnKTonJzsKICBpZihzdXNwZW5kJiZlbnRlcmVkUmVhc29uPT09bnVsbClyZXR1cm47CiAgY29uc3QgcmVhc29uPXN1c3BlbmQ/Y2xlYW5UZXh0KGVudGVyZWRSZWFzb258fCdBY2NvdW50IHN1c3BlbmRlZCBieSBBTEZBQ2hhdCBtb2RlcmF0aW9uLicsMzAwKTonJzsKICBpZihzdXNwZW5kJiYhcmVhc29uKXJldHVybjsKICBpZighY29uZmlybSgoc3VzcGVuZD8nU3VzcGVuZCAnOidSZXN0b3JlICcpK25hbWUrJz8nKSlyZXR1cm47CiAgY29uc3QgdmFsdWU9e3N1c3BlbmRlZDpzdXNwZW5kLHJlYXNvbix1cGRhdGVkQXQ6RGF0ZS5ub3coKSx1cGRhdGVkQnk6Y3VycmVudFVzZXIudWlkLHVwZGF0ZWRCeU5hbWU6YWN0b3JOYW1lfTsKICB0cnl7YXdhaXQgZGIucmVmKFArJ2FjY291bnRTdGF0dXMvJyt1aWQpLnNldCh2YWx1ZSk7YXdhaXQgYXVkaXQoKHN1c3BlbmQ/J1N1c3BlbmRlZCAnOidSZXN0b3JlZCAnKStuYW1lLHVpZCk7ZGF0YUNhY2hlLnN0YXR1c2VzW3VpZF09dmFsdWU7cmVuZGVyVXNlcnMoKTt0b2FzdChzdXNwZW5kPydBY2NvdW50IHN1c3BlbmRlZCBmcm9tIEFMRkFDaGF0Lic6J0FjY291bnQgcmVzdG9yZWQuJyk7fQogIGNhdGNoKGUpe3RvYXN0KCdVc2VyIHN0YXR1cyB1cGRhdGUgZmFpbGVkOiAnK2VyclRleHQoZSkpO30KfQokKCd1c2VyU2VhcmNoJykuYWRkRXZlbnRMaXN0ZW5lcignaW5wdXQnLHJlbmRlclVzZXJzKTsKCmFzeW5jIGZ1bmN0aW9uIGxvYWRHcm91cHMoKXtpZighaXNBbGxvd2VkKCdncm91cHMnKSlyZXR1cm47Y29uc3QgZWw9JCgnZ3JvdXBzTGlzdCcpO2VsLmlubmVySFRNTD0nPGRpdiBjbGFzcz0iZW1wdHkiPkxvYWRpbmcgZ3JvdXBz4oCmPC9kaXY+Jzt0cnl7Y29uc3Qgc25hcD1hd2FpdCBkYi5yZWYoUCsncm9vbURpcmVjdG9yeScpLm9uY2UoJ3ZhbHVlJyk7ZGF0YUNhY2hlLmdyb3Vwcz1zbmFwLnZhbCgpfHx7fTtyZW5kZXJHcm91cHMoKTt9Y2F0Y2goZSl7ZWwuaW5uZXJIVE1MPSc8ZGl2IGNsYXNzPSJlbXB0eSI+Q291bGQgbm90IGxvYWQgZ3JvdXBzOiAnK2VzY2FwZUh0bWwoZXJyVGV4dChlKSkrJzwvZGl2Pic7fX0KZnVuY3Rpb24gcmVuZGVyR3JvdXBzKCl7Y29uc3QgZWw9JCgnZ3JvdXBzTGlzdCcpO2VsLmlubmVySFRNTD0nJztjb25zdCBxPSQoJ2dyb3VwU2VhcmNoJykudmFsdWUudHJpbSgpLnRvTG93ZXJDYXNlKCk7Y29uc3QgZW50cmllcz1PYmplY3QuZW50cmllcyhkYXRhQ2FjaGUuZ3JvdXBzfHx7fSkuZmlsdGVyKChbaWQsZ10pPT5baWQsZy5uYW1lLGcub3duZXJOYW1lLGcub3duZXJVaWQsZy5rZXl3b3Jkc10uam9pbignICcpLnRvTG93ZXJDYXNlKCkuaW5jbHVkZXMocSkpLnNvcnQoKGEsYik9PihiWzFdLmNyZWF0ZWRBdHx8MCktKGFbMV0uY3JlYXRlZEF0fHwwKSk7aWYoIWVudHJpZXMubGVuZ3RoKXtlbC5pbm5lckhUTUw9JzxkaXYgY2xhc3M9ImVtcHR5Ij5ObyBncm91cHMgZm91bmQuPC9kaXY+JztyZXR1cm47fWVudHJpZXMuZm9yRWFjaCgoW2lkLGddKT0+e2NvbnN0IGNhcmQ9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnYXJ0aWNsZScpO2NhcmQuY2xhc3NOYW1lPSdpdGVtJztjb25zdCBoZWFkPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ2RpdicpO2hlYWQuY2xhc3NOYW1lPSdpdGVtLWhlYWQnO2NvbnN0IHQ9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnc3Ryb25nJyk7dC50ZXh0Q29udGVudD1nLm5hbWV8fGlkO2NvbnN0IHBpbGw9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnc3BhbicpO3BpbGwuY2xhc3NOYW1lPSdwaWxsICcrKGcuaXNQcml2YXRlPydwZW5kaW5nJzonYWN0aXZlJyk7cGlsbC50ZXh0Q29udGVudD1nLmlzUHJpdmF0ZT8nUHJpdmF0ZSc6J1B1YmxpYyDCtyBQYXNzd29yZCBwcm90ZWN0ZWQnO2hlYWQuYXBwZW5kKHQscGlsbCk7Y29uc3QgbWV0YT1kb2N1bWVudC5jcmVhdGVFbGVtZW50KCdkaXYnKTttZXRhLmNsYXNzTmFtZT0nbWV0YSc7bWV0YS50ZXh0Q29udGVudD0nT3duZXI6ICcrKGcub3duZXJOYW1lfHwnTWVtYmVyJykrJyDCtyBVSUQ6ICcrZy5vd25lclVpZCsnIMK3IEtleXdvcmRzOiAnKyhnLmtleXdvcmRzfHwn4oCUJyk7Y29uc3QgYnRuPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ2J1dHRvbicpO2J0bi5jbGFzc05hbWU9J2J0biBkYW5nZXInO2J0bi50ZXh0Q29udGVudD0nRGVsZXRlIGdyb3VwIGFuZCBhbGwgcmVjb3Jkcyc7YnRuLm9uY2xpY2s9KCk9PmRlbGV0ZUdyb3VwKGlkLGcpO2NhcmQuYXBwZW5kKGhlYWQsbWV0YSxidG4pO2VsLmFwcGVuZChjYXJkKTt9KTt9CiQoJ2dyb3VwU2VhcmNoJykuYWRkRXZlbnRMaXN0ZW5lcignaW5wdXQnLHJlbmRlckdyb3Vwcyk7CmFzeW5jIGZ1bmN0aW9uIGRlbGV0ZUdyb3VwKGlkLGdyb3VwKXtpZighaXNBbGxvd2VkKCdncm91cHMnKSlyZXR1cm47aWYoIWNvbmZpcm0oJ1Blcm1hbmVudGx5IGRlbGV0ZSAiJytncm91cC5uYW1lKyciIGFuZCBpdHMgbWVzc2FnZXMsIG1lbWJlcnMsIHBhc3N3b3JkIGFuZCBqb2luIHByb29mcz8nKSlyZXR1cm47Y29uc3QgdXBkYXRlcz17fTtbJ3Jvb21EaXJlY3RvcnknLCdyb29tTWVzc2FnZXMnLCdyb29tTWVtYmVycycsJ3Jvb21TZWNyZXRzJywncm9vbUpvaW5Qcm9vZnMnLCdyb29tSm9pbkF0dGVtcHRzJywncm9vbUpvaW5SZXF1ZXN0cycsJ3Jvb21QaW5zJywnbWVzc2FnZVJlYWN0aW9ucyddLmZvckVhY2goaz0+dXBkYXRlc1tQK2srJy8nK2lkXT1udWxsKTt0cnl7YXdhaXQgZGIucmVmKCkudXBkYXRlKHVwZGF0ZXMpO2F3YWl0IGF1ZGl0KCdEZWxldGVkIGdyb3VwJyxncm91cC5uYW1lfHxpZCk7ZGVsZXRlIGRhdGFDYWNoZS5ncm91cHNbaWRdO3JlbmRlckdyb3VwcygpO3RvYXN0KCdHcm91cCBhbmQgcmVsYXRlZCByZWNvcmRzIGRlbGV0ZWQuJyk7fWNhdGNoKGUpe3RvYXN0KCdHcm91cCBkZWxldGlvbiBmYWlsZWQ6ICcrZXJyVGV4dChlKSk7fX0KCmFzeW5jIGZ1bmN0aW9uIGxvYWRNb2RlcmF0b3JzKCl7aWYoIWlzT3duZXIpcmV0dXJuO2NvbnN0IGVsPSQoJ21vZGVyYXRvcnNMaXN0Jyk7ZWwuaW5uZXJIVE1MPSc8ZGl2IGNsYXNzPSJlbXB0eSI+TG9hZGluZyBtb2RlcmF0b3Jz4oCmPC9kaXY+Jzt0cnl7Y29uc3Qgc25hcD1hd2FpdCBkYi5yZWYoUCsnYWRtaW5Sb2xlcycpLm9uY2UoJ3ZhbHVlJyk7ZGF0YUNhY2hlLm1vZGVyYXRvcnM9c25hcC52YWwoKXx8e307cmVuZGVyTW9kZXJhdG9ycygpO31jYXRjaChlKXtlbC5pbm5lckhUTUw9JzxkaXYgY2xhc3M9ImVtcHR5Ij5Db3VsZCBub3QgbG9hZCBtb2RlcmF0b3JzOiAnK2VzY2FwZUh0bWwoZXJyVGV4dChlKSkrJzwvZGl2Pic7fX0KZnVuY3Rpb24gcmVzZXRNb2RlcmF0b3JGb3JtKCl7ZWRpdGluZ01vZGVyYXRvclVpZD1udWxsOyQoJ21vZFVpZCcpLmRpc2FibGVkPWZhbHNlOyQoJ21vZFVpZCcpLnZhbHVlPScnOyQoJ21vZE5hbWUnKS52YWx1ZT0nJzskKCdwZXJtUmVwb3J0cycpLmNoZWNrZWQ9dHJ1ZTskKCdwZXJtVXNlcnMnKS5jaGVja2VkPWZhbHNlOyQoJ3Blcm1Hcm91cHMnKS5jaGVja2VkPWZhbHNlOyQoJ3Blcm1Bbm5vdW5jZW1lbnRzJykuY2hlY2tlZD1mYWxzZTskKCdtb2RlcmF0b3JGb3JtVGl0bGUnKS50ZXh0Q29udGVudD0nR3JhbnQgTW9kZXJhdG9yIGFjY2Vzcyc7JCgnZ3JhbnRNb2RCdG4nKS50ZXh0Q29udGVudD0nR3JhbnQgc2VsZWN0ZWQgYWNjZXNzJzskKCdjYW5jZWxNb2RFZGl0JykuY2xhc3NMaXN0LmFkZCgnaGlkZGVuJyk7fQpmdW5jdGlvbiBlZGl0TW9kZXJhdG9yKHVpZCxtKXtpZighaXNPd25lcilyZXR1cm47ZWRpdGluZ01vZGVyYXRvclVpZD11aWQ7JCgnbW9kVWlkJykudmFsdWU9dWlkOyQoJ21vZFVpZCcpLmRpc2FibGVkPXRydWU7JCgnbW9kTmFtZScpLnZhbHVlPW0uZGlzcGxheU5hbWV8fCcnOyQoJ3Blcm1SZXBvcnRzJykuY2hlY2tlZD1tLnBlcm1pc3Npb25zPy5yZXBvcnRzPT09dHJ1ZTskKCdwZXJtVXNlcnMnKS5jaGVja2VkPW0ucGVybWlzc2lvbnM/LnVzZXJzPT09dHJ1ZTskKCdwZXJtR3JvdXBzJykuY2hlY2tlZD1tLnBlcm1pc3Npb25zPy5ncm91cHM9PT10cnVlOyQoJ3Blcm1Bbm5vdW5jZW1lbnRzJykuY2hlY2tlZD1tLnBlcm1pc3Npb25zPy5hbm5vdW5jZW1lbnRzPT09dHJ1ZTskKCdtb2RlcmF0b3JGb3JtVGl0bGUnKS50ZXh0Q29udGVudD0nRWRpdCBNb2RlcmF0b3IgYWNjZXNzJzskKCdncmFudE1vZEJ0bicpLnRleHRDb250ZW50PSdTYXZlIE1vZGVyYXRvciBjaGFuZ2VzJzskKCdjYW5jZWxNb2RFZGl0JykuY2xhc3NMaXN0LnJlbW92ZSgnaGlkZGVuJyk7JCgnbW9kTmFtZScpLmZvY3VzKCk7fQokKCdjYW5jZWxNb2RFZGl0Jykub25jbGljaz1yZXNldE1vZGVyYXRvckZvcm07CmZ1bmN0aW9uIHJlbmRlck1vZGVyYXRvcnMoKXtjb25zdCBlbD0kKCdtb2RlcmF0b3JzTGlzdCcpO2VsLmlubmVySFRNTD0nJztjb25zdCBlbnRyaWVzPU9iamVjdC5lbnRyaWVzKGRhdGFDYWNoZS5tb2RlcmF0b3JzfHx7fSk7aWYoIWVudHJpZXMubGVuZ3RoKXtlbC5pbm5lckhUTUw9JzxkaXYgY2xhc3M9ImVtcHR5Ij5ObyBtb2RlcmF0b3JzIGhhdmUgYmVlbiBncmFudGVkIGFjY2Vzcy48L2Rpdj4nO3JldHVybjt9ZW50cmllcy5mb3JFYWNoKChbdWlkLG1dKT0+e2NvbnN0IGNhcmQ9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnYXJ0aWNsZScpO2NhcmQuY2xhc3NOYW1lPSdpdGVtJztjb25zdCBoZWFkPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ2RpdicpO2hlYWQuY2xhc3NOYW1lPSdpdGVtLWhlYWQnO2NvbnN0IG5hbWU9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnc3Ryb25nJyk7bmFtZS50ZXh0Q29udGVudD1tLmRpc3BsYXlOYW1lfHwnTW9kZXJhdG9yJztjb25zdCBwaWxsPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ3NwYW4nKTtwaWxsLmNsYXNzTmFtZT0ncGlsbCAnKyhtLmFjdGl2ZT8nYWN0aXZlJzonc3VzcGVuZGVkJyk7cGlsbC50ZXh0Q29udGVudD1tLmFjdGl2ZT8nQWN0aXZlJzonUmV2b2tlZCc7aGVhZC5hcHBlbmQobmFtZSxwaWxsKTtjb25zdCBpZD1kb2N1bWVudC5jcmVhdGVFbGVtZW50KCdkaXYnKTtpZC5jbGFzc05hbWU9J3VpZCc7aWQudGV4dENvbnRlbnQ9dWlkO2NvbnN0IHNjb3BlPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ2RpdicpO3Njb3BlLmNsYXNzTmFtZT0nbWV0YSc7c2NvcGUudGV4dENvbnRlbnQ9J1Blcm1pc3Npb25zOiAnK3Blcm1pc3Npb25zLmZpbHRlcihwPT5tLnBlcm1pc3Npb25zPy5bcF09PT10cnVlKS5qb2luKCcsICcpO2NvbnN0IGFjdGlvbnM9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnZGl2Jyk7YWN0aW9ucy5jbGFzc05hbWU9J2l0ZW0tYWN0aW9ucyc7Y29uc3QgZWRpdD1kb2N1bWVudC5jcmVhdGVFbGVtZW50KCdidXR0b24nKTtlZGl0LmNsYXNzTmFtZT0nYnRuIHNlY29uZGFyeSc7ZWRpdC50ZXh0Q29udGVudD0nRWRpdCBzY29wZXMnO2VkaXQub25jbGljaz0oKT0+ZWRpdE1vZGVyYXRvcih1aWQsbSk7Y29uc3QgdG9nZ2xlPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ2J1dHRvbicpO3RvZ2dsZS5jbGFzc05hbWU9J2J0biBzZWNvbmRhcnknO3RvZ2dsZS50ZXh0Q29udGVudD1tLmFjdGl2ZT8nUmV2b2tlIGFjY2Vzcyc6J1Jlc3RvcmUgYWNjZXNzJzt0b2dnbGUub25jbGljaz0oKT0+dG9nZ2xlTW9kZXJhdG9yKHVpZCxtLCFtLmFjdGl2ZSk7Y29uc3QgcmVtb3ZlPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ2J1dHRvbicpO3JlbW92ZS5jbGFzc05hbWU9J2J0biBkYW5nZXInO3JlbW92ZS50ZXh0Q29udGVudD0nUmVtb3ZlIHJvbGUnO3JlbW92ZS5vbmNsaWNrPSgpPT50b2dnbGVNb2RlcmF0b3IodWlkLG0sZmFsc2UsdHJ1ZSk7YWN0aW9ucy5hcHBlbmQoZWRpdCx0b2dnbGUscmVtb3ZlKTtjYXJkLmFwcGVuZChoZWFkLGlkLHNjb3BlLGFjdGlvbnMpO2VsLmFwcGVuZChjYXJkKTt9KTt9CiQoJ2dyYW50TW9kQnRuJykub25jbGljaz1hc3luYygpPT57aWYoIWlzT3duZXIpcmV0dXJuO2NvbnN0IHVpZD0kKCdtb2RVaWQnKS52YWx1ZS50cmltKCksbmFtZT1jbGVhblRleHQoJCgnbW9kTmFtZScpLnZhbHVlLDMyKSxlZGl0aW5nPSEhZWRpdGluZ01vZGVyYXRvclVpZDtpZighL15bQS1aYS16MC05Ol8tXXsxMCwxMjh9JC8udGVzdCh1aWQpfHx1aWQ9PT1PV05FUl9VSUR8fCAoZWRpdGluZyYmdWlkIT09ZWRpdGluZ01vZGVyYXRvclVpZCkpe3RvYXN0KCdFbnRlciBhIHZhbGlkIGV4aXN0aW5nIEFMRkFDaGF0IFVJRCBvdGhlciB0aGFuIHRoZSBPd25lciBVSUQuJyk7cmV0dXJuO31pZihuYW1lLmxlbmd0aDwyKXt0b2FzdCgnRW50ZXIgdGhlIG1vZGVyYXRvciBkaXNwbGF5IG5hbWUuJyk7cmV0dXJuO31jb25zdCBwZXJtcz17cmVwb3J0czokKCdwZXJtUmVwb3J0cycpLmNoZWNrZWQsdXNlcnM6JCgncGVybVVzZXJzJykuY2hlY2tlZCxncm91cHM6JCgncGVybUdyb3VwcycpLmNoZWNrZWQsYW5ub3VuY2VtZW50czokKCdwZXJtQW5ub3VuY2VtZW50cycpLmNoZWNrZWR9O2lmKCFwZXJtaXNzaW9ucy5zb21lKHA9PnBlcm1zW3BdKSl7dG9hc3QoJ1NlbGVjdCBhdCBsZWFzdCBvbmUgcGVybWlzc2lvbi4nKTtyZXR1cm47fWNvbnN0IGJ1dHRvbj0kKCdncmFudE1vZEJ0bicpO2J1dHRvbi5kaXNhYmxlZD10cnVlO3RyeXtjb25zdCBleGlzdGluZz1kYXRhQ2FjaGUubW9kZXJhdG9yc1t1aWRdfHx7fTtjb25zdCByZWM9e3VpZCxkaXNwbGF5TmFtZTpuYW1lLHJvbGU6J21vZGVyYXRvcicsYWN0aXZlOmVkaXRpbmc/ZXhpc3RpbmcuYWN0aXZlPT09dHJ1ZTp0cnVlLHBlcm1pc3Npb25zOnBlcm1zLGdyYW50ZWRCeTpPV05FUl9VSUQsZ3JhbnRlZEF0OmVkaXRpbmc/ZXhpc3RpbmcuZ3JhbnRlZEF0OmZpcmViYXNlLmRhdGFiYXNlLlNlcnZlclZhbHVlLlRJTUVTVEFNUH07YXdhaXQgZGIucmVmKFArJ2FkbWluUm9sZXMvJyt1aWQpLnNldChyZWMpO2F3YWl0IGF1ZGl0KGVkaXRpbmc/J1VwZGF0ZWQgbW9kZXJhdG9yIHBlcm1pc3Npb25zJzonR3JhbnRlZCBtb2RlcmF0b3IgYWNjZXNzJyx1aWQpO3Jlc2V0TW9kZXJhdG9yRm9ybSgpO2F3YWl0IGxvYWRNb2RlcmF0b3JzKCk7dG9hc3QoZWRpdGluZz8nTW9kZXJhdG9yIHBlcm1pc3Npb25zIHVwZGF0ZWQuJzonTW9kZXJhdG9yIGFjY2VzcyBncmFudGVkLicpO31jYXRjaChlKXt0b2FzdCgnQ291bGQgbm90IHNhdmUgbW9kZXJhdG9yIGFjY2VzczogJytlcnJUZXh0KGUpKTt9ZmluYWxseXtidXR0b24uZGlzYWJsZWQ9ZmFsc2U7fX07CmFzeW5jIGZ1bmN0aW9uIHRvZ2dsZU1vZGVyYXRvcih1aWQsbSxhY3RpdmUscmVtb3ZlPWZhbHNlKXtpZighaXNPd25lcilyZXR1cm47aWYoIWNvbmZpcm0oKHJlbW92ZT8nUmVtb3ZlIG1vZGVyYXRvciByb2xlIGZvciAnOicnKSttLmRpc3BsYXlOYW1lKyc/JykpcmV0dXJuO3RyeXtpZihyZW1vdmUpYXdhaXQgZGIucmVmKFArJ2FkbWluUm9sZXMvJyt1aWQpLnJlbW92ZSgpO2Vsc2UgYXdhaXQgZGIucmVmKFArJ2FkbWluUm9sZXMvJyt1aWQrJy9hY3RpdmUnKS5zZXQoYWN0aXZlKTthd2FpdCBhdWRpdCgocmVtb3ZlPydSZW1vdmVkIG1vZGVyYXRvciByb2xlJzonQ2hhbmdlZCBtb2RlcmF0b3IgYWNjZXNzJyksdWlkKTthd2FpdCBsb2FkTW9kZXJhdG9ycygpO2lmKGVkaXRpbmdNb2RlcmF0b3JVaWQ9PT11aWQpcmVzZXRNb2RlcmF0b3JGb3JtKCk7dG9hc3QoJ01vZGVyYXRvciBhY2Nlc3MgdXBkYXRlZC4nKTt9Y2F0Y2goZSl7dG9hc3QoJ01vZGVyYXRvciB1cGRhdGUgZmFpbGVkOiAnK2VyclRleHQoZSkpO319Cgphc3luYyBmdW5jdGlvbiBsb2FkQW5ub3VuY2VtZW50cygpe2lmKCFpc0FsbG93ZWQoJ2Fubm91bmNlbWVudHMnKSlyZXR1cm47Y29uc3Qgc25hcD1hd2FpdCBkYi5yZWYoUCsnYW5ub3VuY2VtZW50cycpLm9uY2UoJ3ZhbHVlJyk7ZGF0YUNhY2hlLmFubm91bmNlbWVudHM9c25hcC52YWwoKXx8e307cmVuZGVyQW5ub3VuY2VtZW50cygpO30KZnVuY3Rpb24gcmVuZGVyQW5ub3VuY2VtZW50cygpe2NvbnN0IGVsPSQoJ2Fubm91bmNlbWVudHNBZG1pbkxpc3QnKTtlbC5pbm5lckhUTUw9Jyc7Y29uc3QgZW50cmllcz1PYmplY3QuZW50cmllcyhkYXRhQ2FjaGUuYW5ub3VuY2VtZW50c3x8e30pLnNvcnQoKGEsYik9PihiWzFdLmNyZWF0ZWRBdHx8MCktKGFbMV0uY3JlYXRlZEF0fHwwKSk7aWYoIWVudHJpZXMubGVuZ3RoKXtlbC5pbm5lckhUTUw9JzxkaXYgY2xhc3M9ImVtcHR5Ij5ObyBhbm5vdW5jZW1lbnRzIHlldC48L2Rpdj4nO3JldHVybjt9ZW50cmllcy5mb3JFYWNoKChbaWQsYV0pPT57Y29uc3QgY2FyZD1kb2N1bWVudC5jcmVhdGVFbGVtZW50KCdhcnRpY2xlJyk7Y2FyZC5jbGFzc05hbWU9J2l0ZW0nO2NvbnN0IGhlYWQ9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnZGl2Jyk7aGVhZC5jbGFzc05hbWU9J2l0ZW0taGVhZCc7Y29uc3QgdD1kb2N1bWVudC5jcmVhdGVFbGVtZW50KCdzdHJvbmcnKTt0LnRleHRDb250ZW50PWEudGl0bGU7Y29uc3Qgc3RhdHVzPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ3NwYW4nKTtzdGF0dXMuY2xhc3NOYW1lPSdwaWxsICcrKGEuYWN0aXZlPydhY3RpdmUnOidzdXNwZW5kZWQnKTtzdGF0dXMudGV4dENvbnRlbnQ9YS5hY3RpdmU/J1B1Ymxpc2hlZCc6J0hpZGRlbic7aGVhZC5hcHBlbmQodCxzdGF0dXMpO2NvbnN0IGJvZHk9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgncCcpO2JvZHkuY2xhc3NOYW1lPSdtZXRhJztib2R5LnRleHRDb250ZW50PWEuYm9keTtjb25zdCBidG49ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnYnV0dG9uJyk7YnRuLmNsYXNzTmFtZT0nYnRuIGRhbmdlcic7YnRuLnRleHRDb250ZW50PSdEZWxldGUgYW5ub3VuY2VtZW50JztidG4ub25jbGljaz1hc3luYygpPT57aWYoIWNvbmZpcm0oJ0RlbGV0ZSB0aGlzIGFubm91bmNlbWVudD8nKSlyZXR1cm47dHJ5e2F3YWl0IGRiLnJlZihQKydhbm5vdW5jZW1lbnRzLycraWQpLnJlbW92ZSgpO2F3YWl0IGF1ZGl0KCdEZWxldGVkIGFubm91bmNlbWVudCcsYS50aXRsZSk7ZGVsZXRlIGRhdGFDYWNoZS5hbm5vdW5jZW1lbnRzW2lkXTtyZW5kZXJBbm5vdW5jZW1lbnRzKCk7fWNhdGNoKGUpe3RvYXN0KGVyclRleHQoZSkpO319O2NhcmQuYXBwZW5kKGhlYWQsYm9keSxidG4pO2VsLmFwcGVuZChjYXJkKTt9KTt9CiQoJ3B1Ymxpc2hBbm5vdW5jZW1lbnRCdG4nKS5vbmNsaWNrPWFzeW5jKCk9PntpZighaXNBbGxvd2VkKCdhbm5vdW5jZW1lbnRzJykpcmV0dXJuO2NvbnN0IHRpdGxlPWNsZWFuVGV4dCgkKCdhbm5vdW5jZW1lbnRUaXRsZScpLnZhbHVlLDEwMCksYm9keT1jbGVhblRleHQoJCgnYW5ub3VuY2VtZW50Qm9keScpLnZhbHVlLDEyMDApO2lmKHRpdGxlLmxlbmd0aDwzfHwhYm9keSl7dG9hc3QoJ0VudGVyIGEgdGl0bGUgYW5kIGFubm91bmNlbWVudCBtZXNzYWdlLicpO3JldHVybjt9dHJ5e2F3YWl0IGRiLnJlZihQKydhbm5vdW5jZW1lbnRzJykucHVzaCh7dGl0bGUsYm9keSxjcmVhdGVkQXQ6ZmlyZWJhc2UuZGF0YWJhc2UuU2VydmVyVmFsdWUuVElNRVNUQU1QLGNyZWF0ZWRCeVVpZDpjdXJyZW50VXNlci51aWQsY3JlYXRlZEJ5TmFtZTphY3Rvck5hbWUsYWN0aXZlOnRydWV9KTthd2FpdCBhdWRpdCgnUHVibGlzaGVkIGFubm91bmNlbWVudCcsdGl0bGUpOyQoJ2Fubm91bmNlbWVudFRpdGxlJykudmFsdWU9Jyc7JCgnYW5ub3VuY2VtZW50Qm9keScpLnZhbHVlPScnO2F3YWl0IGxvYWRBbm5vdW5jZW1lbnRzKCk7dG9hc3QoJ0Fubm91bmNlbWVudCBwdWJsaXNoZWQuJyk7fWNhdGNoKGUpe3RvYXN0KCdDb3VsZCBub3QgcHVibGlzaDogJytlcnJUZXh0KGUpKTt9fTsKCmFzeW5jIGZ1bmN0aW9uIGxvYWRQbGF0Zm9ybSgpe2lmKCFpc093bmVyKXJldHVybjt0cnl7Y29uc3Qgc25hcD1hd2FpdCBkYi5yZWYoUCsncGxhdGZvcm1TZXR0aW5ncycpLm9uY2UoJ3ZhbHVlJyk7Y29uc3Qgdj1zbmFwLnZhbCgpfHx7fTskKCdyZWdpc3RyYXRpb25PcGVuJykuY2hlY2tlZD12LnJlZ2lzdHJhdGlvbk9wZW4hPT1mYWxzZTskKCdtYWludGVuYW5jZU1vZGUnKS5jaGVja2VkPXYubWFpbnRlbmFuY2VNb2RlPT09dHJ1ZTt9Y2F0Y2goZSl7dG9hc3QoJ0NvdWxkIG5vdCBsb2FkIHBsYXRmb3JtIHNldHRpbmdzOiAnK2VyclRleHQoZSkpO319CiQoJ3NhdmVQbGF0Zm9ybUJ0bicpLm9uY2xpY2s9YXN5bmMoKT0+e2lmKCFpc093bmVyKXJldHVybjtjb25zdCB2YWx1ZT17cmVnaXN0cmF0aW9uT3BlbjokKCdyZWdpc3RyYXRpb25PcGVuJykuY2hlY2tlZCxtYWludGVuYW5jZU1vZGU6JCgnbWFpbnRlbmFuY2VNb2RlJykuY2hlY2tlZH07dHJ5e2F3YWl0IGRiLnJlZihQKydwbGF0Zm9ybVNldHRpbmdzJykuc2V0KHZhbHVlKTthd2FpdCBhdWRpdCgnVXBkYXRlZCBwbGF0Zm9ybSBzZXR0aW5ncycsSlNPTi5zdHJpbmdpZnkodmFsdWUpKTt0b2FzdCgnUGxhdGZvcm0gc2V0dGluZ3Mgc2F2ZWQuJyk7fWNhdGNoKGUpe3RvYXN0KCdDb3VsZCBub3Qgc2F2ZSBwbGF0Zm9ybSBzZXR0aW5nczogJytlcnJUZXh0KGUpKTt9fTsKYXN5bmMgZnVuY3Rpb24gbG9hZEF1ZGl0KCl7aWYoIWlzT3duZXIpcmV0dXJuO2NvbnN0IGVsPSQoJ2F1ZGl0TGlzdCcpO2VsLmlubmVySFRNTD0nPGRpdiBjbGFzcz0iZW1wdHkiPkxvYWRpbmcgbG9nc+KApjwvZGl2Pic7dHJ5e2NvbnN0IHNuYXA9YXdhaXQgZGIucmVmKFArJ2FkbWluQXVkaXQnKS5saW1pdFRvTGFzdCgxMDApLm9uY2UoJ3ZhbHVlJyk7ZGF0YUNhY2hlLmF1ZGl0PXNuYXAudmFsKCl8fHt9O2NvbnN0IGVudHJpZXM9T2JqZWN0LmVudHJpZXMoZGF0YUNhY2hlLmF1ZGl0KS5yZXZlcnNlKCk7aWYoIWVudHJpZXMubGVuZ3RoKXtlbC5pbm5lckhUTUw9JzxkaXYgY2xhc3M9ImVtcHR5Ij5ObyBhZG1pbiBhY3Rpb25zIHJlY29yZGVkIHlldC48L2Rpdj4nO3JldHVybjt9ZWwuaW5uZXJIVE1MPScnO2VudHJpZXMuZm9yRWFjaCgoW2lkLGxdKT0+e2NvbnN0IGNhcmQ9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnYXJ0aWNsZScpO2NhcmQuY2xhc3NOYW1lPSdpdGVtJztjb25zdCB0aXRsZT1kb2N1bWVudC5jcmVhdGVFbGVtZW50KCdzdHJvbmcnKTt0aXRsZS50ZXh0Q29udGVudD1sLmFjdGlvbnx8J0FkbWluIGFjdGlvbic7Y29uc3QgbWV0YT1kb2N1bWVudC5jcmVhdGVFbGVtZW50KCdkaXYnKTttZXRhLmNsYXNzTmFtZT0nbWV0YSc7bWV0YS50ZXh0Q29udGVudD0obC5hY3Rvck5hbWV8fCdBZG1pbicpKycgwrcgJysobC50YXJnZXR8fCfigJQnKSsnIMK3ICcrbmV3IERhdGUobC5jcmVhdGVkQXR8fERhdGUubm93KCkpLnRvTG9jYWxlU3RyaW5nKCk7Y2FyZC5hcHBlbmQodGl0bGUsbWV0YSk7ZWwuYXBwZW5kKGNhcmQpO30pO31jYXRjaChlKXtlbC5pbm5lckhUTUw9JzxkaXYgY2xhc3M9ImVtcHR5Ij5Db3VsZCBub3QgbG9hZCBhdWRpdCBsb2dzOiAnK2VzY2FwZUh0bWwoZXJyVGV4dChlKSkrJzwvZGl2Pic7fX0KJCgncmVmcmVzaEJ0bicpLm9uY2xpY2s9KCk9PmxvYWREYXNoYm9hcmQoKS50aGVuKCgpPT50b2FzdCgnRGFzaGJvYXJkIHJlZnJlc2hlZC4nKSkuY2F0Y2goZT0+dG9hc3QoZXJyVGV4dChlKSkpOyQoJ3JlZnJlc2hBdWRpdEJ0bicpLm9uY2xpY2s9bG9hZEF1ZGl0Owo8L3NjcmlwdD4KPC9ib2R5Pgo8L2h0bWw+Cg==</script>
+  <script>
+    // Show/hide password controls for both CMS and the linked Media Hub admin login.
+    document.querySelectorAll("[data-password-toggle]").forEach(toggle => {
+      const input = document.getElementById(toggle.dataset.passwordToggle);
+      if (!input) return;
+      toggle.addEventListener("click", () => {
+        const reveal = input.type === "password";
+        input.type = reveal ? "text" : "password";
+        toggle.innerHTML = reveal ? '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 3 18 18M10.6 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.4 0 2.6-.3 3.7-.8"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
+        toggle.setAttribute("aria-label", reveal ? "Hide password" : "Show password");
+        toggle.title = reveal ? "Hide password" : "Show password";
+        toggle.setAttribute("aria-pressed", String(reveal));
+      });
+    });
+  </script>
+  <script type="module" src="cms-v2-admin.js"></script>
+</body>
+</html>
