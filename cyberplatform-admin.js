@@ -165,4 +165,4 @@ async function loadAudit(){
   }catch(error){root.textContent=errorText(error);}
 }
 $("cpaLoadAudit")?.addEventListener("click",loadAudit);
-if(OWNER_UID==="REPLACE_WITH_OWNER_UID_AFTER_FIRST_VERIFIED_SIGNUP") message("Setup required: register and verify the Owner account, copy its Auth UID, then replace the Owner UID placeholder in this script and firestore.rules before deployment.");
+if(OWNER_UID==="ErVhApBJAWTULZODwakK9NiT6h73") message("Setup required: register and verify the Owner account, copy its Auth UID, then replace the Owner UID placeholder in this script and firestore.rules before deployment.");
